@@ -1,9 +1,10 @@
 // Sticky bar across the top of every page (2026-11-29): the site name (to the index), the pages in labelled groups in index.html's order,
 // the light/dark button, and an "On this page" row of jump links to the page's h2s. Under 760px the groups fold behind a Pages button.
-// Loaded with defer, so it runs after sketch.js has added the drawings. On model.html it goes inside the header,
+// Loaded with defer, so it runs after sketches/sketch.js has added the drawings. On model.html it goes inside the header,
 // which the canvas subtracts from the window height.
+// An entry [label, [links]] is a drop-down menu of those links (2026-11-29: the sketch pages and the three model pages; index.html lists them separately).
 const groups = [
-  ['Design', [['drawings/model.html', '3D Model'], ['drawings/sketches.html', 'Sketches'], ['docs/countertop.html', 'Countertop']]],
+  ['Design', [['Sketches', [['sketches/wall.html', 'Wall'], ['sketches/island.html', 'Island'], ['sketches/framing.html', 'Framing'], ['sketches/house.html', 'House']]], ['3D Model', [['drawings/model.html', 'Model'], ['drawings/island.html', 'Island'], ['drawings/wall.html', 'Wall']]], ['docs/countertop.html', 'Countertop']]],
   ['Choices', [['docs/cabinets.html', 'Cabinets'], ['design/options.html', 'Options'], ['docs/countertop-2.html', 'Countertop 2']]],
   ['To do', [['docs/decisions.html', 'Decisions'], ['docs/existing.html', 'Existing'], ['docs/permits.html', 'Permits'], ['docs/trades.html', 'Trades'], ['docs/clarification.html', 'Clarifications'], ['pricing/price.html', 'Price']]],
   ['The work', [['docs/sequence.html', 'Sequence'], ['docs/demolition.html', 'Demolition']]],
@@ -18,19 +19,25 @@ const header = document.querySelector('header'); // model.html: the bar goes in 
 const nav = document.createElement('nav');
 nav.className = 'links';
 nav.ariaLabel = 'Pages';
+const drop = ([label, g]) => `<details class="drop"><summary${g.some(([h]) => url(h) === here) ? ' aria-current="page"' : ''}>${label} ▾</summary><div>${g.map(link).join('')}</div></details>`;
+const item = x => Array.isArray(x[1]) ? drop(x) : link(x);
 const link = ([href, label]) => url(href) === here ? `<a href="${url(href)}" aria-current="page">${label}</a>` : `<a href="${url(href)}">${label}</a>`;
 nav.innerHTML = `<style>
   nav.links { position: ${header ? 'static' : 'sticky'}; top: 0; z-index: 50; padding: 10px 24px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); font: 500 14px/1.4 var(--font, system-ui), sans-serif; }
   header nav.links { margin: -24px -24px 12px; }
   nav.links .bar { display: flex; align-items: center; gap: 8px 20px; }
-  nav.links .home { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav.links .home { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap; }
   nav.links .groups { display: flex; flex-wrap: wrap; gap: 6px 18px; flex: 1; }
   nav.links .group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; }
   nav.links .group > b { font: 600 10.5px/1 var(--font, system-ui), sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
   nav.links .group a, nav.links .toc a { color: var(--ink); text-decoration: none; padding: 4px 7px; border-radius: 6px; transition: background .15s, color .15s; }
-  nav.links .group a:hover, nav.links .toc a:hover { background: var(--head); color: var(--ink); }
-  nav.links a[aria-current] { background: var(--ink); color: var(--paper); }
-  nav.links a[aria-current]:hover { background: var(--ink); color: var(--paper); }
+  nav.links .group a:hover, nav.links .toc a:hover, nav.links summary:hover { background: var(--head); color: var(--ink); }
+  nav.links :is(a, summary)[aria-current] { background: var(--ink); color: var(--paper); }
+  nav.links :is(a, summary)[aria-current]:hover { background: var(--ink); color: var(--paper); }
+  nav.links .drop { position: relative; }
+  nav.links summary { list-style: none; cursor: pointer; padding: 4px 7px; border-radius: 6px; transition: background .15s, color .15s; }
+  nav.links summary::-webkit-details-marker { display: none; }
+  nav.links .drop > div { position: absolute; top: 100%; left: 0; z-index: 60; margin-top: 4px; display: flex; flex-direction: column; min-width: max-content; padding: 4px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
   nav.links a.home, nav.links a.home:hover { background: none; color: var(--ink); padding: 0; }
   nav.links .toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 13px; }
   nav.links .toc > b { font: 600 10.5px/1 var(--font, system-ui), sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
@@ -44,18 +51,25 @@ nav.innerHTML = `<style>
   @media (max-width: 760px) {
     nav.links .menu { display: inline-flex; align-items: center; min-height: 44px; }
     nav.links button.theme { min-height: 44px; min-width: 44px; }
-    nav.links a.home { display: inline-flex; align-items: center; min-height: 44px; }
+    nav.links a.home { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; }
     nav.links .groups, nav.links .toc { display: none; }
-    nav.links.open .groups { display: flex; flex-direction: column; gap: 12px; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 64px); overflow: auto; padding: 16px 24px 24px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    nav.links.open .groups { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 12px; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 64px); overflow: auto; padding: 16px 24px 24px; background: var(--paper); border-bottom: 1px solid var(--rule); }
     nav.links .group a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
     nav.links .group > b { flex-basis: 100%; margin: 4px 0; }
+    nav.links summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+    nav.links .drop[open] { flex-basis: 100%; }
+    nav.links .drop > div { position: static; align-items: flex-start; margin: 0; padding: 0 0 0 12px; border: 0; background: none; }
   }
   @media print { nav.links { display: none; } }
 </style>
-<div class="bar"><a class="home" href="${url('index.html')}"${url('index.html') === here ? ' aria-current="page"' : ''}>Galley Kitchen</a>
-<div class="groups">${groups.map(([name, g]) => `<div class="group"><b>${name}</b>${g.map(link).join('')}</div>`).join('')}</div>
+<div class="bar"><a class="home" href="${url('index.html')}"${url('index.html') === here ? ' aria-current="page"' : ''}>Galley Kitchen<br>Remodel</a>
+<div class="groups">${groups.map(([name, g]) => `<div class="group"><b>${name}</b>${g.map(item).join('')}</div>`).join('')}</div>
 <button class="menu" aria-expanded="false" aria-label="Open the page menu">Pages</button></div>`;
 const menu = nav.querySelector('.menu');
+// Drop-downs close on a click outside them or Escape.
+const drops = nav.querySelectorAll('details.drop');
+document.addEventListener('click', e => drops.forEach(d => d.contains(e.target) || (d.open = false)));
+document.addEventListener('keydown', e => e.key === 'Escape' && drops.forEach(d => d.open && (d.open = false, d.querySelector('summary').focus())));
 menu.onclick = () => { const open = nav.classList.toggle('open'); menu.ariaExpanded = open; menu.ariaLabel = `${open ? 'Close' : 'Open'} the page menu`; menu.textContent = open ? 'Close' : 'Pages'; };
 // "On this page": a jump link to each h2 (an id is made from its text when it has none).
 const heads = [...document.querySelectorAll('h2')].filter(h => h.textContent.trim());
@@ -93,7 +107,7 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--navh', he
 const count = doc => doc.querySelectorAll('#open ~ ol > li').length;
 const pill = (e, n) => n && e.insertAdjacentHTML('beforeend', `<i title="${n} open item${n === 1 ? '' : 's'}">${n}</i>`);
 const fromFile = new Promise(ok => { const s = document.createElement('script'); s.src = url('open.js'); s.onload = () => ok(OPEN); s.onerror = () => ok({}); document.head.append(s); });
-groups.flatMap(([, g]) => g).forEach(([href], k) => {
+groups.flatMap(([, g]) => g.flatMap(x => Array.isArray(x[1]) ? x[1] : [x])).forEach(([href], k) => {
   const e = nav.querySelectorAll('.group a')[k];
   if (url(href) === here) return pill(e, count(document));
   fetch(url(href)).then(r => r.text()).then(html => count(new DOMParser().parseFromString(html, 'text/html')))

@@ -21,7 +21,7 @@ const DIMS = {
 DIMS.counterH = DIMS.box + DIMS.top; // counter height
 DIMS.faces = DIMS.aisle + 2 * (DIMS.counter - DIMS.depth - DIMS.front); // between the door and drawer faces across the aisle
 
-// The two runs, the one source for every drawing (the three sketches in sketches.html, and model.html).
+// The two runs, the one source for every drawing (the sketch pages in sketches/, and drawings/model.js).
 // Left to right as seen from the aisle. Each view draws the fields it needs and ignores the rest; fields are listed in CLAUDE.md.
 const RUNS = {
   island: [

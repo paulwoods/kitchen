@@ -410,9 +410,11 @@ function plan(title, run, opts = {}) {
 
 // Adds a drawing to the page as a <section> (id: the title, e.g. #wall-front), on graph paper with bold lines every BOLD" from (MARGIN, oy).
 // axes: how to say x (from MARGIN, or from axes[3]) and y (up from oy) in the tape measure's readout. Returns the svg.
-const REV = 'Q · 2026-11-27'; // revision and date printed on every sheet; bump both when a sheet changes
+const REV = 'S · 2026-11-29'; // revision and date printed on every sheet; bump both when a sheet changes
 function page(title, view, W, H, oy, out, axes) {
   const n = document.querySelectorAll('section.sketch').length; // keeps the pattern ids apart when a page has several drawings
+  const [rev, date] = REV.split(' · ');
+  for (const e of document.querySelectorAll('[data-rev]')) e.innerHTML = `<b>Revision ${rev}</b> · ${date}`; // the page's revision line under its h1
   const section = document.createElement('section');
   section.className = 'sketch';
   section.id = title.toLowerCase().replace(/ /g, '-'); // 'Wall front' → #wall-front
@@ -583,3 +585,32 @@ function tape(svg, oy, [xLabel, yLabel, sy = 1, ox = MARGIN, sx = 1]) { // sy: -
   addEventListener('keydown', e => { if (e.key === 'Escape') { tapes.length = 0; drag = null; draw(); } });
   addEventListener('resize', draw);
 }
+
+// Shared by the sheet pages (moved from drawings/sketches.html, 2026-11-29).
+// The runs, from ../kitchen.js; the plans mark the work areas and the lights.
+const { island, wall } = RUNS;
+for (const run of [island, wall]) { let u = 0; for (const c of run) { c.u = u; u += c.w; } } // each plan needs the other run's positions too
+const I = Object.fromEntries(island.map(c => [c.name, c])), Wl = Object.fromEntries(wall.filter(c => c.name).map(c => [c.name, c]));
+const mid = (a, b = a) => (a.u + b.u + b.w) / 2; // middle of a, or of a through b
+const wallLen = wall.reduce((s, c) => s + c.w, 0);
+// A: four lights down the middle of the aisle, evenly spaced along the island (2026-11-11): 24", 72", 120", 168" (the wall run faces the island, so its u runs the other way).
+const A = [1, 3, 5, 7].map(k => DIMS.islandLen * k / 8);
+const AISLE_MID = COUNTER + AISLE / 2;
+// Lights in island [u, v]: T over the island counter, A down the middle of the aisle.
+const T = [mid(I.spices), I.trash.u, mid(I.sink), I['cabinet a'].u].map(u => [u, 18]);
+const AL = A.map(u => [u, AISLE_MID]);
+// The fixtures, dotted (on the ceiling) and always shown: the Halo trim 7 1/2" across (assumed), the VANoopee's 5" canopy (as in drawings/model.js).
+const HALO = 3.75, SPOT = 2.5;
+const fixtures = (lights, r, px, py) => lights.map(([u, v]) => `<circle class="upper" cx="${px(u)}" cy="${py(v)}" r="${r}"/>`);
+// The light legend over a plan: a checkbox per light group (and the 74" people on the island top), off by default (2026-11-29: each page's on its own).
+// A light turned off hides its marks, arrows and shadows; people turned off hide themselves and all the shadows.
+const legend = (svg, people) => {
+  svg.insertAdjacentHTML('beforebegin', `<style>.legend { color: #e07000; } .lights label { display: block; } .zone, .lamp { paint-order: stroke; stroke: var(--sheet); stroke-width: 0.6; }
+  svg .off, svg:has(.person.off) .shadow { display: none; }</style>
+  <p class="lights"><label><input type="checkbox" data-light="T"> <b class="legend">task</b> light (ceiling spot; shadows figured from the ceiling)</label><label><input type="checkbox" data-light="A"> <b class="legend">ambient</b> light</label>
+  <label><input type="checkbox" data-light="X"> <b class="legend">accent</b> light (toe kick, inside the glass cabinets)</label><label><input type="checkbox" data-light="UC"> <b class="legend">under-cabinet</b> light</label>${people ? '<label><input type="checkbox" data-light="people"> 74" people</label>' : ''}</p>`);
+  for (const box of svg.parentElement.querySelectorAll('[data-light]')) {
+    box.onchange = () => svg.querySelectorAll(`.l-${box.dataset.light}`).forEach(el => el.classList.toggle('off', !box.checked));
+    box.onchange();
+  }
+};

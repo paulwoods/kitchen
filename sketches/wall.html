@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Wall Sketch · Galley Kitchen</title>
+<script src="../kitchen.js"></script>
+<script src="sketch.js"></script>
+<body>
+<h1>Wall Sketch</h1>
+<p data-rev><b>Revision S</b> · 2026-11-29</p>
+<p><a href="../index.html">index</a> · <a href="#wall-front">Wall front</a> · <a href="#wall-top">Wall top</a></p>
+<script>
+sketch('Wall front', wall, { toggles: true, walls: true }); // stud wall at the right end
+const wallTop = plan('Wall top', wall, { extra: ({ out, text, x, y }) => {
+  out.push(...fixtures(AL.map(([u, v]) => [wallLen - u, v]), HALO, x, y));
+  const wal = (u, v, s, cls) => text(x(u), y(v) + 1, s, cls);
+  wal(mid(Wl.Coffee), COUNTER + 6, 'coffee', 'zone');
+  wal((mid(Wl.Toaster) + mid(Wl['Air Fryer'])) / 2, COUNTER + 6, 'oven landing', 'zone');
+  for (const c of wall) if ((c.upper || []).some(x => x.code === 'W2127')) {
+    wal(mid(c), 5, 'wall cabinet', 'code on');
+    wal(mid(c), 10, 'under-cabinet', 'lamp l-UC'); // under-cabinet light, near the front
+  }
+  for (const u of A) wal(wallLen - u, AISLE_MID, 'ambient', 'lamp l-A');
+  // X: toe-kick lights in front of each cabinet (not the appliance gaps or panels).
+  for (const c of wall) if (!['gap', 'panel'].includes(c.kind)) wal(mid(c), COUNTER + 2.5, 'accent', 'lamp l-X');
+  // X: Nicor bars inside the glass cabinets at the top of the wall run (2026-10-31).
+  for (const c of wall) if ((c.upper || []).some(x => / glass$/.test(x.code))) { wal(mid(c), 16, 'accent', 'lamp l-X'); wal(mid(c), 19.5, 'glass cabinet', 'code on'); }
+} });
+legend(wallTop);
+
+</script>

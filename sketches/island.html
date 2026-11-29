@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Island Sketch · Galley Kitchen</title>
+<script src="../kitchen.js"></script>
+<script src="sketch.js"></script>
+<body>
+<h1>Island Sketch</h1>
+<p data-rev><b>Revision S</b> · 2026-11-29</p>
+<p><a href="../index.html">index</a> · <a href="#island-front">Island front</a> · <a href="#island-top">Island top</a></p>
+<script>
+sketch('Island front', island);
+const islandTop = plan('Island top', island, { island: true, extra: ({ out, text, x: ix, y: iy }) => {
+  const isl = (u, v, s, cls) => text(ix(u), iy(v) + 1, s, cls);
+  text(ix(96), 6, 'guest facing side', 'name');
+  // Areas, in the aisle in front of each counter.
+  for (const [a, b, s] of [['spices', , 'landing'], ['cooktop', , 'cooktop'], ['plates', 'trash', 'prep'], ['sink', , 'sink'],
+    ['dishwasher', , 'dish unload'], ['cabinet a', , 'fridge loading']]) isl(mid(I[a], I[b || a]), COUNTER + 6, s, 'zone');
+  isl(mid(I.cooktop), COUNTER + 9, 'vent hood', 'code');
+  // Three counter stools at the seating overhang, 28" apart along the 84" stretch, tucked in 3 1/2" from the back wall; 16" round seats (stools not chosen, size assumed).
+  for (const u of DIMS.stools) {
+    out.push(`<circle class="hidden" cx="${ix(u)}" cy="${iy(-16)}" r="8"/>`);
+    isl(u, -16, 'stool', 'code on');
+  }
+  // The seating overhang: the stone's length (its 1" end overhang through plates) just behind its back edge, its depth past the back wall at its right end.
+  const seatEnd = I.plates.u + I.plates.w, seg = (u0, v0, u1, v1, cls) => out.push(`<line class="${cls}" x1="${ix(u0)}" y1="${iy(v0)}" x2="${ix(u1)}" y2="${iy(v1)}"/>`);
+  seg(-1, -DIMS.seat - 2, seatEnd, -DIMS.seat - 2, 'dimline');
+  for (const u of [-1, seatEnd]) seg(u, -DIMS.seat - 3, u, -DIMS.seat - 1, 'tick');
+  isl(28, -DIMS.seat - 3.5, `${inch(seatEnd + 1)}" seating length`, 'dim'); // between the first two stools
+  seg(seatEnd + 3, -DIMS.seat, seatEnd + 3, -WALL, 'dimline');
+  for (const v of [-DIMS.seat, -WALL]) seg(seatEnd + 2, v, seatEnd + 4, v, 'tick');
+  isl(seatEnd + 4.5, -(DIMS.seat + WALL) / 2 - 0.3, `${inch(DIMS.seat - WALL)}" seating depth, past the back wall (${inch(DIMS.seat)}" from the cabinet backs)`, 'dim start');
+  out.push(...fixtures(T, SPOT, ix, iy), ...fixtures(AL, HALO, ix, iy));
+  // People 74" tall facing the island, belly 3" off the counter front, seen from above. Each light (at the 96" ceiling, assumed)
+  // throws the body's slices (waist at the counter, shoulders, head) onto the counter; the shadow is their hull, clipped to the counter.
+  const people = [mid(I.plates, I.trash), mid(I.sink)];
+  const slices = u => [[7, 5, COUNTER + 8, TOP + BOX], [9.5, 5.5, COUNTER + 8, 61], [3.25, 4, COUNTER + 7, 74]] // rx, ry, center v, height (assumed proportions)
+    .flatMap(([rx, ry, v, h]) => Array.from({ length: 16 }, (_, k) => [u + rx * Math.cos(k * Math.PI / 8), v + ry * Math.sin(k * Math.PI / 8), h]));
+  const onCounter = ([lu, lv], [u, v, h]) => { const t = (CEILING - TOP - BOX) / (CEILING - h); return [lu + (u - lu) * t, lv + (v - lv) * t]; };
+  const hull = ps => { // monotone chain
+    ps.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), h = [];
+    for (const pass of [ps, [...ps].reverse()]) {
+      const s = h.length;
+      for (const p of pass) { while (h.length >= s + 2 && cr(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); }
+      h.pop();
+    }
+    return h;
+  };
+  out.push(`<clipPath id="counter"><rect x="${ix(-1)}" y="${iy(-DIMS.seat)}" width="${island.reduce((s, c) => s + c.w, 2)}" height="${COUNTER + 19.5}"/></clipPath>`);
+  for (const u of people) for (const [L, k] of [...T.map(L => [L, 'T']), ...AL.map(L => [L, 'A'])]) // class l-T / l-A: hidden with its light
+    out.push(`<polygon class="shadow l-${k}" clip-path="url(#counter)" points="${hull(slices(u).map(p => onCounter(L, p))).map(([u, v]) => `${ix(u)},${iy(v)}`).join(' ')}"/>`);
+  for (const u of people) {
+    out.unshift(`<ellipse class="person l-people" cx="${ix(u)}" cy="${iy(COUNTER + 8)}" rx="9.5" ry="5.5"/><ellipse class="person head l-people" cx="${ix(u)}" cy="${iy(COUNTER + 7)}" rx="3.25" ry="4"/>`);
+    isl(u, 41, '74" person', 'code l-people');
+  }
+  // Refinement sheet (2026-10-31): arrows from the two lights each working position relies on (the T over its counter, the A behind) to the head.
+  out.push('<marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e07000"/></marker>');
+  const ray = ([u0, v0], [u1, v1], cls) => out.push(`<line class="ray ${cls}" x1="${ix(u0)}" y1="${iy(v0)}" x2="${ix(u1)}" y2="${iy(v1)}" marker-end="url(#arrow)"/>`);
+  for (const [u, t, a] of [[people[0], T[1], AL[1]], [people[1], T[2], AL[2]]]) { ray([t[0], t[1] + 2], [u, COUNTER + 4], 'l-T'); ray([a[0], a[1] - 2], [u, COUNTER + 11], 'l-A'); }
+  for (const [u, v] of T) isl(u, v, 'task', 'lamp l-T');
+  for (const [u, v] of AL) isl(u, v, 'ambient', 'lamp l-A');
+  // X: toe-kick lights in front of each cabinet (not the appliance gaps or panels).
+  for (const c of island) if (c.kind !== 'gap') isl(mid(c), COUNTER + 2.5, 'accent', 'lamp l-X');
+} });
+legend(islandTop, true);
+islandTop.insertAdjacentHTML('beforebegin', `<p><b style="color: var(--green)">green</b>: work areas ·
+  gray: shadow each light (at the 96" ceiling) casts on the counter from a 74" person (checked: light on)</p>
+  <style>.shadow { fill: #000; fill-opacity: 0.15; } .person { fill: var(--muted); fill-opacity: 0.85; } .head { fill: var(--ink); }
+  .ray { stroke: #e07000; stroke-width: 0.5; }</style>
+  <p>Arrows: the two lights over each working position, aimed at the head (74"). Prep: task over the counter ahead, ambient in the aisle behind; their coverage overlaps on the counter. <a href="../docs/lighting.html">Lighting</a></p>`);
+</script>

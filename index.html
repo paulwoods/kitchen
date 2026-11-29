@@ -17,19 +17,16 @@
   .status a:hover { transform: translateY(-2px); border-color: var(--yellow); color: var(--ink); }
   .status b { font-size: 2rem; font-weight: 600; line-height: 1; color: var(--yellow); letter-spacing: -0.02em; }
   h2 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
-  h2.todo { margin: 48px 0 4px; font-size: 1.6rem; } h2.todo + .sub { margin-bottom: 16px; }
-  h3 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
-  .columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
-  section { padding: 20px 22px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+  hr { margin: 40px 0; border: 0; border-top: 1px solid var(--rule); }
+  .columns { display: grid; gap: 32px; }
+  section > :not(h2) { padding-left: 24px; }
   section > .sub { margin: 0 0 8px; font-size: 14px; } section > ul + .sub { margin-top: 12px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 9px 0; border-top: 1px solid var(--rule); } li:first-child { border-top: 0; padding-top: 0; }
+  li { padding: 9px 0; } li:first-child { padding-top: 0; }
   li > a:first-child { font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; min-height: 28px; align-items: center; }
   li > a:first-child:hover { color: var(--accent); text-decoration: underline; }
   li > span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
   li[data-p] span { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 8px; background: var(--yellow); color: #111; font-weight: 700; font-size: 12px; }
-  @media (min-width: 1100px) { section.wide { grid-column: span 2; } section.wide ul { columns: 2; column-gap: 32px; } section.wide li { break-inside: avoid; } section.wide li { border-top: 0; padding: 0 0 14px; }
-    .columns > section:last-child:nth-child(3n+1) { grid-column: 1 / -1; } .columns > section:last-child:nth-child(3n+1) ul { columns: 3; column-gap: 32px; } .columns > section:last-child:nth-child(3n+1) li { break-inside: avoid; border-top: 0; padding-top: 0; } }
   @media (max-width: 600px) { body { margin: 16px 16px 40px; } li > a:first-child { min-height: 44px; } .status a { min-height: 44px; } }
 </style>
 <main>
@@ -41,7 +38,7 @@
 
 <div class="columns">
 <section class="wide">
-<h2>Design</h2>
+<h2>1. Design</h2>
 <p class="sub">These are the design specs from the customer.</p>
 <ul>
   <li><a href="sketches/wall.html#wall-front">Wall front</a> <span>wall run from the aisle: fridge, pantry, oven, uppers, receptacles</span></li>
@@ -57,7 +54,7 @@
 </ul>
 </section>
 <section>
-<h2>Choices</h2>
+<h2>2. Choices</h2>
 <ul>
   <li><a href="docs/cabinets.html">Cabinets</a> <span>every cabinet and panel by run, plus the order summary</span></li>
   <li><a href="design/options.html">Options</a> <span>every product considered for each component, with MSRP and best price, the chosen one marked</span></li>
@@ -66,11 +63,10 @@
 </section>
 </div>
 
-<h2 class="todo">TODO</h2>
-<p class="sub">Everything not yet sorted into a section above, in its old groups.</p>
+<hr>
 <div class="columns">
 <section>
-<h3 id="open">Now</h3>
+<h2 id="open">3. Now</h2>
 <ul>
   <li><a href="docs/decisions.html#next">Next actions</a> <span>who is being chased for what, and when to follow up: the city, the structure, the trades, the countertop support</span></li>
   <li data-p="docs/decisions.html"><a href="docs/decisions.html#open">Open items</a> <span>26</span></li>
@@ -78,7 +74,7 @@
 <p class="sub">Open items are grouped by the step that waits on them; that step doesn't start while its group has one. Settled decisions are in each page's Decision log.</p>
 </section>
 <section>
-<h3>Before work starts</h3>
+<h2>4. Before Work Starts</h2>
 <ul>
   <li><a href="docs/existing.html">Existing Conditions</a> <span>the room as it stands, to measure on site; nothing recorded yet</span></li>
   <li><a href="docs/permits.html">Permits</a> <span>the City of Plano permits needed and who pulls each, square footage, fees</span></li>
@@ -87,7 +83,7 @@
 </ul>
 </section>
 <section>
-<h3>Pricing</h3>
+<h2>5. Pricing</h2>
 <ul>
   <li><a href="pricing/price.html">Price</a> <span>whole kitchen: Colonial cabinets, appliances, and lines still to bid</span></li>
   <li><a href="docs/cabinets.html#island">Quotes by cabinet</a> <span>every quote side by side in the island and wall tables</span></li>
@@ -96,14 +92,14 @@
 </ul>
 </section>
 <section>
-<h3>The work</h3>
+<h2>6. The Work</h2>
 <ul>
   <li><a href="docs/sequence.html">Sequence</a> <span>draft order of work by trade, demolition to move-in</span></li>
   <li><a href="docs/demolition.html">Demolition</a> <span>the dumpster: 20-yard roll-off, Plano's permitted haulers, what to ask</span></li>
 </ul>
 </section>
 <section>
-<h3>Old design</h3>
+<h2>7. Old Design</h2>
 <ul>
   <li><a href="docs/design-package.html">Design Package</a> <span>index of the design documents in six groups: where each is, its date and status; not released for construction</span></li>
   <li><a href="docs/electrical.html">Electrical</a> <span>circuit, voltage and connection per appliance</span></li>
@@ -112,14 +108,14 @@
 </ul>
 </section>
 <section>
-<h3>Stone</h3>
+<h2>8. Stone</h2>
 <ul>
   <li><a href="docs/backsplash.html">Backsplash</a> <span>stone or tile comparison, planned sample test, three requests</span></li>
   <li><a href="docs/pick.html">Pick</a> <span>working schedule: five material rows, sample check, backsplash details, hold points</span></li>
 </ul>
 </section>
 <section>
-<h3>For the trades</h3>
+<h2>9. For the Trades</h2>
 <ul>
   <li>General contractor (the owner) <span><a href="docs/sequence.html">Sequence</a>, then the <a href="#open">open items</a> and <a href="docs/trades.html">Trades</a></span></li>
   <li>Cabinet maker <span><a href="docs/cabinets.html#order-summary">order summary</a>, <a href="docs/cabinets.html#island">island</a> and <a href="docs/cabinets.html#wall">wall</a> tables, both front sketches</span></li>

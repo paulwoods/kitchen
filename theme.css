@@ -3,8 +3,8 @@
 @media screen {
   :root {
     color-scheme: dark;
-    --paper: #16181d; --sheet: #22252c; --ink: #e4e6eb; --muted: #a0a6b2; --rule: #3a3f4a;
-    --head: #2c313b; --band: #272b33; --link: #8ab4f8; --red: #ff8a80; --green: #6fcf97; --yellow: #f0c43c;
+    --paper: #141618; --sheet: #1d2023; --ink: #ebe7df; --muted: #b5b0a6; --rule: #363a3e;
+    --head: #262a2e; --band: #212427; --link: #74c3d6; --accent: #8fd3e3; --red: #ff8a80; --green: #6fcf97; --yellow: #f0c43c;
     --grid: #3a4d66; --grid-bold: #5b7aa0;
   }
 }

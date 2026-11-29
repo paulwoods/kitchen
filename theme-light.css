@@ -1,8 +1,25 @@
-/* Light page colors: the sketches on screen, and every page when printed for the trades.
-   Material colors in the drawings (cabinets, counter, appliances) are literal and stay out of here. */
+/* Light page colors: the light button's choice, and every page when printed for the trades.
+   Material colors in the drawings (cabinets, counter, appliances) are literal and stay out of here.
+   Palette putty-black-teal (2026-11-29): warm stone ground, black ink, teal accent. Type: Hanken Grotesk. */
+@import url(https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap);
 :root {
   color-scheme: light;
-  --paper: #fbfaf5; --sheet: #fff; --ink: #223; --muted: #667; --rule: #ccd;
-  --head: #eef2f7; --band: #f4f6f9; --link: #2a5d9f; --red: #a33; --green: #1f6b3a; --yellow: #8a6d00;
+  --paper: #e9e6e0; --sheet: #f7f5f1; --ink: #0f0f0f; --muted: #4d4943; --rule: #cbc6bc;
+  --head: #dedad3; --band: #e3dfd8; --link: #1d5a6a; --accent: #256f82; --red: #a33; --green: #1f6b3a; --yellow: #8a6d00;
   --grid: #bcd3ea; --grid-bold: #8fb2d6;
+  --font: "Hanken Grotesk", system-ui, sans-serif;
 }
+@media print { :root { --paper: #fff; --sheet: #fff; } }
+
+/* Shared type and states. "html body" outranks each page's own "body" rule, so the face applies everywhere. */
+html body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+html { scroll-padding-top: var(--navh, 0px); }
+h1 { font-size: 2.25rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+h2 { font-weight: 600; letter-spacing: -0.01em; }
+td, th { font-variant-numeric: tabular-nums; }
+th { font-weight: 600; }
+tr:hover > td { background-image: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent), color-mix(in srgb, var(--accent) 7%, transparent)); }
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+a:hover { text-decoration-thickness: 2px; color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

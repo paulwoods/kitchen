@@ -96,10 +96,11 @@ if (sheet) {
   btn.onclick = () => { setTheme(light = !light); try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {} };
   nav.querySelector('.bar').append(btn);
 }
-(header ?? document.body).prepend(nav);
+const framed = self !== top; // a page shown inside another (the New layout sheet in the engineer's email on clarification.html) gets no bar
+if (!framed) (header ?? document.body).prepend(nav);
 // Full bleed: the bar reaches past the body's margin, whatever the page sets.
 if (!header) { const m = getComputedStyle(document.body); nav.style.margin = `-${m.marginTop} -${m.marginRight} 24px -${m.marginLeft}`; }
-if (!header) document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#${(document.querySelector('main, h1') ?? document.body).id ||= 'content'}">Skip to content</a>`);
+if (!header && !framed) document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#${(document.querySelector('main, h1') ?? document.body).id ||= 'content'}">Skip to content</a>`);
 // Anchored headings land below the sticky bar.
 new ResizeObserver(() => document.documentElement.style.setProperty('--navh', header ? '0px' : nav.offsetHeight + 8 + 'px')).observe(nav);
 // A pill after each label counting the open items on that page (every <ol> after h2#open).

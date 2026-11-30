@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Existing Sketch · Galley Kitchen</title>
+<script src="../kitchen.js"></script>
+<script src="sketch.js"></script>
+<body>
+<h1>Existing Sketch</h1>
+<p data-rev><b>Revision T</b> · 2026-11-29</p>
+<p><a href="../index.html">index</a> · <a href="#existing">Existing</a> · <a href="new.html">New layout</a> · <a href="../docs/existing.html">Existing conditions</a></p>
+<script>
+// Existing: the floor plan as it stands, the old kitchen walls solid and no new kitchen (2026-11-29). Page x = OX + x, page y = OY + y, inches from the inside faces of the outer wall (left) and the top wall.
+// WALLS and OLD_WALLS are copied from new.html; keep them in step.
+{
+  const OX = 55, OY = 17;
+  // Traced from the floor plan drawing (since deleted), to the nearest 1/2". [x1, y1, x2, y2, marks across the wall along its length]
+  const WALLS = [
+    [-5, -5, 383.5, 0, [10, 81, 88, 150.5, 161, 231, 293.5, 342]],
+    [-5, -5, 0, 452.5, [80, 127, 225.5, 231, 302.5, 309.5]],
+    [-16, 225.5, -5, 309.5, [231, 302.5]],
+    [-5, 447, 247, 452.5],
+    [383.5, 0, 388.5, 143, [88, 134.5]],
+    [245.5, -5, 250.5, 143],
+    [250.5, 138, 343, 143],
+    [375, 138, 422.5, 143],
+    [455.5, 138, 583.5, 143, [530, 556.5]],
+    [460.5, 138, 466, 148],
+    [578.5, 138, 583.5, 454.5, [191, 239]],
+    [293.5, 449.5, 583.5, 454.5, [340.5, 410.5]],
+    [293.5, 330.5, 299, 454.5],
+    [465.5, 334, 471, 454.5],
+    [465.5, 287, 471, 310],
+    [299, 287, 583.5, 292],
+    [293.5, 182, 299, 296.5, [234.5, 270]],
+    [299, 182, 342.5, 187.5, [301.5, 323.5]],
+    [336.5, 187.5, 342.5, 287],
+    [364.5, 182, 379, 187.5],
+    [374, 187.5, 379, 223.5],
+    [374, 218, 461, 223.5],
+    [455.5, 182, 461, 287],
+    [460.5, 177, 466, 187.5],
+    [247, 417, 299, 422],
+    [241.5, 405.5, 247, 452.5],
+    [109, 429, 114, 447.5],
+  ];
+  // The existing kitchen walls: the 165", 106" and 136" walls with the closet stubs as one outline, then the 65" wall.
+  const OLD_WALLS = 'M77 198.5H247.5V347H242V314.5H106V281.5H111V309.5H149V281.5H154V309.5H242V203.5H77Z M0 309.5H65V314.5H0Z';
+
+  const out = [`<style>
+    .house-wall { fill: var(--sheet); stroke: var(--ink); stroke-width: 0.6; } .house-mark { stroke: var(--ink); stroke-width: 0.4; }
+    .house-notes text { font-size: 4.4px; } .house-notes line { stroke: var(--ink); stroke-width: 0.4; }
+  </style>`];
+  for (const [x1, y1, x2, y2, marks = []] of WALLS) {
+    out.push(`<rect x="${OX + x1}" y="${OY + y1}" width="${x2 - x1}" height="${y2 - y1}" class="house-wall"/>`);
+    for (const m of marks) out.push(x2 - x1 > y2 - y1
+      ? `<line x1="${OX + m}" y1="${OY + y1}" x2="${OX + m}" y2="${OY + y2}" class="house-mark"/>`
+      : `<line x1="${OX + x1}" y1="${OY + m}" x2="${OX + x2}" y2="${OY + m}" class="house-mark"/>`);
+  }
+  out.push(`<path d="${OLD_WALLS}" transform="translate(${OX} ${OY})" class="house-wall"/>`);
+
+  // Notes, in the plan's inches. side -1 puts a vertical dimension's label on its left.
+  const notes = [];
+  const label = (x, y, s) => notes.push(`<text x="${x}" y="${y}">${s}</text>`);
+  const seg = (x1, y1, x2, y2) => notes.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+  const dim = (x1, y1, x2, y2, side = 1) => {
+    const v = x1 === x2, [tx, ty] = v ? [2, 0] : [0, 2]; // end ticks, across the line
+    seg(x1, y1, x2, y2);
+    for (const [x, y] of [[x1, y1], [x2, y2]]) seg(x - tx, y - ty, x + tx, y + ty);
+    label((x1 + x2) / 2 + (v ? 8 * side : 0), (y1 + y2) / 2 + (v ? 1.5 : -1.5), `${inch(Math.abs(x2 - x1 + y2 - y1))}"`); // beside the line
+  };
+  dim(77, 190.5, 242, 190.5); // the 165" wall, to the 106" wall's inside face
+  dim(255.5, 203.5, 255.5, 309.5); // the 106" wall, to the 136" wall
+  dim(106, 324, 242, 324); // the 136" wall
+  dim(0, 324, 65, 324); // the 65" wall
+  dim(65, 324, 106, 324); label(85.5, 331, 'doorway'); // between the 65" and 136" walls
+  dim(100, 281.5, 100, 309.5, -1); dim(160, 281.5, 160, 309.5); // the closet stubs off the 136" wall
+  const DX = -43; // the 447" dimension, left of the bay
+  for (const y of [0, 447]) seg(DX - 2, y, -5, y); // extension lines to the outer wall
+  dim(DX, 0, DX, 447);
+  out.push(`<g class="house-notes" transform="translate(${OX} ${OY})">${notes.join('')}</g>`);
+
+  page('Existing', 'Floor plan as it stands, the existing kitchen walls solid', OX + 583.5 + 12, OY + 454.5 + 12, OY, out, ['from the outer wall', 'from the top wall', -1, OX]);
+}
+</script>

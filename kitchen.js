@@ -1,4 +1,4 @@
-// Revision O · 2026-11-27 (raise both when a size or a run changes)
+// Revision P · 2026-11-29 (raise both when a size or a run changes)
 // The kitchen, one source for the drawings and the docs. Inches. A plain script (not a module) so the pages still work when opened from the folder.
 // Text pages show these values with <span data-k="name or expression">fallback</span> (nav.js fills them in, e.g. data-k="counter + seat").
 const DIMS = {
@@ -149,3 +149,22 @@ const orderSummary = (() => {
 
 DIMS.islandLen = RUNS.island.reduce((s, c) => s + c.w, 0);
 DIMS.wallLen = RUNS.wall.reduce((s, c) => s + c.w, 0);
+
+// Flooring (2026-11-29): the open floor only; the cabinets sit on the subfloor. Drawn on sketches/flooring.html, priced on pricing/price.html.
+// Pieces [name, x, y, w, h], inches: x from the island's left end, y from its cabinet backs toward the room wall.
+DIMS.spices = 48 + 5.5; // the island's left end from the inside face of the house's outer wall (the New layout sketch)
+DIMS.waste = 0.15;      // herringbone cuts and waste, an estimate until the floor installer gives one
+const FLOOR = (() => {
+  const { depth, counter, aisle, wall, seat, spices, wallLen } = DIMS, room = 2 * counter + aisle; // room: the room wall's face
+  const find = (run, f) => { let u = 0; for (const c of RUNS[run]) { if (f(c)) return [u, c.w]; u += c.w; } };
+  const [fu, fw] = find('wall', c => c.fridge), [du, dw] = find('island', c => c.dishwasher);
+  const pieces = [
+    ['aisle', -spices, depth, spices + wallLen, room - 2 * depth], // box front to box front (under the toe kicks), from the outer wall to the wall run's end
+    ['nook', -spices, room - depth, spices - wall, depth],         // between the outer wall and the side wall at Coffee
+    ['fridge', wallLen - fu - fw, room - depth, fw, depth],         // the wall run is seen from the island, so its left end is at the right
+    ['dishwasher', du, 0, dw, depth],
+    ['island end', -spices, -seat, spices, seat + depth],          // left of the island and its seating overhang
+  ];
+  const area = pieces.reduce((s, p) => s + p[3] * p[4], 0) / 144; // sq ft
+  return { pieces, area, buy: area * (1 + DIMS.waste) };
+})();

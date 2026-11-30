@@ -24,7 +24,7 @@ It is the plan for this one kitchen, not a general kitchen-design tool: real mod
 
 - Opened locally from the project folder or `python3 -m http.server`; not published.
 - Read on a computer while planning, and handed to trades as a reference for quoting and building.
-- Pages: `index.html`; in `sketches/`, the sketch pages (`wall.html`: wall front and top; `island.html`: island front and top; `framing.html`: the island's back wall; `house.html`: the floor plan); in `drawings/`, the 3D model (`model.html`, `island.html`, `wall.html`); in `docs/`, the design pages (`cabinets.html`, `electrical.html`, `lighting.html`, `walls.html`, the stone pages) and the job pages (`decisions.html`, `existing.html`, `permits.html`, `trades.html`, `sequence.html`, `demolition.html`); in `pricing/`, the price page and the quotes' data files.
+- Pages: `index.html`; in `sketches/`, the sketch pages (`wall.html`: wall front and top; `island.html`: island front and top; `framing.html`: the island's back wall; `new.html`: the floor plan); in `drawings/`, the 3D model (`model.html`, `island.html`, `wall.html`); in `docs/`, the design pages (`cabinets.html`, `electrical.html`, `lighting.html`, `walls.html`, the stone pages) and the job pages (`decisions.html`, `existing.html`, `permits.html`, `trades.html`, `sequence.html`, `demolition.html`); in `pricing/`, the price page and the quotes' data files.
 - Sketches are drawn on graph paper by `sketch.js` (1 square = 6", bold line every 30").
 
 ## Capabilities and Constraints

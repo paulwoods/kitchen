@@ -4,7 +4,7 @@
 // which the canvas subtracts from the window height.
 // An entry [label, [links]] is a drop-down menu of those links (2026-11-29: the sketch pages and the three model pages; index.html lists them separately).
 const groups = [
-  ['Design', [['Sketches', [['sketches/wall.html', 'Wall'], ['sketches/island.html', 'Island'], ['sketches/framing.html', 'Framing'], ['sketches/house.html', 'House']]], ['3D Model', [['drawings/model.html', 'Model'], ['drawings/island.html', 'Island'], ['drawings/wall.html', 'Wall']]], ['docs/countertop.html', 'Countertop']]],
+  ['Design', [['Sketches', [['sketches/existing.html', 'Existing'], ['sketches/new.html', 'New layout'], ['sketches/wall.html', 'Wall'], ['sketches/island.html', 'Island'], ['sketches/framing.html', 'Framing'], ['sketches/flooring.html', 'Flooring']]], ['3D Model', [['drawings/model.html', 'Model'], ['drawings/island.html', 'Island'], ['drawings/wall.html', 'Wall']]], ['docs/countertop.html', 'Countertop']]],
   ['Choices', [['docs/cabinets.html', 'Cabinets'], ['design/options.html', 'Options'], ['docs/countertop-2.html', 'Countertop 2']]],
   ['To do', [['docs/decisions.html', 'Decisions'], ['docs/existing.html', 'Existing'], ['docs/permits.html', 'Permits'], ['docs/trades.html', 'Trades'], ['docs/clarification.html', 'Clarifications'], ['pricing/price.html', 'Price']]],
   ['The work', [['docs/sequence.html', 'Sequence'], ['docs/demolition.html', 'Demolition']]],

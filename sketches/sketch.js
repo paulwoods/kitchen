@@ -404,13 +404,13 @@ function plan(title, run, opts = {}) {
   }
   // opts.extra: draws more on top (out: raw svg strings), given the page x of a u and the page y of a v (as in P).
   opts.extra?.({ out, text, x: u => P(u, 0)[0], y: v => P(0, v)[1] });
-  if (opts.raw) return { out, oy: BACKY }; // the shapes only, to place in another drawing (the House)
+  if (opts.raw) return { out, oy: BACKY }; // the shapes only, to place in another drawing (the New layout)
   return page(title, `Plan of the ${isl ? 'island' : 'wall run'}`, W, H, BACKY, out, ['from the left end', isl ? 'from the cabinet backs' : 'from the wall', -1]);
 }
 
 // Adds a drawing to the page as a <section> (id: the title, e.g. #wall-front), on graph paper with bold lines every BOLD" from (MARGIN, oy).
 // axes: how to say x (from MARGIN, or from axes[3]) and y (up from oy) in the tape measure's readout. Returns the svg.
-const REV = 'S · 2026-11-29'; // revision and date printed on every sheet; bump both when a sheet changes
+const REV = 'T · 2026-11-29'; // revision and date printed on every sheet; bump both when a sheet changes
 function page(title, view, W, H, oy, out, axes) {
   const n = document.querySelectorAll('section.sketch').length; // keeps the pattern ids apart when a page has several drawings
   const [rev, date] = REV.split(' · ');

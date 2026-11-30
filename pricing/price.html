@@ -21,7 +21,7 @@
   }
 </style>
 <h1>Price</h1>
-<p><b>Revision U</b> · 2026-11-27</p>
+<p><b>Revision V</b> · 2026-11-29</p>
 <p class="sub">The whole kitchen, as planned · prices read 2026-10-31 · <a href="../index.html">index</a></p>
 
 <p class="total">Priced so far <b data-known></b> · <span data-tbd></span></p>
@@ -33,6 +33,7 @@ Appliance prices are one US retailer's web price each, read 2026-10-31; most wer
 <tr><th>item</th><th>qty</th><th>each</th><th>total</th><th>notes</th></tr>
 </table>
 
+<script src="../kitchen.js"></script>
 <script src="quote-cabinets-colonial.js"></script>
 <script>
 const colonial = quotes[0].lines.reduce((n, [, , qty, , s, g]) => n + (s + g) * qty, 0);
@@ -64,7 +65,7 @@ const rows = [
   ['Slab freight', 1, null, 'Go-Granite quotes it by ZIP code.', 400],
   ['Countertop fabrication and installation', 1, null, '<a href="../docs/trades.html#fabricator">Trades</a>: Go-Granite is quoting slab, fabrication and install together (2026-11-17); fabricator otherwise tentatively <a href="https://www.thestumblestone.us/">The Stumble Stone</a>, Dallas; not quoted. Island <span data-k="islandLen">192</span>" plus 1" overhangs × <span data-k="counter">25</span>" deep plus the strip past the cabinet backs; wall run 84" (Garage through Coffee; the fridge, panels, pantry and OVD3393 get no counter). Island seam expected between plates and trash. Sink and cooktop cutouts, 1 1/4" button hole. Eased edge. No subtop. Templating after the cabinets are in.', 3000],
   ['Iron Supports hidden flat bracket, 16", matte black', 7, 35, '<a href="https://ironsupports.com/products/hidden-granite-countertop-flat-bracket">Iron Supports</a>, price read 2026-11-15, size and count checked against its size and quantity guide the same day (85 3/4" counter, 15" overhang, 4" framing), 2.5" × 1/2" steel, rated 325 lb each on solid framing. Holds up the island seating overhang behind spices, cooktop and plates; the layout follows that guide (decided 2026-11-15).'],
-  ['Flooring', 1, null, '<a href="../design/options.html#flooring">Flooret Soho</a>, Modin Herringbone LVP, $5.85/sq ft at Flooret on 2026-11-20 (Black Friday; $6.50 regular, the same at Home Depot; <a href="../design/options.html#flooring">Options</a>) plus about 15% waste; the room isn\'t measured. <a href="../docs/trades.html#floor">Trades</a>: installer not found.', 2500],
+  ['Flooret Soho Modin Herringbone LVP, sq ft', Math.ceil(FLOOR.buy), 5.85, '<a href="../design/options.html#flooring">Options</a>: $5.85/sq ft at Flooret on 2026-11-20 (Black Friday; $6.50 regular, the same at Home Depot). The open floor on the <a href="../sketches/flooring.html#flooring">Flooring sketch</a>, ' + FLOOR.area.toFixed(1) + ' sq ft, plus ' + DIMS.waste * 100 + '% herringbone waste; from the plan, the room isn\'t measured.'],
   ['Backsplash, wall run', 1, null, 'Stone from the two slabs, 84" × 18 1/4" in four pieces with receptacle cutouts; fabrication and installation TBD, and the fabricator confirms the yield. None on the island.', 600],
   'Labor',
   ['Slab scan', 1, null, '<a href="../docs/trades.html#scanner">Trades</a>: Whether the slab is post-tensioned, and the cables and pipes along the trench, the island wall\'s anchor lines and the beam\'s posts, marked on the slab before anything is cut (<a href="../docs/sequence.html#slab">Sequence</a>). A guess, no quote.', 500],
@@ -73,6 +74,7 @@ const rows = [
   ['Dumpster, 20-yard roll-off', 1, null, 'For the demolition, from a hauler Plano permits; Republic Services is the only one that takes a mixed load (<a href="../docs/demolition.html#dumpster">Demolition</a>). Advertised Plano prices run about $555–$700 for 7 days and about 2 tons.', 600],
   ['Load bearing wall beam replacement', 1, null, '<a href="../docs/trades.html#wall-company">Trades</a>: The load bearing wall where the island goes comes out and a beam takes its load: engineer\'s design, temporary shoring, removing the wall, beam and posts, any footings, and clearing whatever runs in the wall. Span, size and flush or dropped not known until the engineer has seen it (<a href="../docs/sequence.html#slab">Sequence</a>).', 8000],
   ['Cabinet installation', 1, null, '<a href="../docs/trades.html#installer">Trades</a>: Colonial ships assembled. Hang and level both runs, the pantry and the REP panels (the owner scribes, <a href="../docs/sequence.html#log">Sequence</a>); cut and fit the toe kick covers; rip the riser molding; cut the cooktop and trash cabinet backs for the boxes in the island back wall. The owner cuts and trims the OVD3393 opening and supports its shelf (<a href="../docs/sequence.html#log">Sequence</a>); this estimate still includes that labor.', 3000],
+  ['Flooring installation, sq ft', Math.ceil(FLOOR.area), null, '<a href="../docs/trades.html#floor">Trades</a>: Lay the floating herringbone on the open floor of the <a href="../sketches/flooring.html#flooring">Flooring sketch</a> after the cabinets, into the dishwasher and fridge openings; transitions at the openings are <a href="../docs/decisions.html#floor">open</a>. Herringbone LVP usually runs about $4–8/sq ft to lay.', 6],
   ['Electrical', 1, null, '<a href="../docs/trades.html#electrician">Trades</a>: Per <a href="../docs/electrical.html">Electrical</a>: 30 A 240 V for the cooktop, 40 A 240 V for the combination oven (j box in the oven column, above the unit), circuits for the dishwasher, disposal, fridge and hood, GFCI receptacles on the wall and in the island back wall, the trash cabinet receptacle and the cooktop j box in that wall, the sink base receptacle, under-cabinet and glass cabinet light feeds, the four Caséta dimmers (Picos are battery), ceiling lights and the toe-kick drivers.', 5000],
   ['Slab trench', 1, null, '<a href="../docs/trades.html#concrete">Trades</a>: About 60" of the slab, cut and patched, for the extra electrical wires and the new supply lines to the island.', 1200],
   ['Plumbing', 1, null, '<a href="../docs/trades.html#plumber">Trades</a>: Island sink drain with a loop vent or AAV, sink, faucet, disposal, dishwasher hookup and drain loop, fridge water line, PEX from the attic down to a recessed ice maker outlet box with its shutoff valve, insulated in the attic. Existing connections are close, so no trenching is expected.', 2500],

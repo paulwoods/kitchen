@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Flooring Sketch · Galley Kitchen</title>
+<script src="../kitchen.js"></script>
+<script src="sketch.js"></script>
+<body>
+<h1>Flooring Sketch</h1>
+<p data-rev><b>Revision T</b> · 2026-11-29</p>
+<p><a href="../index.html">index</a> · <a href="#flooring">Flooring</a> · <a href="new.html">New layout</a></p>
+<script>
+// Flooring: the open floor to lay, for the floor installer (2026-11-29). The pieces, the area and the waste are FLOOR in ../kitchen.js.
+// The New layout sheet cropped to the kitchen: page x = OX + x, page y = OY + y, inches from the inside faces of the outer wall (left) and the top wall.
+{
+  const OX = 28, OY = -170; // the crop: the outer wall's bay at the left, the island's seating overhang at the top
+  const S = DIMS.spices, BACKS = 203.5, n = wallLen, ZWALL = 2 * COUNTER + AISLE; // BACKS: the island's cabinet backs from the top wall (new.html); ZWALL: the room wall's face from them
+  const W = OX + S + n + 14, H = OY + BACKS + ZWALL + WALL + 14;
+  const out = [`<style>
+    .house-wall { fill: var(--sheet); stroke: var(--ink); stroke-width: 0.6; } .house-mark { stroke: var(--ink); stroke-width: 0.4; }
+    .cab { fill: #8a8f99; stroke: #223; stroke-width: 0.3; } /* the cabinets and walls the floor stops at, plain grey */
+    .floor-area { fill: #2f7de1; fill-opacity: 0.3; } /* no outline: the pieces touch */
+    .floor-notes text { font-size: 3.2px; } .floor-notes .arrow { stroke: var(--ink); stroke-width: 0.5; fill: none; }
+    .floor-table { border-collapse: collapse; margin: 16px 0; background: var(--sheet); font-variant-numeric: tabular-nums; }
+    .floor-table th, .floor-table td { border: 1px solid var(--rule); padding: 6px 12px; text-align: left; } .floor-table td + td { text-align: right; }
+    .floor-table th { background: var(--head); } .floor-table tr.sum td { font-weight: 600; }
+  </style>`];
+  // The outer wall and its bay, from the New layout sheet's WALLS: [x1, y1, x2, y2, marks across the wall along its length]
+  for (const [x1, y1, x2, y2, marks] of [[-5, -5, 0, 452.5, [225.5, 231, 302.5, 309.5]], [-16, 225.5, -5, 309.5, [231, 302.5]]]) {
+    out.push(`<rect x="${OX + x1}" y="${OY + y1}" width="${x2 - x1}" height="${y2 - y1}" class="house-wall"/>`);
+    for (const m of marks) out.push(`<line x1="${OX + x1}" y1="${OY + m}" x2="${OX + x2}" y2="${OY + m}" class="house-mark"/>`);
+  }
+
+  // In inches from here on: x from the island's left end, y from its cabinet backs, as FLOOR.pieces.
+  const g = [];
+  const rect = (x, y, w, h, cls) => g.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`);
+  const text = (x, y, s) => g.push(`<text x="${x}" y="${y}">${s}</text>`);
+  for (const [, x, y, w, h] of FLOOR.pieces) rect(x, y, w, h, 'floor-area');
+  rect(0, -WALL, DIMS.islandLen, WALL, 'cab'); // the island's back wall
+  for (const c of island) if (c.kind !== 'space') rect(c.u, 0, c.w, c.d || DEPTH, c.kind === 'gap' ? 'gap' : 'cab');
+  for (const c of wall) if (c.kind !== 'space') { const d = c.d || DEPTH; rect(n - c.u - c.w, ZWALL - d, c.w, d, c.kind === 'gap' ? 'gap' : 'cab'); } // seen from the island: left end at the right
+  rect(-WALL, ZWALL, n + WALL, WALL, 'house-wall'); // the room wall behind the wall run
+  rect(-WALL, ZWALL - DEPTH, WALL, DEPTH, 'house-wall'); // the side wall at Coffee
+  for (const [name, x, y, w, h] of FLOOR.pieces) {
+    const cx = x + w / 2, cy = y + (name === 'aisle' ? 12 : h / 2 - 2);
+    text(cx, cy, name);
+    text(cx, cy + 4, `${inch(w)}" × ${inch(h)}"`);
+    text(cx, cy + 8, `${(w * h / 144).toFixed(1)} sq ft`);
+  }
+  // Herringbone direction: down the length of the aisle.
+  const ay = DEPTH + 38, a0 = 20, a1 = n - 20;
+  g.push(`<path class="arrow" d="M${a0} ${ay}H${a1} M${a0 + 4} ${ay - 2.5}L${a0} ${ay}L${a0 + 4} ${ay + 2.5} M${a1 - 4} ${ay - 2.5}L${a1} ${ay}L${a1 - 4} ${ay + 2.5}"/>`);
+  text((a0 + a1) / 2, ay + 6, 'herringbone runs down the length of the aisle');
+  out.push(`<g class="floor-notes" transform="translate(${OX + S} ${OY + BACKS})">${g.join('')}</g>`);
+
+  const svg = page('Flooring', 'The open floor to lay, shaded blue; the cabinets (grey) sit on the subfloor', W, H, OY, out, ['from the outer wall', 'from the top wall', -1, OX]);
+  const row = (a, b = '', c = '', d = '', cls = '') => `<tr class="${cls}"><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`;
+  svg.insertAdjacentHTML('afterend', `<table class="floor-table">
+    <tr><th>piece</th><th>width</th><th>depth</th><th>sq ft</th></tr>
+    ${FLOOR.pieces.map(([name, , , w, h]) => row(name, `${inch(w)}"`, `${inch(h)}"`, (w * h / 144).toFixed(1))).join('')}
+    ${row('total', '', '', FLOOR.area.toFixed(1), 'sum')}
+    ${row(`waste, ${DIMS.waste * 100}% (herringbone)`, '', '', (FLOOR.buy - FLOOR.area).toFixed(1))}
+    ${row('to buy', '', '', FLOOR.buy.toFixed(1), 'sum')}
+  </table>
+  <p><a href="../design/options.html#flooring">Flooret Soho</a> Modin Herringbone LVP, 7 mm, floating, laid after the cabinets into the dishwasher and fridge openings (<a href="../docs/sequence.html">Sequence</a>, step 26). Sizes are from the plan, not measured on site. Transitions at the openings are an <a href="../docs/decisions.html#floor">open item</a>.</p>`);
+}
+</script>

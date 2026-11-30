@@ -4,16 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../nav.js" defer></script>
 <link rel="stylesheet" href="../theme.css">
-<title>House Sketch · Galley Kitchen</title>
+<title>New layout · Galley Kitchen</title>
 <script src="../kitchen.js"></script>
 <script src="sketch.js"></script>
 <body>
-<h1>House Sketch</h1>
-<p data-rev><b>Revision S</b> · 2026-11-29</p>
-<p><a href="../index.html">index</a> · <a href="#house">House</a></p>
+<h1>New layout</h1>
+<p data-rev><b>Revision T</b> · 2026-11-29</p>
+<p><a href="../index.html">index</a> · <a href="existing.html#existing">Existing</a> · <a href="flooring.html#flooring">Flooring</a></p>
 <script>
-// House: the floor plan with the kitchen in place. Page x = OX + x, page y = OY + y, inches from the inside faces of the outer wall (left) and the top wall.
-// The flooring is shaded blue.
+// New layout: the floor plan with the kitchen in place. Page x = OX + x, page y = OY + y, inches from the inside faces of the outer wall (left) and the top wall.
+// The flooring is on its own sheet, flooring.html.
 {
   const OX = 55, OY = 17;
   // Traced from the floor plan drawing (since deleted), to the nearest 1/2". [x1, y1, x2, y2, marks across the wall along its length]
@@ -48,14 +48,13 @@
   ];
   // The existing kitchen walls: the 165", 106" and 136" walls with the 38" stubs as one outline, then the 65" wall, open at the outer wall.
   const OLD_WALLS = 'M77 198.5H247.5V347H242V314.5H106V281.5H111V309.5H149V281.5H154V309.5H242V203.5H77Z M0 309.5H65V314.5H0';
-  const SPICES = 48 + 5.5, BACKS = 203.5; // the spices cabinet's left edge from the outer wall; the island's cabinet backs, on the kitchen face of the old 165" wall, from the top wall
+  const SPICES = DIMS.spices, BACKS = 203.5; // the island's left end from the outer wall (../kitchen.js); the island's cabinet backs, on the kitchen face of the old 165" wall, from the top wall
 
   const out = [`<style>
     .house-wall { fill: var(--sheet); stroke: var(--ink); stroke-width: 0.6; } .house-mark { stroke: var(--ink); stroke-width: 0.4; }
     .old-wall { fill: none; stroke: #ff4fa3; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .kit text, .kit .dimline, .kit .tick { display: none; }
     .house-notes text { font-size: 4.4px; } .house-notes line { stroke: var(--ink); stroke-width: 0.4; }
-    .floor-area { fill: #2f7de1; fill-opacity: 0.3; } /* no outline: the pieces touch */
   </style>`];
   for (const [x1, y1, x2, y2, marks = []] of WALLS) {
     out.push(`<rect x="${OX + x1}" y="${OY + y1}" width="${x2 - x1}" height="${y2 - y1}" class="house-wall"/>`);
@@ -83,16 +82,6 @@
     for (const [x, y] of [[x1, y1], [x2, y2]]) seg(x - tx, y - ty, x + tx, y + ty);
     label((x1 + x2) / 2 + (x1 === x2 ? 8 : 0), (y1 + y2) / 2 + (x1 === x2 ? 1.5 : -1.5), s); // beside the line
   };
-  // Flooring [x, y, w, h]: the aisle from the left house wall to the wall run's end, box front to box front (under the toe kicks);
-  // the nook between the side wall at Coffee and the left house wall, out to the room wall's line; under the fridge and the dishwasher;
-  // and left of the island and its seating overhang, to the left house wall.
-  {
-    const y0 = DEPTH, y1 = ZWALL - DEPTH, F = wall.find(c => c.fridge), D = island.find(c => c.dishwasher);
-    const areas = [[-SPICES, y0, SPICES + n, y1 - y0], [-SPICES, y1, SPICES - WALL, DEPTH],
-      [n - F.u - F.w, y1, F.w, DEPTH], [D.u, 0, D.w, DEPTH], [-SPICES, -DIMS.seat, SPICES, DIMS.seat + DEPTH]];
-    for (const [x, y, w, h] of areas) notes.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="floor-area"/>`);
-    label(DIMS.islandLen / 2, y0 + 16, `flooring ${(areas.reduce((s, [, , w, h]) => s + w * h, 0) / 144).toFixed(1)} sq ft`);
-  }
   const same = u => u;
   notes.push(...fixtures(T, SPOT, same, same), ...fixtures(AL, HALO, same, same)); // task and ambient lights
   for (const c of island) if (c.name) label(c.u + c.w / 2, COUNTER + 5, c.name);
@@ -109,6 +98,7 @@
   dim(DX, -BACKS, DX, 447 - BACKS, '447"');
   out.push(`<g class="house-notes" transform="${place}">${notes.join('')}</g>`);
 
-  page('House', 'Floor plan with the kitchen in place; existing kitchen walls dashed pink; flooring shaded blue', OX + 583.5 + 12, OY + 454.5 + 12, OY, out, ['from the outer wall', 'from the top wall', -1, OX]);
+  page('New layout', 'Floor plan with the kitchen in place; existing kitchen walls dashed pink; flooring on the Flooring sheet', OX + 583.5 + 12, OY + 454.5 + 12, OY, out, ['from the outer wall', 'from the top wall', -1, OX]);
+  document.getElementById('new-layout').removeAttribute('id'); // no anchor on this sheet: links go to new.html
 }
 </script>

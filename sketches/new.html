@@ -9,7 +9,7 @@
 <script src="sketch.js"></script>
 <body>
 <h1>New layout</h1>
-<p data-rev><b>Revision U</b> · 2026-12-02</p>
+<p data-rev><b>Revision V</b> · 2026-12-03</p>
 <p><a href="../index.html">index</a> · <a href="existing.html#existing">Existing</a> · <a href="flooring.html#flooring">Flooring</a></p>
 <script>
 // New layout: the floor plan with the kitchen in place. Page x = OX + x, page y = OY + y, inches from the inside faces of the outer wall (left) and the top wall.
@@ -94,9 +94,9 @@
   dim(-WALL, ZWALL + WALL, -WALL, 447 - BACKS, `${inch(447 - BACKS - ZWALL - WALL)}"`); // the room wall's lower left corner to the bottom wall
   dim(205, COUNTER, 205, ZWALL - COUNTER, `${inch(AISLE)}" aisle`); // counter edge to counter edge
   dim(222, 0, 222, ZWALL, `${inch(ZWALL)}"`); // the island's back wall to the room wall, face to face
-  const sink = island.find(c => c.faucet), FAUCET = sink.u + sink.w / 2; // the faucet is centered on the sink base, over the drain
+  const sink = island.find(c => c.faucet), FAUCET = sink.u + sink.w / 2; // the faucet is centered on the sink base; the new drain outlet is 9 11/16" left of it (bowl.drain), the existing drain at 173" (docs/existing.html)
   seg(FAUCET, -42, FAUCET, sink.faucet.back); // extension line down to the faucet hole
-  dim(-SPICES, -40, FAUCET, -40, `${inch(SPICES + FAUCET)}" to the faucet's center (sink drain)`); // from the outer wall's inside face
+  dim(-SPICES, -40, FAUCET, -40, `${inch(SPICES + FAUCET)}" to the faucet's center`); // from the outer wall's inside face
   label(150, ZWALL / 2 - 1,'design requirement, not field measured'); // the proposed aisle, never a measured existing size
   label(150, ZWALL / 2 + 5, `faces ${inch(DIMS.faces)}" (both counter overhangs)`);
   const DX = -SPICES - 43; // the 447" dimension, left of the bay

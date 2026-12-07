@@ -1,4 +1,4 @@
-// Revision P · 2026-11-29 (raise both when a size or a run changes)
+// Revision Q · 2026-12-06 (DIMS.front: the owner's door sample measures 3/4") (raise both when a size or a run changes)
 // The kitchen, one source for the drawings and the docs. Inches. A plain script (not a module) so the pages still work when opened from the folder.
 // Text pages show these values with <span data-k="name or expression">fallback</span> (nav.js fills them in, e.g. data-k="counter + seat").
 const DIMS = {
@@ -6,7 +6,7 @@ const DIMS = {
   box: 34.5,       // base cabinet height
   top: 1.25,       // 3 cm quartzite countertop
   depth: 24,       // base cabinet box
-  front: 0.5,      // door and drawer fronts (owner, 2026-11-09)
+  front: 0.75,     // door and drawer fronts: 3/4" measured on the owner's door sample (2026-12-06; was assumed 1/2", owner, 2026-11-09)
   counter: 25,     // countertop depth: 1" past the cabinet boxes, 1/2" past the fronts (2026-11-09)
   aisle: 56,       // between the finished countertop edges, the required minimum (2026-11-09: keeps the wall behind the wall run on the line of the old kitchen wall; was 56 1/2" between the door and drawer faces from 2026-11-08)
   ceiling: 96,

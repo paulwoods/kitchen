@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="nav.js" defer></script>
+<link rel="stylesheet" href="theme.css">
+<title>Mismatches · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } p { margin: 0; } a { color: var(--link); } p.sub { margin: 0 0 12px; color: var(--muted); }
+  table { border-collapse: collapse; margin: 12px 0; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); white-space: nowrap; }
+  code { font-family: ui-monospace, monospace; font-size: 0.95em; background: var(--head); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+  del { color: var(--red); } ins { color: inherit; text-decoration: none; font-weight: 600; }
+  li { margin: 6px 0; }
+  @media (max-width: 600px) { table, tbody, tr, td { display: block; } tr:first-child { display: none; } tr { border: 1px solid var(--rule); border-top: 0; padding: 8px 10px; }
+    td { border: 0; padding: 0; } td:first-child { border-top: 1px solid var(--rule); font-weight: 600; } td:not(:last-child) { display: inline; } td:not(:last-child)::after { content: " · "; color: var(--muted); } }
+</style>
+<h1>Mismatches</h1>
+<p><b>Working file</b> · 2026-12-06</p>
+<p class="sub">Scan of every page against the one sources (<code>kitchen.js</code>, <code>pricing/quote-*.js</code>: <ins>teal</ins> = computed/kept value, <del>red</del> = typed value to change. Not linked from index or nav; delete when done.</p>
+
+<h2 id="mismatches">Mismatched values</h2>
+<table>
+<tr><th>#</th><th>What</th><th>Where</th><th>Typed</th><th>Computed</th><th>Source</th></tr>
+<tr><td>1</td><td>Island length (fallback text of <code>data-k="islandLen"</code>; the live page replaces it, but every typed copy is wrong too)</td><td><code>pricing/price.html:66</code>, <code>:84</code>, <code>docs/walls.html:29</code>, <code>docs/sequence.html:43</code>, <code>:68</code>, <code>docs/cabinets.html:data-len:34, :36</code></td><td><del>192</del></td><td><ins>193 1/2</ins></td><td><code>kitchen.js</code> RUNS (BEPD doors at each end since 2026-11-27)</td></tr>
+<tr><td>2</td><td>Wall run length (same class)</td><td><code>docs/cabinets.html:data-len:38</code>, <code>docs/sequence.html:43</code>, <code>docs/walls.html:30</code></td><td><del>193 1/4</del></td><td><ins>193 3/4</ins></td><td><code>kitchen.js</code> RUNS (TEPD2493 grows the run 1/2")</td></tr>
+<tr><td>3</td><td>Wall run + side wall (same class)</td><td><code>docs/walls.html:30</code>, <code>docs/existing.html:34</code></td><td><del>197 3/4</del></td><td><ins>198 1/4</ins></td><td><code>kitchen.js</code> <code>wallLen + wall</code></td></tr>
+<tr><td>4</td><td>Quote: Colonial, index line</td><td><code>index.html:92</code></td><td><del>$14,643.71 sale, $22,528.80 regular</del></td><td><ins>$16,160.64 sale, $25,078.13 regular</ins></td><td><code>pricing/quote-cabinets-colonial.js</code> (BEPD×2+DW panel, TEPD2493, SSM/CROWN repriced 2026-11-27); <code>docs/cabinets.html#quote-colonial</code> computes it live</td></tr>
+<tr><td>5</td><td>Budget review, cabinet vendor line</td><td><code>pricing/price.html:143</code></td><td><del>Colonial is $14,752</del></td><td><ins>$16,160.64</ins></td><td>same quote data (the City half of the line checks out: $17,042→$17,041.60, $16,200→$16,189.52)</td></tr>
+<tr><td>6</td><td>Budget review, Bosch rebate basis</td><td><code>pricing/price.html:127</code></td><td><del>come to $8,947</del></td><td><ins>$9,047</ins> (2,649 + 5,049 + 1,349)</td><td>Price page's own rows</td></tr>
+<tr><td>7</td><td>Budget review, memo totals</td><td><code>pricing/price.html:124</code>, <code>:143</code></td><td><del>about $86,500 with estimates</del> · <del>about $46,700 of the budget is still estimated</del></td><td><ins>$88,850 with estimates</ins> · <ins>$45,079 estimated</ins> (known $43,770.54)
+</td><td>Price page's own rows, summed as the page does</td></tr>
+<tr><td>8</td><td>Toe kick covers note</td><td><code>pricing/price.html:45</code></td><td><del>Under the 168" of island</del></td><td><ins>192"</ins> of island base cabinets</td><td>168" was the island before Cabinet A (B24) joined; cabinets only, the two BEPDs are doors</td></tr>
+<tr><td>9</td><td>Slab yield note</td><td><code>pricing/price.html:64</code></td><td><del>85" × 44 1/2 island piece / 109" × 30 1/2 island piece</del></td><td><ins>85 3/4" / 109 3/4"</ins></td><td><code>docs/countertop.html</code> Rev M and the sketches (the BEPD era); "about 64 sq ft" still holds (64.3)</td></tr>
+<tr><td>10</td><td>Clarification record, assumed values</td><td><code>questions.html:27</code></td><td><del>"3/4" fronts"</del></td><td><ins>1/2" fronts</ins></td><td><code>kitchen.js</code> <code>front: 0.5</code> (owner, 2026-11-09) — the question predates the decision and was never updated</td></tr>
+<tr><td>10</td><td>Front thickness (settled: it is 3/4", measured on the owner's door sample, so the old 1/2" went the other way)</td><td><code>kitchen.js</code> DIMS.front 0.5 → 0.75, Revision Q; fallbacks and prose on cabinets, countertop, sequence, pick, options, aisle (Revision B, faces 56 1/2"), decisions (Revision R), questions, the New layout sheet (sketches Revision W) and <code>sketches/CLAUDE.md</code>; Design Package Revision X, rows 1.1–2.3/3.1/4.5/6.1/6.5/1.5/1.6</td><td><del>1/2" fronts, faces 57"</del></td><td><ins>3/4" fronts (measured), faces 56 1/2", counter 1/4" past the fronts; nothing moves — aisle 56", boxes 58"</ins></td><td>the door sample, 2026-12-06</td></tr>
+<tr><td>12</td><td>Stone seams open item named the wrong piece sizes — <b>applied 2026-12-06</b></td><td><code>docs/decisions.html:97</code> (Decisions now Revision S)</td><td><del>85" × 45 1/4" and 109" × 31 1/4"</del></td><td><ins>85 3/4" × 44 1/2" and 109 3/4" × 30 1/2"</ins> (the 195 1/2" island total in the same sentence was already right)</td><td><code>docs/countertop.html</code> Rev N, <code>kitchen.js</code> (the del sizes were the 2026-11-05-era counter)</td></tr>
+<tr><td>13</td><td>Electrical assumed-values item carried three stale values — <b>applied 2026-12-06</b></td><td><code>docs/decisions.html:122</code> (Decisions now Revision S)</td><td><del>Pico plate on the FP2496 skin · j box 3" from the cabinet's left side · trash receptacle centered</del></td><td><ins>Pico plate on the TEPD2493 door (2026-11-27) · j box 2 9/16" from the left side, beside the bracket stud (2026-11-18) · trash receptacle 9 7/8" from the cabinet's left side, against the stud (2026-11-18)</ins></td><td><code>kitchen.js</code> RUNS, <code>docs/electrical.html</code>, <code>docs/walls.html#log</code></td></tr>
+</table>
+
+<h2 id="checked">Checked, consistent</h2>
+<ul>
+<li><b>Options ↔ Price:</b> every chosen product's best price matches the Price line: cooktop $2,649, oven $5,049, hood $2,549, dishwasher $1,349, fridge $2,449, disposal $681.89, STS-OO $109, under-cabinet lights $26.31, ambient $37.50, task $54.99, outlets $143.99, sink $329, faucet $333.04, soap $68.43, flooring $5.85. The Countertop material row's $70/sq ft is the documented exception (an installed range, not the Price page's slab line).</li>
+<li><b>Quote: City</b> on the index ($16,189.52 after 5%, $27,937.60 retail) matches its data file.</li>
+<li><b>Index status box:</b> 28 open items and Plan as of 2026-12-06 both match <code>docs/decisions.html</code> and <code>open.js</code>.</li>
+<li><b>Derived prose across pages:</b> stool centers 14 3/4/42 3/4/70 3/4, bracket centers (stud at 30 1/16), countertop outlets at 23 1/2" and 61 1/2", outlet holes at 22 3/4"/60 3/4", cooktop j box 2 9/16"/29.5", six receptacles at 29", trash boxes 21"/29" at 93 7/8", SB42 span 156 1/4"–198 1/4", drain at 173", faucet 177 1/4", sink drain outlet 167 9/16", riser/crown ~203"/~231", wall counter 84", aisle 56/57/58 (edges/fronts/boxes), pieces 85 3/4/109 3/4/84 on countertop.html, the sketch sheets and countertop-2.html all agree with <code>kitchen.js</code>.</li>
+<li><b>SLABS in <code>model.js</code></b> match the maps' slab sizes (Ebano 132&77, Maestro 122&77, Aurora 124&78.75, Azulatto 125.5&77, Explosion 124&78.75, Taj 129&77.75, the Go-Granite four 126&63).</li>
+</ul>
+
+<h2 id="open">Documented, left alone</h2>
+<ul>
+<li>The 104 1/2" vs drawn 106" opening and 199.3" vs drawn 198 1/2" top-wall distance (<code>docs/existing.html:65</code>, checks 2–5): both walls off toward each other, awaiting the engineer's direction; <code>OLD_WALLS</code> on the two sheets is deliberately not corrected. Open item stands.</li>
+<li>Decision logs keep their dated historical numbers (189.25", 193.25", 48" aisle, B18-Trash $953.45, totals $22,471.08/$14,606.20 …). They say so and stay.</li>
+</ul>
+
+<h2 id="questions">Decisions</h2>
+<ol>
+<li>✅ Applied 2026-12-06 on <code>develop</code>: mismatch items 1–9 above, all revision letters raised (Price W, Cabinets M, Walls N, Sequence L, Existing M, Design Package W, rows 1.3/1.7/3.1). Verified: the value scan now reports no fallback or typed-total mismatch.</li>
+<li>✅ Applied 2026-12-06: the fronts are 3/4" — <b>measured on the owner's door sample</b>, so <code>DIMS.front</code> went 1/2" → 3/4" (the assumption had inverted the truth). Row 10 above lists everything it touched; the aisle stays 56", the boxes stay 58" apart, and the faces become 56 1/2" with the counter 1/4" past them. questions.html is updated too (fronts dropped from the confirm list, its cited drawing letters refreshed → Revision D).</li>
+<li>✅ Applied 2026-12-06: both stale open items fixed in place (rows 12–13), Decisions now Revision S.</li>
+</ol>
+<p class="sub">Nothing left pending: every mismatch found is fixed or deliberately open (the 104 1/2" opening and the 199.3" wall check stay with the engineer). Delete this file when you're done with it.</p>

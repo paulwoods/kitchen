@@ -18,7 +18,7 @@ scene.background = new THREE.Color(getComputedStyle(document.documentElement).ge
 document.addEventListener('themechange', () => scene.background.set(getComputedStyle(document.documentElement).getPropertyValue('--paper').trim())); // the light/dark button in ../nav.js
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
 const M = {
-  box: mat('#ebeae6'), front: mat('#ebeae6'), base: mat('#ebeae6'), wall: mat('#bec6bd'), alabaster: mat('#ebeae6'), fixture: mat('#ebeae6'), // Colonial Maple Alabaster on every cabinet (2026-11-19); the island's back wall stays painted Haze
+  box: mat('#6d8390'), front: mat('#6d8390'), base: mat('#6d8390'), wall: mat('#bec6bd'), alabaster: mat('#6d8390'), fixture: mat('#ebeae6'), // Haven Harbor blue on every cabinet (budget plan, 2026-12-07; `alabaster` keeps its name); the island's back wall stays painted Haze
   toe: mat('#556'), counter: mat('#ecebe6', { roughness: 0.3 }),
   steel: mat('#c9ccd2', { metalness: 0.5, roughness: 0.4 }), black: mat('#1b1b1b', { roughness: 0.3 }), brass: mat('#b08d57', { metalness: 0.6, roughness: 0.35 }),
   glass: mat('#bcd7e8', { transparent: true, opacity: 0.5 }), ring: mat('#8a8f99', { roughness: 0.4 }), drain: mat('#4a4d52', { metalness: 0.5, roughness: 0.4 }), pull: mat('#2b2b2b'), slot: mat('#000000'), rack: mat('#d6d8dc', { metalness: 0.3 }), tray: mat('#6e7177'), disposal: mat('#55595f', { roughness: 0.6 }), purple: mat('#7a5bbf'), plate: mat('#ffffff'), drawer: mat('#dcc6a0'), // drawer boxes: natural wood (assumed)
@@ -231,29 +231,25 @@ function side(run, flip, zBack, back = 0, walls = false) { // back: counter past
       }
     } else if (c.kind === 'pantry') {
       cabinet(u, w, c.h);
-      // inside (from the vendor's picture; spacing assumed): a fixed shelf at the door split with three shelves above it, four roll-out trays below
-      const split = c.h - 39;
-      for (let i = 0; i < 4; i++) B(u + 0.75, 0.75, split - 0.75 + i * 39 / 4, w - 1.5, DEPTH - 1.5, 0.75, M.alabaster);
-      trays(u, w, split - 0.75, 4);
-      fronts(u, w, c.h, [{ h: 39, pair: true, pull: 'bottom' }, { h: c.h - TOE - 39, pair: true, pull: 'top' }]); // top doors match a 39" wall cabinet
-    } else if (c.kind === 'oven') { // OVD3393 (cabinets.com cut-out sheet): 22 3/8" door pair at the top, 7 1/16" drawer over the toe kick
+      // inside (HH-U309024, budget plan 2026-12-07; spacing assumed): a fixed shelf at the door split, 54" in line with the uppers' bottoms, two adjustable shelves above it and two below; no roll-outs
+      const top = c.h - 54, split = c.h - top, low = split - TOE;
+      for (let i = 0; i < 3; i++) B(u + 0.75, 0.75, split - 0.75 + i * top / 3, w - 1.5, DEPTH - 1.5, 0.75, M.alabaster);
+      for (let i = 1; i < 3; i++) B(u + 0.75, 0.75, TOE + i * low / 3, w - 1.5, DEPTH - 1.5, 0.75, M.alabaster);
+      fronts(u, w, c.h, [{ h: top, pair: true, pull: 'bottom' }, { h: c.h - TOE - top, pair: true, pull: 'top' }]);
+    } else if (c.kind === 'oven') { // HH-O339024 (vendor's picture; sizes read off it, assumed): door pair 60"–90", open bay 28 1/2"–58 1/2", three 6" drawers over the toe kick
       cabinet(u, w, c.h);
-      const ot = c.h - 22.375; // the opening, hollow (vendor picture): from the drawer up to the doors, a shelf under the doors and the fixed shelf the unit sits on at 12"
-      for (const y of [12 - 0.75, ot - 0.75]) B(u + 0.75, 0.75, y, w - 1.5, DEPTH - 0.75, 0.75, M.alabaster);
-      for (const x of [u + 0.125, u + w - 1.625]) B(x, DEPTH, 11.5625, 1.5, 0.75, ot - 11.5625 - 0.125, M.alabaster); // owner-made trim around the unit (2026-11-08), stiles clear of its 29 3/4" face
-      B(u + 1.625, DEPTH, 11.5625, w - 3.25, 0.75, 0.4375, M.alabaster); // rail under the unit
-      B(u + 1.625, DEPTH, 61, w - 3.25, 0.75, ot - 61 - 0.125, M.alabaster); // the 9 5/8" panel from the unit up to the doors
-      fronts(u, w, c.h, [{ h: 22.375, pair: true, pull: 'bottom' }]);
-      fronts(u, w, 11.5625, [{ h: 7.0625 }]);
+      for (const y of [28.5 - 0.75, 60 - 0.75, 75 - 0.75]) B(u + 0.75, 0.75, y, w - 1.5, DEPTH - 0.75, 0.75, M.alabaster); // the bay's floor, the shelf under the doors and one shelf behind them
+      for (const x of [u, u + w - 1.5]) B(x, DEPTH, 28.5, 1.5, 0.75, 30, M.alabaster); // face frame stiles beside the bay
+      B(u, DEPTH, 22.5, w, 0.75, 6, M.alabaster); // rail under the bay
+      B(u, DEPTH, 58.5, w, 0.75, 1.5, M.alabaster); // rail over it
+      fronts(u, w, c.h, [{ h: 30, pair: true, pull: 'bottom' }]);
+      fronts(u, w, 22.5, [{ h: 6 }, { h: 6 }, { h: 6 }]);
       into(() => {
       const ow = 29.75, ou = u + (w - ow) / 2;
-      B(ou, DEPTH, 12, ow, 0.75, 26.5, M.steel); // Bosch HBL87M53UC: 29 3/4" x 49" face from 12" to 61" off the floor (position assumed), 26 5/8" oven under the microwave
-      B(ou + 3, DEPTH + 0.75, 15.125, ow - 6, 0.1, 17.5, M.black); // drop-down doors, window sizes assumed
-      B(ou + 3, DEPTH + 1, 34.75, ow - 6, 1, 0.75, M.steel);
-      B(ou, DEPTH, 38.625, ow, 0.75, 22.375, M.steel);
-      B(ou + 8, DEPTH + 0.75, 58.25, ow - 16, 0.1, 2, M.black); // control panel, size assumed
-      B(ou + 3, DEPTH + 0.75, 43, ow - 6, 0.1, 12, M.black);
-      B(ou + 3, DEPTH + 1, 56, ow - 6, 1, 0.75, M.steel);
+      B(ou, DEPTH, 29, ow, 0.75, 29, M.steel); // a 30" single wall oven, model not chosen: 29 3/4" x 29" face from 29" to 58" (size assumed)
+      B(ou + 8, DEPTH + 0.75, 55.25, ow - 16, 0.1, 2, M.black); // control panel, size assumed
+      B(ou + 3, DEPTH + 1, 51.5, ow - 6, 1, 0.75, M.steel); // handle
+      B(ou + 3, DEPTH + 0.75, 34, ow - 6, 0.1, 16, M.black); // drop-down door window, size assumed
       });
     } else if (c.bowl) { // open above the bowl's bottom: sides and back only, so the bowl shows
       const y = BOX - c.bowl.left - 0.5;
@@ -374,19 +370,23 @@ function side(run, flip, zBack, back = 0, walls = false) { // back: counter past
         const d = x.d || UPPER;
         B(u + (x.dx || 0), d, x.at, x.w || w, 0.75, x.h, M.alabaster);
         if (x.side) B(u + w, UPPER + 0.75, x.at, 0.75, d - UPPER, x.h, M.alabaster);
-        // CROWN_MC7 cove crown over the riser, from the fronts at x.at up to the ceiling (2026-11-27), mitered 45° around the `side` return:
+        // crown over the riser, at the ceiling (budget plan, 2026-12-07: the riser is 6", the crown drawn as the 3" cove) (2026-11-27), mitered 45° around the `side` return:
         // outside where the front meets the return, inside where the return meets the next item's crown, whose start then moves past the return
         const cu = u + (x.dx || 0) + inside;
-        crown(P(cu, d + 0.75, x.at), dir(1, 0), dir(0, 1), (x.w || w) - inside + (x.side ? 0.75 : 0), inside ? -1 : 0, x.side ? 1 : 0);
+        crown(P(cu, d + 0.75, CEILING - 3), dir(1, 0), dir(0, 1), (x.w || w) - inside + (x.side ? 0.75 : 0), inside ? -1 : 0, x.side ? 1 : 0);
         inside = 0;
-        if (x.side) { crown(P(u + w + 0.75, UPPER + 0.75, x.at), dir(0, 1), dir(1, 0), d - UPPER, -1, 1); inside = 0.75; }
+        if (x.side) { crown(P(u + w + 0.75, UPPER + 0.75, CEILING - 3), dir(0, 1), dir(1, 0), d - UPPER, -1, 1); inside = 0.75; }
       } else if (x.light) B(u + (w - x.w) / 2, (x.d || UPPER) - 4, x.at, x.w, 3.5, x.h, M.light); // light bar near the front edge of a cabinet x.d deep (3 1/2" wide, Nicor UCB sheet); under a cabinet, or inside a glass one under its top
       else { // wall cabinet: x.d deep, else 12"; x.w wide from x.dx, else the item's width
         const d = x.d || UPPER, cu = u + (x.dx || 0), cw = x.w || w;
         alabaster = true;
         hollow(cu, x.at, cw, d, x.h, M.alabaster);
-        if (x.code === 'W2127') B(cu + 0.75, 0.75, x.at + (x.h - 0.75) / 2, cw - 1.5, d - 1.5, 0.75, M.alabaster); // one shelf, centered (vendor's picture; height assumed)
-        if (x.code === 'RW3721') { // a center stile at the front between the doors and one shelf halfway up (vendor's picture; stile width and shelf height assumed)
+        if (x.code === 'HH-W2136') { // vendor's picture: two shelves in thirds behind a 1 3/4" face frame (shelf heights assumed)
+          for (const k of [1, 2]) B(cu + 0.75, 0.75, x.at + k * x.h / 3 - 0.375, cw - 1.5, d - 1.5, 0.75, M.alabaster);
+          for (const fx of [cu, cu + cw - 1.75]) B(fx, d - 0.75, x.at, 1.75, 0.75, x.h, M.alabaster);
+          for (const fy of [x.at, x.at + x.h - 1.75]) B(cu + 1.75, d - 0.75, fy, cw - 3.5, 0.75, 1.75, M.alabaster);
+        }
+        if (x.code === 'HH-W361824') { // a center stile at the front between the doors and one shelf halfway up (vendor's picture; stile width and shelf height assumed)
           B(cu + (cw - 1.5) / 2, d - 0.75, x.at + 0.75, 1.5, 0.75, x.h - 1.5, M.alabaster);
           B(cu + 0.75, 0.75, x.at + (x.h - 0.75) / 2, cw - 1.5, d - 1.5, 0.75, M.alabaster);
         }
@@ -515,13 +515,13 @@ const start = { // each page's first camera (2026-11-29): target, then facing, d
 }[RUN] ?? [[total / 2, 36, ZWALL / 2], 45, 45, 275]; // both runs (2026-11-27): the middle of the aisle
 controls.target.set(...start[0]);
 // Colonial Maple colors, from the swatches on cabinets.com/kitchen-cabinets (2026-11-11); Fog, Sand and Latte are photo swatches, averaged; Unfinished is a guess at raw maple (its swatch is blank); the glazes use their base color
-const PAINTS = { 'Bright White': '#f1f1f1', Alabaster: '#e8e8e6', 'Antique White': '#ece6cf', 'Soft Beige': '#d1c7b8', Oyster: '#cdccca', 'Willow Gray': '#bbb7b0', Fog: '#909687', Moss: '#6c776f', Haze: '#c3cac2', 'Smoky Blue': '#708d9e', 'Creek Stone': '#7a7269', 'Thunder Gray': '#6d6c62', 'Billiard Green': '#4b5c52', Basil: '#465250', Naval: '#283846', Midnight: '#4e4b50', Raisin: '#50393c', Iron: '#362f27', Truffle: '#4d4840', Ebony: '#222124',
+const PAINTS = { 'Haven Harbor': '#6d8390', 'Bright White': '#f1f1f1', Alabaster: '#e8e8e6', 'Antique White': '#ece6cf', 'Soft Beige': '#d1c7b8', Oyster: '#cdccca', 'Willow Gray': '#bbb7b0', Fog: '#909687', Moss: '#6c776f', Haze: '#c3cac2', 'Smoky Blue': '#708d9e', 'Creek Stone': '#7a7269', 'Thunder Gray': '#6d6c62', 'Billiard Green': '#4b5c52', Basil: '#465250', Naval: '#283846', Midnight: '#4e4b50', Raisin: '#50393c', Iron: '#362f27', Truffle: '#4d4840', Ebony: '#222124',
   Natural: '#f2c998', Toffee: '#c17c44', Sand: '#b49a7d', Latte: '#a68a6c', Storm: '#8c7e79', Slate: '#5d5860', Charcoal: '#3f312e', Java: '#6b2f1e', Pecan: '#271005', Espresso: '#1b1615', Unfinished: '#e8d5b5',
   'Bright White Brushed Gray Glaze': '#f4f4f4', 'Willow Gray Brushed Gray Glaze': '#c1bcb6' };
-for (const [id, mats] of [['haze', [M.box, M.front, M.base]], ['alabaster', [M.alabaster]]]) { // both default to Alabaster (2026-11-19)
+for (const [id, mats] of [['haze', [M.box, M.front, M.base]], ['alabaster', [M.alabaster]]]) { // both default to Haven Harbor (budget plan, 2026-12-07)
   const sel = document.getElementById('paint-' + id);
   sel.innerHTML = Object.keys(PAINTS).map(n => `<option>${n}</option>`).join('');
-  sel.value = 'Alabaster';
+  sel.value = 'Haven Harbor';
   sel.onchange = () => mats.forEach(m => m.color.set(PAINTS[sel.value]));
 }
 document.getElementById('appliances').onchange = e => appliances.forEach(g => g.visible = e.target.checked);

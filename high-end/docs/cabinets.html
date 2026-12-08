@@ -207,7 +207,7 @@ raw/unfinished, 5/8" rubberwood drawer boxes (the only choice), standard toe kic
 <script>
 // The run tables and the order summary are built from ../kitchen.js (sizes from the item's fields, notes from its `note`);
 // the quote columns from ../pricing/quote-*.js, in rank order.
-const size = (x, c) => x.kind === 'space' ? inch(x.w) : [x.w ?? c.w, (x.h || 34.5) - (x.at || 0), x.d || (c ? 12 : 24)].map(inch).join(' × '); // base 34 1/2" tall, 24" deep; uppers 12" deep; a base item's `at` (the BEPD) raises its bottom
+const size = (x, c) => x.kind === 'space' ? inch(x.w) : [x.w ?? c.w, (x.h || 34.5) - (c ? 0 : x.at || 0), x.d || (c ? 12 : 24)].map(inch).join(' × '); // base 34 1/2" tall, 24" deep; uppers 12" deep; a base item's `at` (the BEPD) raises its bottom; an upper's `at` is where it hangs
 const tr = cells => `<tr><td>${cells.join('</td><td>')}</td></tr>`;
 // Each code links to its Colonial Maple Alabaster product page on cabinets.com (read 2026-11-19), keyed by the code's first word; the gaps and spaces have none.
 const SHOP = {

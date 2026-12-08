@@ -82,21 +82,19 @@ function sketch(title, run, opts = {}) {
       if (c.h >= CEILING) line(x, FLOOR - CEILING + 0.5, x + c.w, FLOOR - CEILING + 0.5, 'tick'); // the crown runs on across the panels at the fridge (2026-11-27)
     } else if (c.kind === 'pantry') {
       cabinet(x, c.w, c.h);
-      const upper = 39, lower = c.h - TOE - upper; // top doors match a 39" wall cabinet
+      const upper = c.h - 54, lower = c.h - TOE - upper; // top doors from 54", in line with the uppers (budget plan, 2026-12-07)
       fronts(x, c.w, FLOOR - c.h, [{ h: upper, pair: true, pull: 'bottom' }, { h: lower, pair: true }]);
-    } else if (c.kind === 'oven') { // OVD3393 (cabinets.com cut-out sheet): 22 3/8" door pair at the top, 7 1/16" drawer over the toe kick
+    } else if (c.kind === 'oven') { // HH-O339024 (vendor's picture; sizes read off it, assumed): door pair 60"–90", open bay 28 1/2"–58 1/2", three 6" drawers over the toe kick
       cabinet(x, c.w, c.h);
-      fronts(x, c.w, FLOOR - c.h, [{ h: 22.375, pair: true, pull: 'bottom' }]);
-      fronts(x, c.w, FLOOR - 11.5625, [{ h: 7.0625 }]);
-      const ow = 29.75, ox = x + (c.w - ow) / 2, top = FLOOR - 61, low = FLOOR - 38.625; // Bosch HBL87M53UC: 29 3/4" x 49" face from 12" to 61" off the floor (position assumed), 26 5/8" oven under the microwave
+      fronts(x, c.w, FLOOR - c.h, [{ h: 30, pair: true, pull: 'bottom' }]);
+      fronts(x, c.w, FLOOR - 22.5, [{ h: 6 }, { h: 6 }, { h: 6 }]);
+      rect(x + 1.5, FLOOR - 58.5, c.w - 3, 30, 'window'); // the open bay, inside the face frame
+      const ow = 29.75, ox = x + (c.w - ow) / 2, top = FLOOR - 58; // a 30" single wall oven, model not chosen: 29 3/4" x 29" face from 29" to 58" (size assumed)
       tag(c.name || 'oven', c.off);
-      rect(ox, top, ow, 22.375, 'oven');
+      rect(ox, top, ow, 29, 'oven');
       rect(ox + 8, top + 0.75, ow - 16, 2, 'window'); // control panel, size assumed
-      line(ox + 3, top + 4.5, ox + ow - 3, top + 4.5, 'handle');
-      rect(ox + 3, top + 6, ow - 6, 12, 'window'); // drop-down doors, window sizes assumed
-      rect(ox, low, ow, 26.625, 'oven');
-      line(ox + 3, low + 3.5, ox + ow - 3, low + 3.5, 'handle');
-      rect(ox + 3, low + 6, ow - 6, 17.5, 'window');
+      line(ox + 3, top + 6, ox + ow - 3, top + 6, 'handle');
+      rect(ox + 3, top + 8, ow - 6, 16, 'window'); // drop-down door, window size assumed
       ap = '';
     } else {
       cabinet(x, c.w, BOX);
@@ -410,7 +408,7 @@ function plan(title, run, opts = {}) {
 
 // Adds a drawing to the page as a <section> (id: the title, e.g. #wall-front), on graph paper with bold lines every BOLD" from (MARGIN, oy).
 // axes: how to say x (from MARGIN, or from axes[3]) and y (up from oy) in the tape measure's readout. Returns the svg.
-const REV = 'W · 2026-12-06'; // revision and date printed on every sheet; bump both when a sheet changes
+const REV = 'AA · 2026-12-07'; // revision and date printed on every sheet; bump both when a sheet changes
 function page(title, view, W, H, oy, out, axes) {
   const n = document.querySelectorAll('section.sketch').length; // keeps the pattern ids apart when a page has several drawings
   const [rev, date] = REV.split(' · ');
@@ -426,9 +424,9 @@ function page(title, view, W, H, oy, out, axes) {
       .readout { min-height: 1.5em; font-variant-numeric: tabular-nums; } .readout b { color: var(--ink); }
       button { font: inherit; margin-left: 8px; padding: 0 8px; }
       .grid { fill: none; stroke: var(--grid); stroke-width: 0.1; } .ft { stroke: var(--grid-bold); stroke-width: 0.2; }
-      .box { fill: #ebeae6; stroke: #223; stroke-width: 0.3; }
-      .front { fill: #ebeae6; stroke: #223; stroke-width: 0.2; } /* Colonial Maple Alabaster, every cabinet (2026-11-19) */
-      .alabaster { fill: #ebeae6; } /* Colonial Maple Alabaster: the tall items and upper cabinets */
+      .box { fill: #6d8390; stroke: #223; stroke-width: 0.3; }
+      .front { fill: #6d8390; stroke: #223; stroke-width: 0.2; } /* Haven Harbor blue, every cabinet (budget plan, 2026-12-07) */
+      .alabaster { fill: #6d8390; } /* Haven Harbor blue: the tall items and upper cabinets */
       .toe { fill: #556; } .counter { fill: #8a8f99; stroke: #223; stroke-width: 0.2; }
       .roomwall { fill: #e4dccb; stroke: #223; stroke-width: 0.25; }
       .cooktop { fill: #111; stroke: var(--muted); stroke-width: 0.1; } .burner { fill: none; stroke: #667; stroke-width: 0.3; }

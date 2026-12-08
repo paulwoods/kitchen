@@ -21,7 +21,7 @@
   }
 </style>
 <h1>Price</h1>
-<p><b>Revision X</b> · 2026-12-07</p>
+<p><b>Revision AA</b> · 2026-12-07</p>
 <p class="sub">The whole kitchen, budget plan · prices read 2026-10-31 · <a href="../index.html">index</a></p>
 
 <p class="total">Priced so far <b data-known></b> · <span data-tbd></span></p>
@@ -34,16 +34,17 @@ Appliance prices are one US retailer's web price each, read 2026-10-31; most wer
 </table>
 
 <script src="../kitchen.js"></script>
+<script src="quote-haven-harbor.js"></script>
 <script>
+const haven = quotes[0].lines.reduce((n, [, , qty, , s, g]) => n + (s + g) * qty, 0);
 // [item, qty, each (null = TBD), notes, estimate each for a TBD line]; a string alone starts a group.
 // Estimates (2026-11-07) are rough Plano, TX figures, not quotes: tax is 8.25% of the materials, contingency 10% of the rest.
 const rows = [
   'Cabinets',
-  ['Entry-level RTA shaker cabinets, white', 1, null, 'Every cabinet, panel and finished side in the <a href="../docs/cabinets.html#order-summary">order summary</a>, the same sizes, from a cheaper ready-to-assemble line (cabinets.com or another online seller); not quoted (<a href="../docs/decisions.html#order">open</a>). Budget plan, 2026-12-07: replaces Colonial Maple Alabaster, whose sale total was $16,160.64. Tax and shipping not included.', 11000],
-  ['TK8 toe kick cover, Colonial Maple Alabaster (sale)', 5, 31.69, '<a href="https://www.cabinets.com/tk8-colonial-maple-alabaster-base-toe-kick-cd29d8.html">cabinets.com</a>, 96" × 4.375" × 1/4", for frameless cabinets, read 2026-11-02. Under the 192" of island and 84" of wall run base cabinets, about 21" at each island end, the 36" pantry and the 33" OVD3393 (all Alabaster, 2026-11-19; four were Haze).'],
+  ['Haven Harbor Shaker RTA cabinets, rtawoodcabinets.com (sale)', 1, haven, 'Every cabinet, panel, riser board and crown stick in the <a href="../docs/cabinets.html#quote-haven">Haven Harbor quote</a>, priced against the <a href="../docs/cabinets.html#order-summary">order summary</a>, read 2026-12-07: face frame, Harbor blue, 90" talls, an HH-W2136 over each 21" base (no glass cabinets). Shipped flat, free shipping over $2,500. Budget plan: replaces Colonial Maple Alabaster, whose sale total was $16,160.64. Tax not included.'],
+  ['HH-TKC toe kick molding, Haven Harbor (sale)', 5, 19.71, '<a href="https://rtawoodcabinets.com/products/hh-tkc">rtawoodcabinets.com</a>, 96" × 4 1/2" × 1/4" finished board, read 2026-12-07. Under the 186" of island and 84" of wall run base cabinets, about 21" at each island end, the pantry and the oven column.'],
   ['Berenson 9020-4055-P cabinet pull, matte black', 42, 10.44, '<a href="https://www.cabinetparts.com/p/berenson-decorative-knobs-and-pulls-BE90204055P-p63758">Cabinet Parts</a>, Advantage One, 192 mm (7 9/16") centers, 8" long. 15 on the island, 27 on the wall run, including the cooktop and sink false fronts. Price from the owner, 2026-11-02.'],
-  ['Dishwasher pull, Berenson 9020-4055-P', 1, 10.44, 'The same pull, for the SHV78CM3N panel (the panel itself, a BEPD decorative door, is in the Colonial quote; 11–18 lb as shipped).'],
-  ['Glass for the glass-door cabinets', 4, null, 'Four W2112s.', 60],
+  ['Dishwasher pull, Berenson 9020-4055-P', 1, 10.44, 'The same pull, for the SHV78CM3N panel (the panel itself, an HH-BDEP end panel, is in the Haven Harbor quote; 11–18 lb as shipped).'],
   'Appliances',
   ['30" induction cooktop, Bosch 500 Series or Frigidaire', 1, null, 'Model not chosen (<a href="../docs/decisions.html#order">open</a>); same 30" cutout class as the NIT8061UC ($2,649), check the cutout. Budget plan, 2026-12-07.', 1450],
   ['30" single wall oven, Bosch 500 Series or Frigidaire Gallery', 1, null, 'In the OVD3393 in place of the HBL87M53UC combination oven ($5,049); model not chosen and its cutout not checked against the OVD3393 (<a href="../docs/decisions.html#order">open</a>). The microwave moves to the counter or a shelf. Budget plan, 2026-12-07.', 2200],
@@ -56,7 +57,7 @@ const rows = [
   ['Ruvati RVH6222ST 33" workstation sink', 1, 329, 'Ruvati eBay store, an earlier reading; on 2026-11-20 Home Depot and Amazon list it at $799 and eBay couldn\'t be read: confirm'],
   ['Kohler K-R30937-BMB Clarus faucet', 1, 333.04, '<a href="https://www.homedepot.com/p/331049013">Home Depot</a>, read 2026-11-20, at MSRP (was an estimate of $274 from the R30937-BL)'],
   ['Kohler K-1895-BL soap dispenser, matte black', 1, 68.43, '<a href="https://www.amazon.com/dp/B002PF0HQ0">Amazon</a>, read 2026-11-20 (list $130, Home Depot $80.76); 1 1/2" hole 8 3/8" right of the faucet'],
-  ['Nicor UCB118SNWH 18" under-cabinet light', 8, 26.31, 'Elliott Electric, read 2026-11-04 (its pages also show $24.99; confirm); four under the W2127s, four inside the W2112s'],
+  ['Nicor UCB118SNWH 18\" under-cabinet light', 4, 26.31, 'Elliott Electric, read 2026-11-04 (its pages also show $24.99; confirm); one under each HH-W2136 (budget plan: the four inside the glass cabinets dropped)'],
   'Stone and floor',
   ['Quartz countertops: slab, fabrication and installation', 1, null, 'Mid-range quartz from one fabricator, about 64 sq ft at $55–75/sq ft: the same pieces, sink and cooktop cutouts, 1 1/4" button hole, eased edge (<a href="../docs/trades.html#fabricator">Trades</a>); not quoted (<a href="../docs/decisions.html#stone">open</a>). Budget plan, 2026-12-07: replaces two Luce di Luna quartzite slabs ($9,416), their freight and a separate fabricator. No veins to match at the island seam.', 4500],
   ['Iron Supports hidden flat bracket, 16", matte black', 7, 35, '<a href="https://ironsupports.com/products/hidden-granite-countertop-flat-bracket">Iron Supports</a>, price read 2026-11-15, size and count checked against its size and quantity guide the same day (85 3/4" counter, 15" overhang, 4" framing), 2.5" × 1/2" steel, rated 325 lb each on solid framing. Holds up the island seating overhang behind spices, cooktop and plates; the layout follows that guide (decided 2026-11-15).'],
@@ -83,8 +84,8 @@ const rows = [
   ['VANoopee 20 W 3-color zoomable ceiling spotlight, white', 4, 54.99, 'Task lights on the <a href="../sketches/island.html#island-top">Island top</a>; chosen 2026-11-08, <a href="https://www.amazon.com/dp/B0BRMX76K2">Amazon</a>, listing price read 2026-11-08.'],
   ['Permits', 1, null, 'City of Plano: one Residential Additions &amp; Alterations permit carrying the beam, electrical, plumbing and mechanical (hood duct), plus the $100 demolition permit and any $100 foundation permit (<a href="../docs/permits.html#needed">Permits</a>).', 600],
   ['Shipping and delivery', 1, null, 'Cabinets and appliances.', 500],
-  ['Sales tax', 1, null, 'On the materials, 8.25% of about $28,950 (budget plan, 2026-12-07; was $3,400).', 2400],
-  ['Contingency', 1, null, 'Commonly 10–15% of the total for surprises behind the walls; 10% of about $52,350 (budget plan, 2026-12-07; was $7,700).', 5200],
+  ['Sales tax', 1, null, 'On the materials, 8.25% of about $26,620 (budget plan, 2026-12-07; was $3,400).', 2200],
+  ['Contingency', 1, null, 'Commonly 10–15% of the total for surprises behind the walls; 10% of about $49,820 (budget plan, 2026-12-07; was $7,700).', 5000],
 ];
 const $ = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const tbd = '<span class="tbd">TBD</span>';
@@ -119,8 +120,8 @@ document.querySelector('[data-tbd]').innerHTML = `${open} lines TBD · <span cla
   <li><b>The load bearing wall still comes out</b> and the island layout stays: the beam, slab scan, trench, island back wall and island hood stay in. Under $40K would have needed the wall kept.</li>
   <li><b>Quartz, not quartzite, about −$9K.</b> Mid-range quartz from one fabricator who supplies, fabricates and installs, and a tile backsplash in place of the stone one. The slab textures in the 3D model and the cutting maps on Countertop 2 are left over from the high-end plan.</li>
   <li><b>Appliances one tier down, about −$5.5K.</b> A 30" single wall oven in the OVD3393 (the microwave moves out), a Bosch 500 or Frigidaire induction cooktop, a cheaper island hood and a 3/4 HP disposal. The dishwasher and fridge stay.</li>
-  <li><b>A cheaper RTA shaker cabinet line in the same sizes, about −$5K.</b> Every drawing stays valid; the glass doors, crown and riser molding stay.</li>
+  <li><b>A cheaper RTA shaker cabinet line, about −$7K.</b> <a href="../docs/cabinets.html#quote-haven">Haven Harbor</a> from rtawoodcabinets.com (chosen 2026-12-07), face frame, in Harbor blue: $9,081.48 sale against Colonial's $16,160.64. The runs follow its sizes: 90" talls, an HH-W2136 over each 21" base in place of the glass cabinets, a 36" sink base and a 30" pantry, so both runs are 6" shorter.</li>
   <li><b>Owner labor, about −$7K.</b> The owner installs the cabinets, does the demolition (after a clean asbestos test), builds the island back wall and patches and paints: those lines drop to materials.</li>
   <li><b>Extras out, about −$2.1K.</b> The owner lays the floor; the stools are bought later as furniture; no pop-up counter outlets (standard GFCI receptacles in the back wall); the toe-kick LED is wired now and the tape added later.</li>
 </ol>
-<p>With estimates the budget plan comes to about $57,500. Still guesses: the quartz, the RTA cabinets and the new appliances are not quoted, and the beam ($8,000) is not bid; the <a href="../docs/decisions.html#open">open items</a> list what to get priced.</p>
+<p>With estimates the budget plan comes to about $54,800. Still guesses: the quartz and the new appliances are not quoted, and the beam ($8,000) is not bid; the <a href="../docs/decisions.html#open">open items</a> list what to get priced.</p>

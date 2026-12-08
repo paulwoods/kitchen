@@ -1,0 +1,10 @@
+/* Dark page colors on screen; printing falls back to the light set. The sketches load theme-light.css instead. */
+@import url(theme-light.css);
+@media screen {
+  :root {
+    color-scheme: dark;
+    --paper: #141618; --sheet: #1d2023; --ink: #ebe7df; --muted: #b5b0a6; --rule: #363a3e;
+    --head: #262a2e; --band: #212427; --link: #74c3d6; --accent: #8fd3e3; --red: #ff8a80; --green: #6fcf97; --yellow: #f0c43c;
+    --grid: #3a4d66; --grid-bold: #5b7aa0;
+  }
+}

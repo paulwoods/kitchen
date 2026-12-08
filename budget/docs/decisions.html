@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Decisions · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } h2 { margin: 28px 0 4px; font-size: 1.25em; } li { margin: 4px 0; } p { margin: 8px 0; } p.sub { margin: 0; color: var(--muted); } a { color: var(--link); }
+  h3 { margin: 20px 0 0; font-size: 1em; } li i { color: var(--muted); } .note { color: var(--muted); }
+  table { border-collapse: collapse; margin-top: 12px; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); }
+  @media (max-width: 600px) { /* phones: each row stacks */
+    table, tbody, tr, td { display: block; } tr:first-child { display: none; }
+    tr { border: 1px solid var(--rule); border-top: 0; padding: 8px 10px; } tr:nth-child(2) { border-top: 1px solid var(--rule); }
+    td { border: 0; padding: 0; } td:first-child { font-weight: 600; } td + td { margin-top: 6px; }
+    td[data-h]::before { content: attr(data-h) ": "; font-weight: 600; }
+  }
+</style>
+<h1>Decisions</h1>
+<p><b>Revision T</b> · 2026-12-07</p>
+<p class="sub">What to chase next, then every open item in the plan, grouped by the step that waits on it (2026-11-12) · <a href="../index.html">index</a></p>
+
+<h2 id="next">Next actions</h2>
+<p class="note"><b>Planning only, not authorization to begin construction.</b> The four rows are coordination categories, not a statement that Plano requires a particular permit or inspection. A sent date appears only where it is known. Wherever the aisle comes up, it is <span data-k="aisle">56</span>" clear between the opposing finished countertop edges. If nothing has arrived by a review date, follow up through the department contact named in the row; silence is not approval. Who to hire for each is on <a href="trades.html">Trades</a>.</p>
+<table>
+<tr><th>Issue</th><th>Current status</th><th>Person or department to confirm</th><th>Evidence needed</th><th>Affected drawing or document</th><th>Action that must wait</th><th>Next action and review date</th></tr>
+
+<tr id="plano">
+  <td>1. Plano permit classification, owner-GC eligibility and trade responsibilities</td>
+  <td data-h="Status"><b>Answered in part</b> 2026-11-16 (<a href="permits.html#answers">Permits, Answers</a>): the owner may be the GC on a homestead, as "Homeowner", with no registration; one Residential Additions &amp; Alterations application carries all the plans, each subcontractor submits a validation form; a demolition permit goes in with it; a foundation permit may run alongside; no permit for counters or appliances; all permitted work by registered or licensed contractors. Unanswered: lighting, the AAV, drawings and seals, inspections, fees, review time, expiry.</td>
+  <td data-h="Confirm">City of Plano Building Inspections, 972-941-7140, <a href="mailto:buildingpermits@plano.gov">buildingpermits@plano.gov</a></td>
+  <td data-h="Evidence">Written direction naming the applicable submissions (Addition / Alteration or the remodel scope permit; trade permits; demolition), the responsible applicant for each (owner, wall company, electrician, plumber, HVAC), whether the owner may act as GC and register, and the inspection checkpoints and who schedules each.</td>
+  <td data-h="Affects"><a href="permits.html#needed">Permits needed</a>, <a href="permits.html#questions">Questions</a>, <a href="sequence.html#before">Sequence, step 4</a>, <a href="trades.html#wall">Trades, wall companies</a> (who pulls the permit)</td>
+  <td data-h="Waits">Applying in eTRAKiT, choosing the wall company, bidding the trades on who pulls what, any construction.</td>
+  <td data-h="Next">Call 972-941-7140 and ask for a residential plans examiner about the lighting and the <a href="permits.html#answers">unanswered questions</a>; confirm the homestead with the Collin CAD. Review <b>2026-11-20</b>.</td>
+</tr>
+
+<tr id="structure">
+  <td>2. Structural wall removal, beam and footing documentation</td>
+  <td data-h="Status"><b>Not started.</b> Wall contractors ranked 2026-11-09; no quote requested, no engineer engaged. Beam not designed, drawn or bid.</td>
+  <td data-h="Confirm">A Texas licensed structural engineer (the wall company's, as offered by <a href="trades.html#wall">Load Bearing Wall Pros and DFW Wall Removal</a>, or an independent one) sets the design and the documents. The city says whether a seal is required (row 1).</td>
+  <td data-h="Evidence">Sealed drawings and calculations for the beam, posts, footings and temporary shoring; flush or dropped below the <span data-k="ceiling">96</span>" ceiling; whether the slab is post-tensioned, with the scan of the post and anchor lines; the island wall's slab anchoring for the 15" overhang.</td>
+  <td data-h="Affects"><a href="walls.html">Walls</a>, <a href="../sketches/new.html">New layout</a> and <a href="../sketches/island.html#island-top">Island top</a> sketches, <a href="lighting.html">Lighting</a> (ceiling lights over the island), <a href="../design/options.html#ventilation">Options</a> (hood), <a href="sequence.html#slab">Sequence, steps 2 and 11 to 13</a>, <a href="../pricing/price.html">Price</a></td>
+  <td data-h="Waits">Removing or shoring the wall, cutting or anchoring into the slab, framing the island wall, fixing the hood duct and ceiling light positions, the permit submission.</td>
+  <td data-h="Next">Request quotes from the top two wall companies with the <a href="trades.html#wall-ask">ask-for list</a>. Review <b>2026-11-19</b>.</td>
+</tr>
+
+<tr id="trades">
+  <td>3. Slab trenching, plumbing or AAV, electrical work, hood ducting and inspection sequencing</td>
+  <td data-h="Status"><b>City part unanswered:</b> the 2026-11-16 reply skipped the AAV and the inspections; each trade goes on the owner's application with a validation form (<a href="permits.html#answers">Permits, Answers</a>). <b>Not started</b> with the trades: no plumber, electrician or HVAC contractor contacted.</td>
+  <td data-h="Confirm">City of Plano Building Inspections (AAV, inspection order); a licensed plumber (drain at 173" stays or moves, AAV in the SB42); a licensed electrician (circuits, dimmer loads, cooktop and oven junction box access); an HVAC contractor (8" duct path); the slab scanner.</td>
+  <td data-h="Evidence">The city's written answer on the AAV and which inspections come before covering (underground, rough, framing); each trade's route and circuit plan against the drawings; the duct path to the outside, clear of the beam.</td>
+  <td data-h="Affects"><a href="electrical.html">Electrical</a>, <a href="../design/options.html">Options</a> (appliance specs, hood), <a href="lighting.html">Lighting</a>, <a href="walls.html">Walls</a> (existing plumbing), <a href="../sketches/island.html#island-front">Island front</a> and <a href="../sketches/island.html#island-top">Island top</a>, <a href="sequence.html#rough">Sequence, rough-ins</a></td>
+  <td data-h="Waits">The trench, every rough-in, closing walls and ceiling, the hood order.</td>
+  <td data-h="Next">City part: with row 1, <b>2026-11-20</b>. Trades: send each one its row on <a href="trades.html">Trades</a> for a bid; each is a licensed, Plano-registered sub on the owner's permit. Review <b>2026-11-25</b>.</td>
+</tr>
+
+<tr id="counter">
+  <td>4. Countertop: seam placement, support at the cutouts</td>
+  <td data-h="Status"><b>Drafted, not sent:</b> the <a href="countertop.html#request">coordinated check</a> and the <a href="countertop.html#questions">fabricator questions</a>. Fabricator: <a href="trades.html#go-granite">Go-Granite</a> is quoting slab, fabrication and installation (2026-11-17), with a field template before cutting; the other fabricators, four on <a href="trades.html#fabricator">Trades</a> (2026-11-23), not contacted.</td>
+  <td data-h="Confirm">The fabricator, for the actual stone, spans, cutouts and installation; the engineer (row 2), for the island wall's anchoring. The overhang brackets follow Iron Supports' guide and need no approval (decided 2026-11-15).</td>
+  <td data-h="Evidence">The fabricator's support requirements at the dishwasher gap, the sink base and the sink and cooktop cutouts (no subtop, decided 2026-11-15); the seam between plates and trash; the <span data-k="aisle">56</span>" clear between the finished edges kept.</td>
+  <td data-h="Affects"><a href="countertop.html#map">Fabrication map</a>, <a href="countertop.html#spec">Proposed specification</a>, <a href="countertop.html#protect">Protect the working kitchen</a>, <a href="cabinets.html#island">Cabinets, island</a>, <a href="walls.html">Walls</a>, <a href="../sketches/island.html#island-top">Island top</a></td>
+  <td data-h="Waits">The cabinet order, buying the slabs, templating and cutting.</td>
+  <td data-h="Next">Contact the fabricator and send the coordinated check to it and the cabinet supplier. Review <b>2026-11-19</b>.</td>
+</tr>
+</table>
+
+<h2 id="open">Open</h2>
+<p>Each group names the step that waits on it, in the order of the <a href="sequence.html">Sequence</a>. That step doesn't start while its group has an open item; the groups after it can still be worked on. Each item starts with the page it concerns and ends with who answers it. A settled item moves, dated, to the top of that page's Decision log.</p>
+
+<h3 id="permit">Before the permit application</h3>
+<ol>
+  <li><b><a href="walls.html">Walls</a>:</b> Existing conditions: nothing records the room, doors, windows, vents, the duct path to the outside or a field measurement. Measure the room and record them on <a href="existing.html">Existing conditions</a> before the sizes are final. The wall run is now 193.25" (2026-11-04); confirm the room takes it. <i>Answers: the owner, measuring.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> The room wall's construction and the room's length have to be measured. With the side wall, the run takes 197 3/4". <i>Answers: the owner, measuring.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Old 106" wall: with the spices cabinet 53 1/2" from the wall of the house, the island ends at 245 1/2" (246 1/2" with the counter overhang) and the wall run's fridge end at 246 3/4". Both run into that wall, which stands 242" from the wall of the house (measured 2026-12-02, <a href="existing.html">Existing conditions</a>). It comes out entirely, if the engineer finds it doesn't bear load (the owner, 2026-12-02; keeping a piece at the fridge end was ruled out, since the run's fridge end at 246 3/4" would overlap it by 4 3/4"). The room wall behind the run then has to reach 246 3/4"; the 136" wall stops at 242". If it does bear load, the kitchen moves or a beam replaces it. <i>Answers: the owner, then the engineer.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Load bearing wall: a load bearing wall stands where the island goes, so it comes out and a beam replaces it (<a href="../pricing/price.html">Price</a>, not bid; <a href="sequence.html">Sequence</a>, steps 2 and 11 to 13). Nothing records the wall's length, what it carries or what runs through it, and the beam isn't designed or drawn. An engineer sizes the beam, posts, footings and shoring. Check the result against the plan: the hood, its duct and blocking and the task and ambient lights are in the ceiling over the island, a dropped beam changes the 96" ceiling there, and any post has to miss the island, the aisle and the stools. <i>Answers: the structural engineer.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Island wall to room wall: the owner measured 104" between the old walls' kitchen faces, against 106" drawn (2026-12-02), and rechecked it 2026-12-06: 104 1/2" at 30" and at 40" above the floor, and 199.3" from the top wall to the island wall's upper face, against 198 1/2" drawn (<a href="existing.html#checks">Existing conditions, checks 4 and 5</a>). Both old walls stand off their drawn lines, toward each other. The plan needs 106" from the island's cabinet backs to the room wall for the <span data-k="aisle">56</span>" aisle between the finished countertop edges. Don't move the island or shrink the aisle to absorb it. <i>Answers: the engineer.</i></li>
+</ol>
+
+<h3 id="order">Before the cabinets are ordered</h3>
+<ol>
+  <li><b><a href="cabinets.html">Cabinets</a>:</b> Budget plan (2026-12-07): get a quote from an entry-level RTA shaker line for every code in the <a href="cabinets.html#order-summary">order summary</a> at the same sizes, including the OVD3393 (or an oven cabinet that takes it), the BEPD and TEPD2493 decorative doors, the REP panels and the pantry with roll-out trays; about $11,000 estimated on <a href="../pricing/price.html">Price</a>. Add it as a <code>quote-*.js</code> like the Colonial one. <i>Answers: cabinets.com or another online RTA seller.</i></li>
+  <li><b><a href="../design/options.html">Options</a>:</b> Budget plan (2026-12-07): choose the 30" single wall oven (Bosch 500 Series or Frigidaire Gallery, about $2,200) and check its cutout against the OVD3393's 26 3/8"–30 5/8" × 45 5/16"–55" range; the combination oven item above then applies to it. Decide where the microwave goes (counter or a shelf). <i>Answers: the owner.</i></li>
+  <li><b><a href="../design/options.html">Options</a>:</b> Budget plan (2026-12-07): choose the 30" induction cooktop (Bosch 500 Series or Frigidaire, about $1,450, cutout to fit the cooktop cabinet), the island hood (same width, for the 8" duct, about $1,200) and the 3/4 HP disposal (works with the STS-OO, about $200). <i>Answers: the owner.</i></li>
+  <li><b><a href="cabinets.html#island">Cabinets</a>:</b> BEPD decorative doors on the island's two ends (2026-11-27): the listing gives no size. Confirm Colonial supplies the BEPD at 30" × 24" for the island ends (from the top of the toe kick to the counter's underside, flush with the cabinet backs), that it mounts directly on the finished sides of spices and cabinet a (no BEP2434 end panel under it), and its thickness (3/4" assumed). <i>Answers: cabinets.com.</i></li>
+  <li><b><a href="cabinets.html#wall">Cabinets</a>:</b> TEPD2493 decorative door on the left REP2496-1.5 (2026-11-27): the listing says it is for use only on cabinets with matching finished sides, and here it goes on a return panel. Confirm it mounts on the REP, and give its thickness (3/4" assumed) and where its panels split (54" assumed, in line with the pantry's). <i>Answers: cabinets.com.</i></li>
+  <li><b><a href="cabinets.html">Cabinets</a>:</b> Combination oven in the OVD3393: Cabinets.com's sheet says the OVD opening is cut on site and may need trim: the HBL87M53UC needs 28 1/2" wide and 48 5/8" tall, inside the 26 3/8"–30 5/8" and 45 5/16"–55" on the sheet. Confirm the fixed shelf carries the 274 lb unit; Bosch asks for 2x4s front to back under it. Its junction box sits on the back wall behind that panel, connected before the unit goes in and reached by taking the 274 lb unit out; confirm that with the electrician. Bosch's sheets give the conduit as 50" or 60"; check the carton. <i>Answers: cabinets.com and the electrician.</i></li>
+  <li><b><a href="cabinets.html">Cabinets</a>:</b> Assumed values: confirm these before ordering. The door and drawer fronts are 3/4" thick, measured on the owner's door sample (2026-12-06), so that value is settled and no longer asked. The pantry's doors split at 54". The B18-Trash has a 6" drawer over the pull-out (drawing of the cabinet, 2026-11-13); confirm the receptacle cutout in its back clears the drawer. The riser molding's runs total about 203", which is three sticks. Colonial's sale price is taken as 35% off on six lines with no sale showing (OVD3393, its finished side, B21-FH, DB21-3, W2127, W2112), and that total feeds the <a href="../pricing/price.html">Price</a> page. The W2112 glass add-on is counted at the same price in the regular and sale columns. <i>Answers: cabinets.com.</i></li>
+  <li><b><a href="../design/options.html">Options</a>:</b> Assumed values: confirm these before ordering or cutting. The combination oven's face is 12" to 61" off the floor, which sets the OVD3393's opening. The ice maker outlet box is about 5" × 6", centered 29" from the opening's left side and 12" off the floor; check it against the fridge's inlet valve. One ceiling light goes at each ambient light mark and each task light mark, which sets the quantities. <i>Answers: the owner, from the spec sheets and the units.</i></li>
+  <li><b><a href="electrical.html">Electrical</a>:</b> Clearance at the back wall boxes: a plug in the trash cabinet's receptacle sticks out toward the pull-out; confirm with the vendor that the pull-out clears it. The cooktop junction box sits behind the false front (2026-11-11); confirm with the electrician and inspector that taking out the middle drawer and reaching up, or lifting out the cooktop, is acceptable access. The receptacles behind spices and plates, centered at 29", face the seats, so check them against knees and plugs. <i>Answers: cabinets.com, the electrician and the inspector.</i></li>
+</ol>
+
+<h3 id="stone">Before the slabs are bought</h3>
+<ol>
+  <li><b><a href="countertop.html">Countertop</a>:</b> Budget plan (2026-12-07): quartz in place of the Luce di Luna quartzite. Choose a mid-range quartz and get one quote for slab, fabrication and installation of the same pieces, cutouts and eased edge (about 64 sq ft, about $4,500 estimated), and a tile for the wall run backsplash. The seam and the other stone items below still apply, without vein matching. <i>Answers: the owner and the fabricators on <a href="trades.html#fabricator">Trades</a>.</i></li>
+  <li><b><a href="countertop.html">Countertop</a>:</b> Countertop fabricator: not chosen. Four candidates within 20 miles are on <a href="trades.html#fabricator">Trades</a> (2026-11-23; The Stumble Stone dropped, in Arlington), none contacted; ask each whether it works with slabs bought from Go-Granite (<code>countertop.html#questions</code>). Go-Granite itself fabricates and installs in the Dallas area and is quoting it (2026-11-17, <a href="trades.html#go-granite">Trades</a>). The <a href="../pricing/price.html">Price</a> page is updated. The fabricator also settles the backsplash thickness, 3 cm assumed (<a href="pick.html">Pick</a>). <i>Answers: the owner, then the fabricator.</i></li>
+  <li><b><a href="countertop.html">Countertop</a>:</b> Stone seams: the 195 1/2" island top exceeds the Luce di Luna slab's nominal 126" length. The seam is expected between plates and trash (2026-11-02), where the 15" overhang ends, so the top is two plain rectangles: 85 3/4" × 44 1/2" with the cooktop and 109 3/4" × 30 1/2" with the sink. It lands on the adjoining sides of those two cabinets, which support both pieces (2026-11-15). Confirm with the fabricator. <i>Answers: the fabricator.</i></li>
+</ol>
+
+<h3 id="demo">Before demolition</h3>
+<ol>
+  <li><b><a href="sequence.html">Sequence</a>:</b> Schedule and trades: a draft <a href="sequence.html">Sequence</a> is written (2026-11-04), from the plan only, with no trade's review. The owner is the general contractor (below). There's still no schedule with dates. <i>Answers: the owner, with each trade.</i></li>
+  <li><b><a href="demolition.html#dumpster">Demolition</a>:</b> Get a 20-yard quote from Republic Services (tons and days included, overage, delivery). <i>Answers: the owner, from Republic Services.</i></li>
+  <li><b><a href="../pricing/price.html">Price</a>:</b> Missing from the Price page: any light rail, framing the Coffee side wall, framing in the 41" doorway, cutting the new 43 1/2" opening (added 2026-11-08) and a temporary kitchen. <i>Answers: the owner.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Framing the side wall isn't on the <a href="../pricing/price.html">Price</a> page. <i>Answers: the owner.</i></li>
+</ol>
+
+<h3 id="framing">Before framing</h3>
+<ol>
+  <li><b><a href="walls.html">Walls</a>:</b> Island wall anchoring needs the engineer's approval before framing: the wall is short, with nothing tying it to the ceiling, and it carries the 15" seating overhang. The bracket layout no longer waits on anyone; it follows Iron Supports' guide (decided 2026-11-15, <a href="countertop.html#log">Countertop</a>). <i>Answers: the engineer.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> The third bracket, about 29" from the left end, lands at the edge of the cooktop junction box (25" to 29" if it is 4" wide, centered at 27"), so the stud under it can't go straight down. The fourth, about 42", lands on the cooktop's back receptacle (40 5/8" to 43 3/8", added 2026-11-11). Move the studs or the boxes. <i>Answers: the owner, with the electrician.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> The counter is <span data-k="counter">25</span>" deep and the side wall <span data-k="depth">24</span>", so the Coffee cabinet's front runs <span data-k="front">3/4</span>" and the counter's front edge <span data-k="counter - depth">1</span>" past the wall's end (2026-11-09; was 3/4" and 1 3/4"). Decide whether to accept that or make the wall <span data-k="counter">25</span>". A <span data-k="counter">25</span>" stone backsplash on this wall would pass its end by the same <span data-k="counter - depth">1</span>". <i>Answers: the owner.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Assumed values: confirm these before framing. The island wall is 4 1/2" thick and its back and ends are painted Haze. The room wall behind the wall run is existing. <i>Answers: the owner.</i></li>
+  <li><b><a href="walls.html">Walls</a>:</b> Existing plumbing: the drain and supplies at 173" (updated 2026-12-02) are still inside the SB42 (156 1/4" to 198 1/4" from the wall of the house), 4 1/4" left of the faucet at 177 1/4" and 5 7/16" right of the new sink's drain outlet at 167 9/16" (2026-12-03, <a href="existing.html#reconcile">Existing conditions</a>). The supplies were last measured at 170" (2026-11-08). The plumber decides whether they stay or move (<a href="sequence.html">Sequence</a>, step 10). <i>Answers: the plumber.</i></li>
+  <li><b><a href="../design/options.html#outlets">Options</a>:</b> The two Pass &amp; Seymour countertop outlets (2026-11-18) sit centered over the island's back wall, so each sits in a pocket in the double top plate: a 2 1/4" hole, and room for its nut and its wiring tail, which reaches 3.29" to one side and 3.58" below the counter's top (about 2 1/2" below the stone; drawing CP498TR15). Cut the pockets clear of the bracket channels (left tail toward the left end, right tail toward the seam), bring a 20 A GFCI-protected cable up the wall to each, and check that the plate still carries the stone and the brackets. <i>Answers: the owner, with the electrician.</i></li>
+  <li><b><a href="permits.html">Permits</a>:</b> Which NEC edition does the City of Plano enforce? The countertop outlet's maker says the 2023 NEC (210.52(C)(3)) no longer allows receptacles on the side of a kitchen island, so the five on the island's back wall may not count toward the island's required receptacles. <i>Answers: the City of Plano.</i></li>
+</ol>
+
+<h3 id="rough">Before the boxes are set</h3>
+<ol>
+  <li><b><a href="electrical.html">Electrical</a>:</b> Electrical circuits: each PD-5NE dimmer can handle 200 W (owner, 2026-11-04). On the accent dimmer, the four Nicor bars draw 36 W (9 W each), which leaves 164 W for the two LED drivers. That is about 6.1 W per foot over the 321" of toe-kick tape, with driver losses counted, so check the tape against it once it's chosen. The four task spotlights draw 80 W (20 W each, VANoopee, 2026-11-08), within the 200 W. The four ambient lights draw 64 W (16 W each, Halo HLBC6, 2026-11-06; four since 2026-11-11) on their PD-5NE; confirm they work with it. Settle these with the electrician. <i>Answers: the electrician.</i></li>
+  <li><b><a href="electrical.html">Electrical</a>:</b> Assumed values: confirm these before the boxes are set (step 20). Wall receptacles are centered at 44" and the island back wall receptacles at 29". The dimmer box and Pico plate are at 48", and the Pico plate is on the TEPD2493 decorative door on the left REP (the FP2496 skin it replaced, 2026-11-27). The cooktop junction box is 29 1/2" off the floor and 2 9/16" from the cabinet's left side, beside the bracket stud (moved 2026-11-18). The oven junction box is 64" off the floor and 11" from the cabinet's left side. The trash receptacle is 21" off the floor and 9 7/8" from the cabinet's left side, against the stud (moved 2026-11-18). The sink base receptacle is 9" off the floor and 3" from the left. The glass cabinet light feed positions are also assumed. <i>Answers: the electrician.</i></li>
+</ol>
+
+<h3 id="paint">Before paint</h3>
+<ol>
+  <li><b><a href="walls.html">Walls</a>:</b> Paint for the side wall and the patched room wall isn't chosen. <i>Answers: the owner.</i></li>
+</ol>
+
+<h3 id="floor">Before the floor is laid</h3>
+<ol>
+  <li><b><a href="../sketches/flooring.html#flooring">Flooring</a>:</b> Transitions at the openings (2026-11-29): where the new floor meets the floors next door, at the island end, the nook and the aisle's far end on the Flooring sketch: the trim at each, its height, and whether the floor next door is replaced. <i>Answers: the floor installer.</i></li>
+</ol>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Price · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } p.sub { margin: 0; color: var(--muted); } a { color: var(--link); }
+  p.total { margin: 16px 0; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--rule); font-size: 1.25em; }
+  table { border-collapse: collapse; margin-top: 12px; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); white-space: nowrap; } td.n { text-align: right; white-space: nowrap; } span.tbd { color: var(--red); } span.est { color: var(--yellow); }
+  tr.group td { font-weight: 600; background: var(--band); } tr.sub td { font-weight: 600; } tr.total td { font-weight: 600; background: var(--head); }
+  @media (max-width: 600px) {
+    table, tbody, tr, td { display: block; } tr:first-child { display: none; }
+    tr { border: 1px solid var(--rule); border-top: 0; padding: 8px 10px; } tr:nth-child(2) { border-top: 1px solid var(--rule); }
+    td { border: 0; padding: 0; white-space: normal !important; text-align: left !important; } td:empty { display: none; }
+    td:not(:last-child) { display: inline; font-weight: 600; } td:not(:last-child):not(:nth-last-child(2))::after { content: " · "; font-weight: 400; color: var(--muted); }
+  }
+</style>
+<h1>Price</h1>
+<p><b>Revision X</b> · 2026-12-07</p>
+<p class="sub">The whole kitchen, budget plan · prices read 2026-10-31 · <a href="../index.html">index</a></p>
+
+<p class="total">Priced so far <b data-known></b> · <span data-tbd></span></p>
+
+<p>One line per thing to buy or hire. This is the <b>budget plan</b> (2026-12-07, target under $60K): see <a href="#budget">Budget plan</a> below for what changed from the <a href="../../high-end/pricing/price.html">high-end price</a>.
+Appliance prices are one US retailer's web price each, read 2026-10-31; most were sale prices, so check before buying. Labor is <span class="tbd">TBD</span> until there's a bid, and <a href="../docs/trades.html">Trades</a> says where each bid stands; the notes say what each bid covers. A rough estimate follows each <span class="tbd">TBD</span> in <span class="est">yellow</span>, a guess until there's a price.</p>
+
+<table id="price">
+<tr><th>item</th><th>qty</th><th>each</th><th>total</th><th>notes</th></tr>
+</table>
+
+<script src="../kitchen.js"></script>
+<script>
+// [item, qty, each (null = TBD), notes, estimate each for a TBD line]; a string alone starts a group.
+// Estimates (2026-11-07) are rough Plano, TX figures, not quotes: tax is 8.25% of the materials, contingency 10% of the rest.
+const rows = [
+  'Cabinets',
+  ['Entry-level RTA shaker cabinets, white', 1, null, 'Every cabinet, panel and finished side in the <a href="../docs/cabinets.html#order-summary">order summary</a>, the same sizes, from a cheaper ready-to-assemble line (cabinets.com or another online seller); not quoted (<a href="../docs/decisions.html#order">open</a>). Budget plan, 2026-12-07: replaces Colonial Maple Alabaster, whose sale total was $16,160.64. Tax and shipping not included.', 11000],
+  ['TK8 toe kick cover, Colonial Maple Alabaster (sale)', 5, 31.69, '<a href="https://www.cabinets.com/tk8-colonial-maple-alabaster-base-toe-kick-cd29d8.html">cabinets.com</a>, 96" × 4.375" × 1/4", for frameless cabinets, read 2026-11-02. Under the 192" of island and 84" of wall run base cabinets, about 21" at each island end, the 36" pantry and the 33" OVD3393 (all Alabaster, 2026-11-19; four were Haze).'],
+  ['Berenson 9020-4055-P cabinet pull, matte black', 42, 10.44, '<a href="https://www.cabinetparts.com/p/berenson-decorative-knobs-and-pulls-BE90204055P-p63758">Cabinet Parts</a>, Advantage One, 192 mm (7 9/16") centers, 8" long. 15 on the island, 27 on the wall run, including the cooktop and sink false fronts. Price from the owner, 2026-11-02.'],
+  ['Dishwasher pull, Berenson 9020-4055-P', 1, 10.44, 'The same pull, for the SHV78CM3N panel (the panel itself, a BEPD decorative door, is in the Colonial quote; 11–18 lb as shipped).'],
+  ['Glass for the glass-door cabinets', 4, null, 'Four W2112s.', 60],
+  'Appliances',
+  ['30" induction cooktop, Bosch 500 Series or Frigidaire', 1, null, 'Model not chosen (<a href="../docs/decisions.html#order">open</a>); same 30" cutout class as the NIT8061UC ($2,649), check the cutout. Budget plan, 2026-12-07.', 1450],
+  ['30" single wall oven, Bosch 500 Series or Frigidaire Gallery', 1, null, 'In the OVD3393 in place of the HBL87M53UC combination oven ($5,049); model not chosen and its cutout not checked against the OVD3393 (<a href="../docs/decisions.html#order">open</a>). The microwave moves to the counter or a shelf. Budget plan, 2026-12-07.', 2200],
+  ['Island hood, the same width (Broan, Zline, Cosmo)', 1, null, 'In place of the Bosch HIB82651UC ($2,549); model not chosen (<a href="../docs/decisions.html#order">open</a>); it must suit the 8" duct. Budget plan, 2026-12-07.', 1200],
+  ['Bosch SHV78CM3N panel-ready dishwasher', 1, 1349, 'Several US retailers, $1,349–$1,399; panel above'],
+  ['Frigidaire PRFC2383AF 36" counter-depth refrigerator', 1, 2449, '<a href="https://www.frigidaire.com/en/p/kitchen/refrigerators/french-door-refrigerators/PRFC2383AF">Frigidaire</a> Black Friday price, from $3,499, read 2026-11-20; ends 2026-11-23'],
+  ['3/4 HP disposal', 1, null, 'In place of the InSinkErator Evolution 1 HP ($681.89 list); model not chosen, it must work with the STS-OO air switch. Budget plan, 2026-12-07.', 200],
+  ['InSinkErator STS-OO air switch', 1, 109, '<a href="https://www.homedepot.com/p/InSinkErator-Dual-Outlet-SinkTop-Switch-Kit-for-InSinkErator-Garbage-Disposals-and-Hot-Water-Dispensers-STS-OO/100062918">Home Depot</a>'],
+  ['InSinkErator STSButton, matte black', 1, null, '<a href="https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-stsbutton">InSinkErator</a>, replaces the STS-OO\'s chrome/white button; MSRP $21.99–$34.99 by finish, the black one\'s price not shown (2026-11-20)', 35],
+  ['Ruvati RVH6222ST 33" workstation sink', 1, 329, 'Ruvati eBay store, an earlier reading; on 2026-11-20 Home Depot and Amazon list it at $799 and eBay couldn\'t be read: confirm'],
+  ['Kohler K-R30937-BMB Clarus faucet', 1, 333.04, '<a href="https://www.homedepot.com/p/331049013">Home Depot</a>, read 2026-11-20, at MSRP (was an estimate of $274 from the R30937-BL)'],
+  ['Kohler K-1895-BL soap dispenser, matte black', 1, 68.43, '<a href="https://www.amazon.com/dp/B002PF0HQ0">Amazon</a>, read 2026-11-20 (list $130, Home Depot $80.76); 1 1/2" hole 8 3/8" right of the faucet'],
+  ['Nicor UCB118SNWH 18" under-cabinet light', 8, 26.31, 'Elliott Electric, read 2026-11-04 (its pages also show $24.99; confirm); four under the W2127s, four inside the W2112s'],
+  'Stone and floor',
+  ['Quartz countertops: slab, fabrication and installation', 1, null, 'Mid-range quartz from one fabricator, about 64 sq ft at $55–75/sq ft: the same pieces, sink and cooktop cutouts, 1 1/4" button hole, eased edge (<a href="../docs/trades.html#fabricator">Trades</a>); not quoted (<a href="../docs/decisions.html#stone">open</a>). Budget plan, 2026-12-07: replaces two Luce di Luna quartzite slabs ($9,416), their freight and a separate fabricator. No veins to match at the island seam.', 4500],
+  ['Iron Supports hidden flat bracket, 16", matte black', 7, 35, '<a href="https://ironsupports.com/products/hidden-granite-countertop-flat-bracket">Iron Supports</a>, price read 2026-11-15, size and count checked against its size and quantity guide the same day (85 3/4" counter, 15" overhang, 4" framing), 2.5" × 1/2" steel, rated 325 lb each on solid framing. Holds up the island seating overhang behind spices, cooktop and plates; the layout follows that guide (decided 2026-11-15).'],
+  ['Flooret Soho Modin Herringbone LVP, sq ft', Math.ceil(FLOOR.buy), 5.85, '<a href="../design/options.html#flooring">Options</a>: $5.85/sq ft at Flooret on 2026-11-20 (Black Friday; $6.50 regular, the same at Home Depot). The open floor on the <a href="../sketches/flooring.html#flooring">Flooring sketch</a>, ' + FLOOR.area.toFixed(1) + ' sq ft, plus ' + DIMS.waste * 100 + '% herringbone waste; from the plan, the room isn\'t measured.'],
+  ['Tile backsplash, wall run', 1, null, '84" × 18 1/4" with receptacle cutouts, tile not chosen: about $400 of tile and setting materials, plus an installer or the owner. Budget plan, 2026-12-07: replaces the stone backsplash. None on the island.', 600],
+  'Labor',
+  ['Slab scan', 1, null, '<a href="../docs/trades.html#scanner">Trades</a>: Whether the slab is post-tensioned, and the cables and pipes along the trench, the island wall\'s anchor lines and the beam\'s posts, marked on the slab before anything is cut (<a href="../docs/sequence.html#slab">Sequence</a>). A guess, no quote.', 500],
+  ['Asbestos testing', 1, null, '<a href="../docs/trades.html#lab">Trades</a>: Lab tests of the flooring, mastic, ceiling texture and drywall joint compound before demolition (the house was built in 1985). A guess for about four samples, no quote.', 300],
+  ['Demolition and haul-off', 1, 0, 'The owner, into the dumpster below, and only after the asbestos test comes back clean (<a href="../docs/demolition.html">Demolition</a>). Budget plan, 2026-12-07 (was a $1,500 estimate).'],
+  ['Dumpster, 20-yard roll-off', 1, null, 'For the demolition, from a hauler Plano permits; Republic Services is the only one that takes a mixed load (<a href="../docs/demolition.html#dumpster">Demolition</a>). Advertised Plano prices run about $555–$700 for 7 days and about 2 tons.', 600],
+  ['Load bearing wall beam replacement', 1, null, '<a href="../docs/trades.html#wall-company">Trades</a>: The load bearing wall where the island goes comes out and a beam takes its load: engineer\'s design, temporary shoring, removing the wall, beam and posts, any footings, and clearing whatever runs in the wall. Span, size and flush or dropped not known until the engineer has seen it (<a href="../docs/sequence.html#slab">Sequence</a>).', 8000],
+  ['Cabinet installation', 1, 0, 'The owner: assemble the RTA boxes, hang and level both runs, the pantry and the REP panels, cut and fit the toe kick covers, rip the riser molding, cut the cooktop and trash cabinet backs and the OVD3393 opening. Budget plan, 2026-12-07 (was a $3,000 estimate).'],
+  ['Flooring installation', 1, 0, 'The owner lays the floating herringbone on the open floor of the <a href="../sketches/flooring.html#flooring">Flooring sketch</a> after the cabinets. Budget plan, 2026-12-07 (was about $6/sq ft).'],
+  ['Electrical', 1, null, '<a href="../docs/trades.html#electrician">Trades</a>: Per <a href="../docs/electrical.html">Electrical</a>: 30 A 240 V for the cooktop, 40 A 240 V for the combination oven (j box in the oven column, above the unit), circuits for the dishwasher, disposal, fridge and hood, GFCI receptacles on the wall and in the island back wall, the trash cabinet receptacle and the cooktop j box in that wall, the sink base receptacle, under-cabinet and glass cabinet light feeds, the four Caséta dimmers (Picos are battery), ceiling lights and the toe-kick drivers.', 5000],
+  ['Slab trench', 1, null, '<a href="../docs/trades.html#concrete">Trades</a>: About 60" of the slab, cut and patched, for the extra electrical wires and the new supply lines to the island.', 1200],
+  ['Plumbing', 1, null, '<a href="../docs/trades.html#plumber">Trades</a>: Island sink drain with a loop vent or AAV, sink, faucet, disposal, dishwasher hookup and drain loop, fridge water line, PEX from the attic down to a recessed ice maker outlet box with its shutoff valve, insulated in the attic. Existing connections are close, so no trenching is expected.', 2500],
+  ['Ceiling hole and chimney cover', 1, null, '<a href="../docs/trades.html#duct">Trades</a>: the 8 1/2" rough hole in the ceiling for the hood duct, then the hood\'s stainless chimney cover. The owner adds the ceiling blocking (step 16).', 300],
+  ['Hood duct, roof jack and hood hanging', 1, null, '<a href="../docs/trades.html#hvac">Trades</a>: 8" round duct up through the roof, a flashed roof jack with a backdraft damper, then hanging the hood.', 700],
+  ['Appliance installation', 1, null, '<a href="../docs/trades.html#appliances">Trades</a>: Combination oven in the OVD3393, assembled on site, cooktop, dishwasher panel mounting.', 800],
+  ['Island back wall, materials', 1, null, '<span data-k="islandLen">193 1/2</span>" long, <span data-k="box">34 1/2</span>" tall, 2x4 studs, 1/2" drywall both sides and the ends, painted Haze; boxes and feeds as before. The owner frames, hangs and paints it (<a href="../docs/sequence.html#log">Sequence</a>): studs, plates, anchors, drywall, mud and paint only. Budget plan, 2026-12-07 (was $1,500 with a trade\'s labor).', 400],
+  ['Drywall patch and paint, materials', 1, null, 'After the beam, electrical and duct work. The owner does it (<a href="../docs/sequence.html#log">Sequence</a>). Budget plan, 2026-12-07 (was $1,200 with a trade\'s labor).', 150],
+  'Other',
+  ['Halo HLBC6LS9FSD2W1EMWR 6" canless downlight', 4, 37.50, 'Ambient lights on the <a href="../sketches/island.html#island-top">Island top</a>; chosen 2026-11-06 in place of the discontinued HLB6099FS1EMWR. <a href="https://www.lbclightingpro.com/products/halo-hlbc6-6-ultra-slim-regressed-led-downlight-selectable-cct-lumens-1">LBC Lighting Pro</a>, read 2026-11-20 (was an estimate of $35).'],
+  ['VANoopee 20 W 3-color zoomable ceiling spotlight, white', 4, 54.99, 'Task lights on the <a href="../sketches/island.html#island-top">Island top</a>; chosen 2026-11-08, <a href="https://www.amazon.com/dp/B0BRMX76K2">Amazon</a>, listing price read 2026-11-08.'],
+  ['Permits', 1, null, 'City of Plano: one Residential Additions &amp; Alterations permit carrying the beam, electrical, plumbing and mechanical (hood duct), plus the $100 demolition permit and any $100 foundation permit (<a href="../docs/permits.html#needed">Permits</a>).', 600],
+  ['Shipping and delivery', 1, null, 'Cabinets and appliances.', 500],
+  ['Sales tax', 1, null, 'On the materials, 8.25% of about $28,950 (budget plan, 2026-12-07; was $3,400).', 2400],
+  ['Contingency', 1, null, 'Commonly 10–15% of the total for surprises behind the walls; 10% of about $52,350 (budget plan, 2026-12-07; was $7,700).', 5200],
+];
+const $ = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tbd = '<span class="tbd">TBD</span>';
+let known = 0, open = 0, guess = 0, html = '', g;
+// Ends a group with its subtotal row and adds it to the page totals.
+const subtotal = () => {
+  if (!g) return;
+  html += `<tr class="sub"><td>${g.name} subtotal</td><td></td><td></td><td class="n">${$(g.known)}</td><td>${g.open ? `${g.open} line${g.open == 1 ? '' : 's'} TBD, <span class="est">~${$(g.guess)} estimated, ~${$(g.known + g.guess)} in all</span>` : ''}</td></tr>`;
+  known += g.known; open += g.open; guess += g.guess;
+};
+// Within each group, the highest total first (a TBD line by its estimate); the group's heading stays on top.
+const amount = r => typeof r === 'string' ? Infinity : (r[2] ?? r[4]) * r[1];
+let gi = 0;
+const sorted = rows.map(r => [typeof r === 'string' ? ++gi : gi, r]).sort((a, b) => a[0] - b[0] || amount(b[1]) - amount(a[1])).map(([, r]) => r);
+for (const r of sorted) {
+  if (typeof r === 'string') { subtotal(); g = { name: r, known: 0, open: 0, guess: 0 }; html += `<tr class="group"><td colspan="5">${r}</td></tr>`; continue; }
+  const [item, qty, each, notes, est] = r;
+  if (each == null) { g.open++; g.guess += est * qty; } else g.known += each * qty;
+  const cell = n => each == null ? `${tbd} <span class="est">~${$(n)}</span>` : $(n);
+  html += `<tr><td>${item}</td><td class="n">${qty}</td><td class="n">${cell(each ?? est)}</td><td class="n">${cell((each ?? est) * qty)}</td><td>${notes}</td></tr>`;
+}
+subtotal();
+html += `<tr class="total"><td>priced so far</td><td></td><td></td><td class="n">${$(known)}</td><td>${open} lines TBD, <span class="est">~${$(guess)} estimated, ~${$(known + guess)} in all</span></td></tr>`;
+document.querySelector('#price tbody').insertAdjacentHTML('beforeend', html);
+document.querySelector('[data-known]').textContent = $(known);
+document.querySelector('[data-tbd]').innerHTML = `${open} lines TBD · <span class="est">~${$(known + guess)} with estimates</span>`;
+</script>
+
+<h2 id="budget">Budget plan</h2>
+<p class="sub">Decided 2026-12-07 · target under $40K, accepted under $60K · against the <a href="../../high-end/pricing/price.html">high-end price</a> (about $89K with estimates)</p>
+<ol>
+  <li><b>The load bearing wall still comes out</b> and the island layout stays: the beam, slab scan, trench, island back wall and island hood stay in. Under $40K would have needed the wall kept.</li>
+  <li><b>Quartz, not quartzite, about −$9K.</b> Mid-range quartz from one fabricator who supplies, fabricates and installs, and a tile backsplash in place of the stone one. The slab textures in the 3D model and the cutting maps on Countertop 2 are left over from the high-end plan.</li>
+  <li><b>Appliances one tier down, about −$5.5K.</b> A 30" single wall oven in the OVD3393 (the microwave moves out), a Bosch 500 or Frigidaire induction cooktop, a cheaper island hood and a 3/4 HP disposal. The dishwasher and fridge stay.</li>
+  <li><b>A cheaper RTA shaker cabinet line in the same sizes, about −$5K.</b> Every drawing stays valid; the glass doors, crown and riser molding stay.</li>
+  <li><b>Owner labor, about −$7K.</b> The owner installs the cabinets, does the demolition (after a clean asbestos test), builds the island back wall and patches and paints: those lines drop to materials.</li>
+  <li><b>Extras out, about −$2.1K.</b> The owner lays the floor; the stools are bought later as furniture; no pop-up counter outlets (standard GFCI receptacles in the back wall); the toe-kick LED is wired now and the tape added later.</li>
+</ol>
+<p>With estimates the budget plan comes to about $57,500. Still guesses: the quartz, the RTA cabinets and the new appliances are not quoted, and the beam ($8,000) is not bid; the <a href="../docs/decisions.html#open">open items</a> list what to get priced.</p>

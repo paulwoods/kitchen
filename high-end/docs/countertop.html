@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Countertop · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } h2 { margin: 28px 0 4px; font-size: 1.25em; } a { color: var(--link); }
+  table { border-collapse: collapse; margin-top: 12px; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); } .note { color: var(--muted); } tr.total td { font-weight: bold; background: var(--band); }
+  h3 { margin: 20px 0 4px; font-size: 1.05em; }
+  blockquote { margin: 12px 0; padding: 8px 14px; background: var(--sheet); border-left: 3px solid var(--rule); }
+  .map { overflow-x: auto; margin-top: 12px; background: var(--sheet); border: 1px solid var(--rule); }
+  .map svg { display: block; width: 100%; min-width: 760px; }
+  .map text { font-size: 2.6px; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 0.5px; }
+  .map text.on { fill: #223; stroke: #fff; } .map text.zone { fill: var(--green); font-weight: bold; } .map text.mid { text-anchor: middle; } .map text.seamtext { fill: var(--red); }
+  .stone { fill: #e6e7e3; } .edge { fill: none; stroke: #223; stroke-width: 0.9; }
+  .seam { stroke: #b3261e; stroke-width: 0.7; stroke-dasharray: 2 1.2; }
+  .hidden { fill: none; stroke: #778; stroke-width: 0.25; stroke-dasharray: 1 1; }
+  .hole { fill: var(--sheet); stroke: #223; stroke-width: 0.3; } .bracket { stroke: #e07000; stroke-width: 0.5; }
+  .seat { fill: none; stroke: var(--link); stroke-width: 0.35; stroke-dasharray: 1 .8; } .dim { stroke: var(--muted); stroke-width: 0.25; }
+  .offcut { fill: #f7f7f4; stroke: #99a; stroke-width: 0.25; } .cut { stroke: #b3261e; stroke-width: 0.5; } .map text.cutn { fill: var(--red); font-weight: bold; }
+  .splash { fill: #bbb; } .tick { stroke: #223; stroke-width: 0.5; } .tall { fill: #f4f4f1; stroke: #99a; stroke-width: 0.3; } .sidewall { fill: #99a; }
+  @media (max-width: 600px) { table, tbody, tr, td, th { display: block; } tr:first-child { display: none; } tr { margin-bottom: 12px; } td { border-top: 0; } td:first-child { border-top: 1px solid var(--rule); font-weight: bold; } }
+</style>
+<h1>Countertop</h1>
+<p><b>Revision N</b> · 2026-12-06</p>
+<p><a href="../index.html">index</a></p>
+<p class="note">Plan sheet, 2026-11-03. The stone is <a href="https://shop.go-granite.com/products/luce-di-luna-quartzite-3cm">Luce di Luna quartzite</a>, 3 cm, polished, from Go-Granite, nominal slab 126" × 63". Nothing is bought or fabricated yet; stone samples are awaited (2026-11-13). Soapstone was compared and not chosen (2026-11-02). The supplier questions are below, and so is the <a href="#finish">finish test</a>. The countertop brief (spec, fabrication map, focused questions) and its addendum (clearance references, coordinated check, remnant request) are merged in below (2026-11-05).</p>
+
+<h2 id="slabs">The three countertops</h2>
+<p class="note">Sizes are the finished pieces, including overhangs; the island is in two pieces split at the expected seam between plates and trash. Square feet are the rectangle, before cutouts, seam allowance and the fabricator's layout.</p>
+<table>
+<tr><th>Countertop</th><th>What it covers</th><th>Size</th><th>Square feet</th></tr>
+<tr><td>The cooktop</td><td>Island, left end through plates: spices DB24-3, cooktop DB36-3, plates DB24-3. <span data-k="counter + seat">44 1/2</span>" deep (<span data-k="counter">25</span>" counter plus <span data-k="seat">19 1/2</span>" behind the cabinet backs, 15" past the back wall) for the seating overhang.</td><td>85 3/4" × 44 1/2"</td><td>26.5</td></tr>
+<tr><td>The sink</td><td>Island, trash through the right end: trash B18-Trash, sink SB42, dishwasher gap, B24-ROT/2-SINGLE. <span data-k="counter + islandBack">30 1/2</span>" deep (<span data-k="counter">25</span>" counter plus <span data-k="islandBack">5 1/2</span>" behind the cabinet backs, 1" past the back wall).</td><td>109 3/4" × 30 1/2"</td><td>23.2</td></tr>
+<tr><td>The wall</td><td>Wall run, Garage through Coffee: a B21-FH-ROT/2 and three DB21-3s. No overhang at either end (it butts the OVD3393 and the side wall). <span data-k="counter">25</span>" deep, <span data-k="counter - depth - front">1/4</span>" past the <span data-k="front">3/4</span>" fronts.</td><td>84" × <span data-k="counter">25</span>"</td><td>14.6</td></tr>
+<tr class="total"><td>Total</td><td>Three pieces, estimated two slabs: the 85 3/4" piece on one, the 109 3/4" and 84" pieces on the other</td><td></td><td>64.3</td></tr>
+</table>
+
+<h2 id="backsplash">Backsplash</h2>
+<p class="note">Stone backsplash along the wall run's whole 84" of counter, above the Garage B21-FH-ROT/2 and the Toaster, Air Fryer and Coffee DB21-3s: 18 1/4" tall, from the <span data-k="counterH">35 3/4</span>" counter to the bottom of the W2127s at 54". That is 10.6 square feet.</p>
+<p>Cut as <b>four pieces</b>, 21" &times; 18 1/4", one per cabinet, with the seams on the cabinet dividers so they read as intentional. Each piece has a cutout for its receptacle, centered at 44". Three come out of the first slab and one out of the second, all with the same grain direction, so no third slab is needed. Turned 90&deg;, all four would fit on the first slab, if the fabricator prefers one slab to one grain direction.</p>
+<table>
+<tr><th>Slab</th><th>Piece on it</th><th>Offcut left</th><th>Backsplash from it</th></tr>
+<tr><td>First</td><td>The cooktop, 85 3/4" &times; 44 1/2"</td><td>40 1/4" &times; 63" beside it, and an 85 3/4" &times; 18 1/2" band above it</td><td>Yes &mdash; three pieces from the 40 1/4" &times; 63" offcut</td></tr>
+<tr><td>Second</td><td>The sink 109 3/4" &times; <span data-k="counter + islandBack">30 1/2</span>" and the wall 84" &times; <span data-k="counter">25</span>", nested across 55 1/2" of the 63" width</td><td>A 42" &times; 32 1/2" piece, a 16 1/4" &times; 30 1/2" end and an 84" &times; 7 1/2" strip</td><td>Yes &mdash; the fourth piece from the 42" &times; 32 1/2" piece</td></tr>
+</table>
+<p class="note">One 84" piece was ruled out: the only place long enough is the 85 3/4" &times; 18 1/2" band above the cooktop piece. With the 25" counter (2026-11-09) it is 1/4" taller than the 18 1/4" backsplash, too little to count on after edge trim, so the four pieces stand unless the fabricator says otherwise.</p>
+
+<h2 id="cutting">Cutting map</h2>
+<p class="note">Each slab to scale, nominal 126" &times; 63", with the saw cuts numbered in order: every cut runs straight through the piece it splits. Every piece keeps its long side along the slab, so the grain runs the same way. No kerf, edge trim or flaws allowed for, and the fabricator lays out the actual slabs; this only shows that the plan fits.</p>
+<div class="map">
+<svg viewBox="0 0 140 160" role="img" aria-label="Cutting map of the two slabs: the cooktop piece and three backsplash pieces on the first, the sink and wall pieces and the fourth backsplash piece on the second, with numbered cuts and offcuts">
+<g transform="translate(7 9)">
+  <text x="0" y="-5"><tspan font-weight="bold">First slab</tspan>: Piece 1 and backsplash pieces B1&ndash;B3</text>
+  <rect class="stone" x="0" y="0" width="85.75" height="44.5"/>
+  <rect class="hole" x="29.31" y="20" width="28.875" height="20"/>
+  <text class="on mid" x="42.5" y="9"><tspan font-weight="bold">Piece 1, the cooktop</tspan></text><text class="on mid" x="42.5" y="12.5">85 3/4" &times; 44 1/2"</text>
+  <text class="mid" x="43" y="31">cooktop cutout</text>
+  <circle class="hole" cx="24.5" cy="17.25" r="1.125"/><circle class="hole" cx="62.5" cy="17.25" r="1.125"/><!-- countertop outlets, as on the fabrication map -->
+  <text class="on" style="text-anchor:end" x="22.75" y="18.1">outlet 2 1/4"</text><text class="on" x="64.25" y="18.1">outlet 2 1/4"</text>
+  <rect class="offcut" x="0" y="44.5" width="85.75" height="18.5"/><text class="on mid" x="42.5" y="54.5">offcut, the band, 85 3/4" &times; 18 1/2"</text>
+  <rect class="stone" x="85.75" y="0" width="21" height="18.25"/><rect class="hole" x="95.125" y="8" width="2.25" height="4"/><text class="on mid" x="96.25" y="3.7"><tspan font-weight="bold">B1</tspan></text><text class="on mid" x="96.25" y="7.2">21" &times; 18 1/4"</text>
+  <rect class="stone" x="85.75" y="18.25" width="21" height="18.25"/><rect class="hole" x="95.125" y="26.25" width="2.25" height="4"/><text class="on mid" x="96.25" y="21.95"><tspan font-weight="bold">B2</tspan></text><text class="on mid" x="96.25" y="25.45">21" &times; 18 1/4"</text>
+  <rect class="stone" x="85.75" y="36.5" width="21" height="18.25"/><rect class="hole" x="95.125" y="44.5" width="2.25" height="4"/><text class="on mid" x="96.25" y="40.2"><tspan font-weight="bold">B3</tspan></text><text class="on mid" x="96.25" y="43.7">21" &times; 18 1/4"</text>
+  <rect class="offcut" x="85.75" y="54.75" width="21" height="8.25"/><text class="on mid" x="96.25" y="59.7">21" &times; 8 1/4"</text>
+  <rect class="offcut" x="106.75" y="0" width="19.25" height="63"/><text class="on mid" x="116.375" y="31">offcut</text><text class="on mid" x="116.375" y="34.5">19 1/4" &times; 63"</text>
+  <rect class="edge" x="0" y="0" width="126" height="63"/>
+  <line class="cut" x1="85.75" y1="0" x2="85.75" y2="63"/><text class="cutn mid" x="85.75" y="-1">1</text>
+  <line class="cut" x1="0" y1="44.5" x2="85.75" y2="44.5"/><text class="cutn" x="-2.5" y="45.4">2</text>
+  <line class="cut" x1="106.75" y1="0" x2="106.75" y2="63"/><text class="cutn mid" x="106.75" y="-1">3</text>
+  <line class="cut" x1="85.75" y1="18.25" x2="106.75" y2="18.25"/><text class="cutn" x="107.55" y="19.1">4</text>
+  <line class="cut" x1="85.75" y1="36.5" x2="106.75" y2="36.5"/><text class="cutn" x="107.55" y="37.4">5</text>
+  <line class="cut" x1="85.75" y1="54.75" x2="106.75" y2="54.75"/><text class="cutn" x="107.55" y="55.6">6</text>
+</g>
+<g transform="translate(7 84)">
+  <text x="0" y="-5"><tspan font-weight="bold">Second slab</tspan>: Pieces 2 and 3 and backsplash piece B4</text>
+  <rect class="stone" x="0" y="0" width="109.75" height="30.5"/>
+  <rect class="hole" x="22.25" y="9.5" width="33.5" height="19"/><text class="mid" x="39" y="20">sink cutout</text>
+  <circle class="hole" cx="39" cy="7.5" r="0.75"/><circle class="hole" cx="30.625" cy="7.5" r="0.75"/><circle class="hole" cx="47.375" cy="7.5" r="0.75"/>
+  <text class="on mid" x="39" y="6.3">faucet 1 1/2"</text><text class="on" x="48.6" y="8.3">soap 1 1/2"</text><text class="on" style="text-anchor:end" x="28.8" y="8.3">button 1 1/2"</text>
+  <text class="on mid" x="82" y="13"><tspan font-weight="bold">Piece 2, the sink</tspan></text><text class="on mid" x="82" y="16.5">109 3/4" &times; 30 1/2"</text>
+  <rect class="offcut" x="109.75" y="0" width="16.25" height="30.5"/><text class="on mid" x="117.875" y="14">end</text><text class="on mid" x="117.875" y="17.5">16 1/4" &times; 30 1/2"</text>
+  <rect class="stone" x="0" y="30.5" width="84" height="25"/>
+  <text class="on mid" x="42" y="42"><tspan font-weight="bold">Piece 3, the wall</tspan></text><text class="on mid" x="42" y="45.5">84" &times; 25"</text>
+  <rect class="offcut" x="0" y="55.5" width="84" height="7.5"/><text class="on mid" x="42" y="60.2">strip, 84" &times; 7 1/2"</text>
+  <rect class="stone" x="84" y="30.5" width="21" height="18.25"/><rect class="hole" x="93.375" y="38.5" width="2.25" height="4"/><text class="on mid" x="94.5" y="34.2"><tspan font-weight="bold">B4</tspan></text><text class="on mid" x="94.5" y="37.7">21" &times; 18 1/4"</text>
+  <rect class="offcut" x="84" y="48.75" width="21" height="14.25"/><text class="on mid" x="94.5" y="56.8">21" &times; 14 1/4"</text>
+  <rect class="offcut" x="105" y="30.5" width="21" height="32.5"/><text class="on mid" x="115.5" y="47.6">21" &times; 32 1/2"</text>
+  <rect class="edge" x="0" y="0" width="126" height="63"/>
+  <line class="cut" x1="0" y1="30.5" x2="126" y2="30.5"/><text class="cutn" x="-2.5" y="31.4">1</text>
+  <line class="cut" x1="109.75" y1="0" x2="109.75" y2="30.5"/><text class="cutn mid" x="109.75" y="-1">2</text>
+  <line class="cut" x1="84" y1="30.5" x2="84" y2="63"/><text class="cutn mid" x="84" y="66">3</text>
+  <line class="cut" x1="0" y1="55.5" x2="84" y2="55.5"/><text class="cutn" x="-2.5" y="56.4">4</text>
+  <line class="cut" x1="105" y1="30.5" x2="105" y2="63"/><text class="cutn mid" x="105" y="66">5</text>
+  <line class="cut" x1="84" y1="48.75" x2="105" y2="48.75"/><text class="cutn" x="85" y="51.6">6</text>
+</g>
+<g transform="translate(7 155)">
+  <rect class="stone" x="0" y="-2" width="9" height="4"/><text x="11" y="1">piece</text>
+  <rect class="offcut" x="30" y="-2" width="9" height="4"/><text x="41" y="1">offcut</text>
+  <line class="cut" x1="62" y1="0" x2="71" y2="0"/><text x="73" y="1">numbered cut, in order</text>
+  <rect class="stone" x="108" y="-2" width="9" height="4"/><rect class="hole" x="110" y="-1" width="5" height="2"/><text x="119" y="1">cutout</text>
+</g>
+</svg>
+</div>
+<table>
+<tr><th>Slab</th><th>Cut</th><th>Where</th><th>Splits</th></tr>
+<tr><td>First</td><td>1</td><td>Across the slab, 85 3/4" from the left end</td><td>85 3/4" &times; 63" from 40 1/4" &times; 63"</td></tr>
+<tr><td>First</td><td>2</td><td>Along the 85 3/4" part, 44 1/2" in</td><td>Piece 1 from the band</td></tr>
+<tr><td>First</td><td>3</td><td>Across the 40 1/4" part, 21" in</td><td>The 21" &times; 63" column from the 19 1/4" &times; 63" offcut</td></tr>
+<tr><td>First</td><td>4&ndash;6</td><td>Across the column at 18 1/4", 36 1/2" and 54 3/4"</td><td>B1, B2, B3 and a 21" &times; 8 1/4" offcut</td></tr>
+<tr><td>Second</td><td>1</td><td>Along the slab, 30 1/2" in</td><td>126" &times; 30 1/2" from 126" &times; 32 1/2"</td></tr>
+<tr><td>Second</td><td>2</td><td>Across the 30 1/2" part, 109 3/4" from the left end</td><td>Piece 2 from the 16 1/4" end</td></tr>
+<tr><td>Second</td><td>3</td><td>Across the 32 1/2" part, 84" from the left end</td><td>84" &times; 32 1/2" from 42" &times; 32 1/2"</td></tr>
+<tr><td>Second</td><td>4</td><td>Along the 84" part, 25" in</td><td>Piece 3 from the 7 1/2" strip</td></tr>
+<tr><td>Second</td><td>5</td><td>Across the 42" part, 21" in</td><td>21" &times; 32 1/2" offcut from the 21" column</td></tr>
+<tr><td>Second</td><td>6</td><td>Across the column, 18 1/4" in</td><td>B4 from a 21" &times; 14 1/4" offcut</td></tr>
+</table>
+<p class="note">The cooktop and sink cutouts, the faucet, air button and soap dispenser holes and the two 2 1/4" countertop outlet holes in Piece 1 are drawn where the <a href="#map">fabrication map</a> puts them. The receptacle cutout in each of B1&ndash;B4 is drawn 2 1/4" &times; 4" (a single-gang box, size assumed), centered across the piece and 10" below its top edge, at 44" off the floor.</p>
+
+<h2 id="leftovers">Leftovers</h2>
+<p class="note">The two slabs are 110.3 square feet and the countertops and backsplash use 74.7, leaving <b>35.6 square feet</b> on paper: 32% of the stone, about $3,000 of the $9,416. Plan on about 27 being usable after kerf, edge trim and flaws. This assumes the layout above, not the fabricator's own, and doesn't count the cooktop and sink cutouts. None of these uses is decided.</p>
+<table>
+<tr><th>Slab</th><th>Leftover piece</th><th>Square feet</th><th>Could be used for</th></tr>
+<tr><td>First</td><td>85 3/4" &times; 18 1/2", the band</td><td>11.0</td><td>A narrow vanity top; only 1/4" over the height of a backsplash on the side wall at Coffee (<span data-k="counter">25</span>" &times; <span data-k="54 - counterH">18 1/4</span>")</td></tr>
+<tr><td>First</td><td>19 1/4" &times; 63"</td><td>8.4</td><td>A shelf, or a bench or window top</td></tr>
+<tr><td>First</td><td>21" &times; 8 1/4"</td><td>1.2</td><td>Trivets or small trays</td></tr>
+<tr><td>Second</td><td>21" &times; 32 1/2"</td><td>4.7</td><td>A small vanity top</td></tr>
+<tr><td>Second</td><td>21" &times; 14 1/4"</td><td>2.1</td><td>Trivets or small trays</td></tr>
+<tr><td>Second</td><td>84" &times; 7 1/2"</td><td>4.4</td><td>Window sills, or a low backsplash elsewhere</td></tr>
+<tr><td>Second</td><td>16 1/4" &times; 30 1/2"</td><td>3.4</td><td>A shelf in the same stone as the counter; 3 cm stone is heavy, so it needs real brackets</td></tr>
+</table>
+<p class="note">The cooktop and sink cutouts could become a pastry slab or a tray under the coffee maker, but cutouts sometimes crack, so don't count on them.</p>
+
+<h3 id="remnants">Remnant request</h3>
+<p class="note">From the countertop addendum of 2026-11-05.</p>
+<p><b>Use:</b> retain usable offcuts; use undecided. The candidates on paper are in the table above.</p>
+<blockquote>
+<p>To the fabricator (and Go-Granite, if they keep any rights to the slabs):</p>
+<ol>
+  <li>Who owns the leftover stone after fabrication: us or the shop?</li>
+  <li>After the three counter pieces and the four backsplash pieces are cut, which pieces can be saved, and what sizes are they?</li>
+  <li>What does it cost to finish the edges of a saved piece, and to deliver it?</li>
+  <li>For any piece made into something to handle or carry, such as a small serving piece: how much it weighs, whether its edges are comfortable to hold, whether it needs protective feet, and whether this stone and its sealer or treatment suit that use.</li>
+</ol>
+<p>We are not asking for a cutting board for knife work.</p>
+</blockquote>
+<table>
+<tr><th>Responsible</th><th>Status</th></tr>
+<tr><td>Homeowner; answered by the fabricator</td><td>Drafted</td></tr>
+</table>
+
+<h2 id="spec">Proposed specification</h2>
+<p class="note">From the countertop brief of 2026-11-04: the details to verify with a fabricator. Unknowns are marked TBD.</p>
+<table>
+<tr><th>Detail</th><th>Proposed</th><th>Status</th></tr>
+<tr><td>Leading candidate</td><td><a href="https://shop.go-granite.com/products/luce-di-luna-quartzite-3cm">Luce di Luna quartzite</a>, Go-Granite</td><td>Proposed. The owner's pick (2026-11-02); not bought</td></tr>
+<tr><td>Alternative</td><td>Soapstone, candidate TBD</td><td>Compared and not chosen (2026-11-02); no product or slab identified</td></tr>
+<tr><td>Thickness</td><td>3 cm (<span data-k="top">1 1/4</span>"), set directly on the cabinets with no subtop, for a <span data-k="counterH">35 3/4</span>" counter</td><td>Decided 2026-11-15 (<a href="#log">log</a>)</td></tr>
+<tr><td>Finish</td><td>Polished</td><td>Proposed; fabricator to confirm</td></tr>
+<tr><td>Edge</td><td>Eased</td><td>Proposed; fabricator to confirm</td></tr>
+<tr><td>Slab size</td><td>Nominal 126" &times; 63", estimated two slabs. Actual size TBD</td><td>Pending; slabs often arrive under nominal</td></tr>
+<tr><td>Fabricator</td><td>Not chosen: four candidates on <a href="trades.html#fabricator">Trades</a></td><td>None contacted; customer-supplied slabs not confirmed. Go-Granite fabricates and installs in the Dallas area and is quoting slab, fabrication and install (2026-11-17, <a href="trades.html#go-granite">Trades</a>)</td></tr>
+<tr><td>Actual-slab inspection</td><td>Photos and approval of the actual slabs</td><td><b>Pending.</b> Only the listing photo so far</td></tr>
+<tr><td>Material identification</td><td>Etch and stain test on a sample of the exact stone</td><td><b>Pending.</b> No evidence; stones sold as quartzite vary</td></tr>
+<tr><td>Care guidance</td><td>TBD, from the supplier or fabricator</td><td><b>Pending.</b> None supplied</td></tr>
+<tr><td>Sample comparison</td><td>Stone with Colonial Maple Alabaster (<a href="#finish">finish test</a>)</td><td><b>Pending.</b> Haze and Alabaster samples in hand (2026-11-13); the stone samples awaited</td></tr>
+</table>
+
+<h2 id="options">Lower-price white quartzite options</h2>
+<p class="note">Candidates only; none is chosen and Luce di Luna is still the leading candidate. Go-Granite list prices read 2026-11-08, from about one page (250 products) of its catalog: 3 cm, nominal 126" × 63", priced at 55 sq ft a slab, slabs only, freight extra. Two slabs fit the layout above if the actual slabs are near nominal.</p>
+<table>
+<tr><th>Stone</th><th>Finish</th><th>Per slab</th><th>Per sq ft</th><th>Two slabs</th><th>Saves</th><th>Color and notes</th></tr>
+<tr><td><a href="https://shop.go-granite.com/products/luce-di-luna-quartzite-3cm">Luce di Luna</a> (current plan)</td><td>Polished</td><td>$4,708</td><td>$86</td><td>$9,416</td><td>—</td><td>The baseline</td></tr>
+<tr><td><a href="https://shop.go-granite.com/products/diamond-white-quartzite-3cm">Diamond White</a></td><td>Polished</td><td>$3,025</td><td>$55</td><td>$6,050</td><td>$3,366</td><td>White by name. The best lead: it matches the 3 cm polished spec</td></tr>
+<tr><td><a href="https://shop.go-granite.com/products/bianco-perla-leather-quartzite-3cm">Bianco Perla</a></td><td>Leathered</td><td>$2,472</td><td>$45</td><td>$4,945</td><td>$4,472</td><td>White by name. Price may be out of date</td></tr>
+<tr><td><a href="https://shop.go-granite.com/products/quartzite-cielo-quartzite-3cm">Quartzite Cielo</a></td><td>Polished</td><td>$2,254</td><td>$41</td><td>$4,508</td><td>$4,908</td><td>Color not stated; see photos. Price may be out of date</td></tr>
+<tr><td><a href="https://shop.go-granite.com/products/perla-santana-honed-quartzite-3cm">Perla Santana</a></td><td>Honed</td><td>$2,149</td><td>$39</td><td>$4,299</td><td>$5,117</td><td>Color not stated; see photos. Price may be out of date</td></tr>
+<tr><td><a href="https://shop.go-granite.com/products/nuage-leather-quartzite-3cm">Nuage</a></td><td>Leathered</td><td>$1,650</td><td>$30</td><td>$3,300</td><td>$6,116</td><td>Color not stated; see photos. Price may be out of date</td></tr>
+</table>
+<ul>
+  <li><b>Before relying on these:</b> the colors come from the listing text, and Go-Granite tags the listing photos as only representative, so "mostly white" needs photos of the actual slabs. The four under $2,500 are tagged as moved from an older store, which is why their prices may be out of date. Leathered and honed would change the polished finish in the spec. Any of these still needs the etch and stain test above.</li>
+  <li><b>Ask for a price (3 cm, not listed):</b> <a href="https://go-granite.com/live-stone-slabs-for-sale/ols/products/white-lux-quartzite-3cm">White Lux</a>, <a href="https://go-granite.com/live-stone-slabs-for-sale/ols/products/glacier-white-quartzite-3cm">Glacier White</a>, <a href="https://go-granite.com/live-stone-slabs-for-sale/ols/products/white-fantasy-quartzite-3cm">White Fantasy</a>, <a href="https://go-granite.com/shop/ols/products/white-chantilly-quartzite-3cm">White Chantilly</a>, <a href="https://go-granite.com/live-stone-slabs-for-sale/ols/products/white-montreal-quartzite-3cm">White Montreal</a>.</li>
+  <li><b>Little or no saving:</b> <a href="https://shop.go-granite.com/products/cristallo-leathered-quartzite-3cm">Cristallo Leathered</a> $4,345 a slab (saves $726 on two), <a href="https://shop.go-granite.com/products/platino-light-quartzite-3cm">Platino Light</a> and <a href="https://shop.go-granite.com/products/mykonos-honed-quartzite-3cm">Mykonos Honed</a> $4,675 (saves $66), <a href="https://shop.go-granite.com/products/white-silk-quartzite-3cm">White Silk</a> $4,840 (costs $264 more).</li>
+  <li><b>Left out:</b> Super White, which is most often dolomitic marble and etches; and the cheap 2 cm whites, such as Perla Bianco at $1,528, which would change the counter height and suit the 15" seating overhang poorly.</li>
+  <li><b>Elsewhere:</b> general price guides often call White Macaubas an entry-level quartzite, but those sources are weak and no Dallas prices were found. A local slab yard is worth a visit.</li>
+</ul>
+
+<h2 id="finish">Finish test</h2>
+<p class="note">Status: <b>pending</b> (from the countertop comparison of 2026-11-02). Colonial Maple Haze and Alabaster samples in hand (2026-11-13); the stone samples are awaited and no conditions have been used.</p>
+<p>Samples needed, each as installed:</p>
+<ul>
+  <li>Luce di Luna, a sample of the actual slabs, horizontal.</li>
+  <li>Colonial Maple Alabaster, vertical.</li>
+</ul>
+<p>Compare them together, with the samples staying in the same positions throughout. A screen image is inspiration, not color approval.</p>
+<table>
+<tr><th>Condition</th><th>Conditions actually used</th><th>Result</th></tr>
+<tr><td>Daytime</td><td>pending</td><td>pending</td></tr>
+<tr><td>Evening</td><td>pending</td><td>pending</td></tr>
+<tr><td>3000K</td><td>pending</td><td>pending</td></tr>
+<tr><td>3500K</td><td>pending</td><td>pending</td></tr>
+<tr><td>4000K</td><td>pending</td><td>pending</td></tr>
+</table>
+<p class="note">The Nicor bars can be set to all three color temperatures, but none is on hand, the ambient fixture (Halo, selectable 2700K–5000K) isn't on hand either, and the task spotlights aren't on hand either. Mark the color temperature rows "not available" if no suitable light can be found.</p>
+
+<h2 id="map">Fabrication map</h2>
+<p class="note">To scale, from above (the runs are drawn one at a time on the <a href="../sketches/island.html#island-top">Island top</a> and <a href="../sketches/wall.html#wall-top">Wall top</a>): the island at the top and the wall run below it, reading from its Coffee end. The two runs are three stone pieces. Every seam, support and vein decision here is a proposal: <b>the fabricator must establish the actual seam and support proposal.</b></p>
+<div class="map">
+<svg viewBox="0 0 225 173.5" role="img" aria-label="Plan of the island and wall counters with work areas, the proposed seam, exposed edges, overhang brackets, seats, cutouts, backsplash and aisle dimensions">
+<g transform="translate(14 44)">
+  <!-- Coordinates are inches: x from the island's spices end, y from the island cabinet backs. -->
+  <text class="mid" x="42" y="-37">guest side</text>
+  <circle class="seat" cx="14.75" cy="-27" r="6"/><circle class="seat" cx="42.75" cy="-27" r="6"/><circle class="seat" cx="70.75" cy="-27" r="6"/>
+  <text x="79" y="-26">3 seats, about 28" apart; stools TBD</text>
+
+  <!-- Island: two pieces -->
+  <rect class="stone" x="-1" y="-19.5" width="85.75" height="44.5"/>
+  <rect class="stone" x="84.75" y="-5.5" width="109.75" height="30.5"/>
+  <rect class="hidden" x="0" y="-4.5" width="193.5" height="4.5"/>
+  <line class="hidden" x1="0" y1="24" x2="193.5" y2="24"/>
+  <g class="bracket">
+    <line x1="4.75" y1="0" x2="4.75" y2="-16.5"/><line x1="17.42" y1="0" x2="17.42" y2="-16.5"/><line x1="30.08" y1="0" x2="30.08" y2="-16.5"/><line x1="42.75" y1="0" x2="42.75" y2="-16.5"/><line x1="55.42" y1="0" x2="55.42" y2="-16.5"/><line x1="68.08" y1="0" x2="68.08" y2="-16.5"/><line x1="80.75" y1="0" x2="80.75" y2="-16.5"/>
+  </g>
+  <text class="on" x="1" y="-17">15" seating overhang past the back wall, 7 brackets (Iron Supports' guide)</text>
+  <rect class="hole" x="28.31" y="0.5" width="28.875" height="20"/>
+  <text class="mid" x="42" y="10">cooktop cutout</text><text class="mid" x="42" y="13.5">28 7/8" &times; 20"</text>
+  <rect class="hole" x="107" y="4" width="33.5" height="19"/>
+  <text class="mid" x="123" y="13">undermount sink</text><text class="mid" x="123" y="16.5">33 1/2" &times; 19" outer</text>
+  <circle class="hole" cx="123.75" cy="2" r="0.75"/><circle class="hole" cx="115.375" cy="2" r="0.75"/><circle class="hole" cx="132.125" cy="2" r="0.75"/>
+  <circle class="hole" cx="23.5" cy="-2.25" r="1.125"/><circle class="hole" cx="61.5" cy="-2.25" r="1.125"/><!-- countertop outlets, 2 1/4" holes over the back wall (2026-11-18) -->
+  <text class="on" style="text-anchor:end" x="21" y="-1.4">outlet 2 1/4"</text><text class="on" x="62.5" y="-1.4">outlet 2 1/4"</text>
+  <text class="on" x="133" y="2.5">faucet, button and soap 1 1/2"</text>
+  <path class="edge" d="M-1,-19.5 H84.75 V-5.5 H194.5 V25 H-1 Z"/>
+  <line class="seam" x1="84.75" y1="-5.5" x2="84.75" y2="25"/>
+  <text class="seamtext" x="86" y="-8">proposed seam; prep spans it</text>
+  <text class="on" x="62" y="9"><tspan font-weight="bold">Piece 1</tspan></text><text class="on" x="62" y="12.5">85 3/4" &times; 44 1/2"</text>
+  <text class="on" x="150" y="9"><tspan font-weight="bold">Piece 2</tspan></text><text class="on" x="150" y="12.5">109 3/4" &times; 30 1/2"</text>
+  <text class="on" x="150" y="19">dishwasher gap below</text>
+
+  <!-- Work areas -->
+  <text class="zone mid" x="12" y="29">landing</text><text class="zone mid" x="42" y="29">cooktop</text><text class="zone mid" x="81" y="29">prep</text>
+  <text class="zone mid" x="123" y="29">sink</text><text class="zone mid" x="156" y="29">dish unload</text><text class="zone mid" x="180" y="29">fridge loading</text>
+  <text class="zone mid" x="10.5" y="76.5">coffee</text><text class="zone mid" x="42" y="76.5">oven landing</text>
+
+  <!-- Aisle -->
+  <line class="dim" x1="70" y1="25" x2="70" y2="81"/>
+  <text x="71.5" y="45"><tspan data-k="aisle">56</tspan>" counter edge to counter edge</text>
+  <text x="71.5" y="48.5">(56" required; <tspan data-k="faces">56 1/2</tspan>" between the door faces)</text>
+  <line class="dim" x1="173" y1="25" x2="173" y2="75.25"/>
+  <text x="174.5" y="45"><tspan data-k="counter + aisle - 30.75">50 1/4</tspan>" to the</text><text x="174.5" y="48.5">fridge handles</text>
+
+  <!-- Wall run: 1 1/2" farther out since the fronts moved to the aisle line (2026-11-05), 8 1/2" more for the wider aisle (2026-11-08); the wall stays put with the 25" counter and 56" aisle (2026-11-09) -->
+  <g transform="translate(0 10)">
+  <rect class="sidewall" x="-4.5" y="72" width="4.5" height="24"/>
+  <rect class="stone" x="0" y="71" width="84" height="25"/>
+  <line class="edge" x1="0" y1="71" x2="84" y2="71"/>
+  <line class="hidden" x1="0" y1="72" x2="84" y2="72"/>
+  <text class="on" x="42" y="83"><tspan font-weight="bold">Piece 3</tspan></text><text class="on" x="42" y="86.5">84" &times; <tspan data-k="counter">25</tspan>"</text>
+  <text class="on" x="2" y="80">butts the side wall</text>
+  <rect class="tall" x="84" y="72" width="33" height="24"/><text class="on mid" x="100.5" y="83">OVD3393;</text><text class="on mid" x="100.5" y="86.5">counter butts it</text>
+  <rect class="tall" x="117" y="72" width="36" height="24"/><text class="on mid" x="135" y="85">pantry</text>
+  <rect class="tall" x="155" y="67.5" width="36" height="28.5"/><text class="on mid" x="173" y="83">fridge</text>
+  <rect class="splash" x="0" y="96" width="84" height="2"/>
+  <line class="tick" x1="21" y1="95.5" x2="21" y2="98.5"/><line class="tick" x1="42" y1="95.5" x2="42" y2="98.5"/><line class="tick" x1="63" y1="95.5" x2="63" y2="98.5"/>
+  <text x="0" y="103">backsplash, 84" &times; 18 1/4" tall, 4 pieces seamed on the cabinet dividers; a receptacle cutout in each</text>
+
+  </g>
+
+  <!-- Key -->
+  <g transform="translate(0 8.5)">
+  <rect class="stone" x="0" y="108" width="9" height="4"/><line class="edge" x1="0" y1="110" x2="9" y2="110"/><text x="11" y="111">exposed edge</text>
+  <line class="seam" x1="46" y1="110" x2="55" y2="110"/><text x="57" y="111">proposed seam</text>
+  <line class="bracket" x1="92" y1="110" x2="101" y2="110"/><text x="103" y="111">proposed bracket</text>
+  <line class="hidden" x1="142" y1="110" x2="151" y2="110"/><text x="153" y="111">under the stone</text>
+  </g>
+</g>
+</svg>
+</div>
+
+<table>
+<tr><th>On the map</th><th>Plan</th><th>Still TBD</th></tr>
+<tr><td>Seam</td><td>Island, between plates and trash, where the 15" overhang ends. It runs through the prep area (plates and trash). It lands on the joint between those two cabinets, so each piece ends on a cabinet side (3/4" plywood each in the Colonial box, 1 1/2" together), not over an open span</td><td>Final location, vein match, and whether slab size, transport or access moves it. Fabricator</td></tr>
+<tr><td>Exposed edges</td><td>Island: all the way around except the seam, including the 14" step where the overhang ends. Wall: the front edge only</td><td>Edge detail at the step</td></tr>
+<tr><td>Overhangs</td><td>Island: 1/2" past the fronts at the aisle (1" past the boxes), 1" at each end, 1" past the back wall behind the sink piece, 15" behind the cooktop piece. Wall: 1/2" past the fronts at the aisle (1" past the boxes), none at either end</td><td>Approved support for the 15" stretch; whether the back wall can carry it (engineer)</td></tr>
+<tr><td>Seating</td><td>Three stools along the 84" stretch</td><td>Stools; room behind them; knees and plugs at the receptacles behind spices and plates, centered at 29"</td></tr>
+<tr><td>Backsplash</td><td>Wall run only; none on the island</td><td>Yield and vein match on the actual slabs</td></tr>
+<tr><td>Bookshelf</td><td>No bookshelf appears in the current plan</td><td>Location, size and how it meets the counter</td></tr>
+</table>
+
+<h2 id="protect">Protect the working kitchen</h2>
+<p class="note"><b>Planning figures, not verified site measurements.</b> They come from the <a href="../sketches/island.html#island-top">Island top</a> and <a href="../sketches/wall.html#wall-top">Wall top</a>; nothing has been measured in the room.</p>
+<p><b>Requirement for the fabricator and installer:</b> the finished countertop edges across the aisle must be at least 56" apart (required 2026-11-09), and the finished projections and supports must also preserve appliance access and the guest connection. Any change to the planned stone edges, brackets or supports that affects these comes back for approval before fabrication.</p>
+<table>
+<tr><th>Measure</th><th>As planned</th></tr>
+<tr><td>Island counter edge to wall counter edge (the requirement: at least 56")</td><td><span data-k="aisle">56</span>", exactly the requirement, with no margin</td></tr>
+<tr><td>Door face to door face (<span data-k="faces + 2 * front">58</span>" between the cabinet boxes)</td><td><span data-k="faces">56 1/2</span>"</td></tr>
+<tr><td>Countertop overhang past the door and drawer faces, each side of the aisle</td><td><span data-k="counter - depth - front">1/4</span>" (<span data-k="counter">25</span>" counter over <span data-k="depth">24</span>" boxes and <span data-k="front">3/4</span>" fronts, measured on a door sample, 2026-12-06)</td></tr>
+<tr><td>Island counter edge to OVD3393 and pantry faces</td><td><span data-k="faces - (counter - depth - front)">56 1/4</span>"</td></tr>
+<tr><td>Island counter edge to fridge doors / handles</td><td><span data-k="counter + aisle - 28.5">52 1/2</span>" / <span data-k="counter + aisle - 30.75">50 1/4</span>"</td></tr>
+<tr><td>Door and pull projection into the aisle</td><td>TBD</td></tr>
+<tr><td>Open appliance doors, from the <a href="../design/options.html#refrigerator">Options</a> page</td><td>Fridge doors leave about <span data-k="faces - (43.5 - depth - front)">37 3/4</span>" to the island's fronts; the dishwasher door leaves about <span data-k="faces - 25">31 1/2</span>"</td></tr>
+<tr><td>Guest connection</td><td>Island counter at <span data-k="counterH">35 3/4</span>" with no raised backsplash; brackets hidden under the stone; the three seats kept open</td></tr>
+</table>
+<p class="note"><b>Provisional until resolved:</b> island depth (44 1/2" and 30 1/2", pending support approval), seating (stools and spacing) and any bookshelf detail (not in the plan).</p>
+<p><b>What the requirement means:</b> 56" clear between the opposing finished countertop edges (2026-11-09). It replaces the earlier spacings between the cabinet faces (48", then 56 1/2"). The plan has <span data-k="aisle">56</span>" between the counter edges. The counter runs 1" past the cabinet boxes and <span data-k="counter - depth - front">1/4</span>" past the fronts, so the fronts are <span data-k="faces">56 1/2</span>" apart and the boxes <span data-k="faces + 2 * front">58</span>". The counter edges don't set every clearance, so the fridge handles (<span data-k="counter + aisle - 30.75">50 1/4</span>"), the open doors and the pulls are checked on their own.</p>
+
+<h3 id="request">Request for a coordinated check</h3>
+<blockquote>
+<p>To the cabinet supplier and the countertop fabricator, coordinated with the general contractor:</p>
+<p>Before we approve the cabinet order and the countertop layout, please confirm:</p>
+<ol>
+  <li>The reference points behind each dimension in the table above: cabinet box face, door face or countertop edge. The requirement is 56" clear between the opposing finished countertop edges.</li>
+  <li>The finished projections into the aisle: door and drawer front thickness (1/2", owner), pulls, and the countertop nosing (planned at 1" past the boxes, 1/2" past the fronts, on a <span data-k="counter">25</span>" counter).</li>
+  <li>How far handles and open doors reach into the aisle, at the fridge, OVD3393, pantry and dishwasher.</li>
+  <li>The space each appliance needs in front of it to open fully and be loaded or unloaded.</li>
+</ol>
+<p>Then give us one consistent set of dimensions that meets the 56", with two people working side by side and guests still able to walk past and sit at the island. Review the appliance openings, guest circulation, prep-zone connections, utilities and the hood staying centered over the cooktop, and coordinate with the island's overhang support. Moving the island is not the only option. Tell us which change you suggest (moving the wall run, moving the island or changing the projections) and what each one affects.</p>
+</blockquote>
+<table>
+<tr><th>Responsible</th><th>Status</th></tr>
+<tr><td>Homeowner (the general contractor); answered by the cabinet supplier and the fabricator</td><td>Drafted</td></tr>
+</table>
+
+<h2 id="decisions">Decisions made</h2>
+<table>
+<tr><th>Decision</th><th>Date</th></tr>
+<tr><td>Stone: Luce di Luna quartzite, 3 cm, polished, from Go-Granite. Soapstone was compared and not chosen. Two slabs at $4,708 each are on the <a href="../pricing/price.html">Price</a> page; freight, fabrication and installation are TBD.</td><td>2026-11-02</td></tr>
+<tr><td>Thickness and height: 3 cm (<span data-k="top">1 1/4</span>") set directly on the cabinets, no subtop, so the counter is <span data-k="box">34 1/2</span>" + <span data-k="top">1 1/4</span>" = <span data-k="counterH">35 3/4</span>".</td><td>2026-11-01</td></tr>
+<tr><td>Island seam between plates and trash, where the 15" overhang ends, giving two plain rectangles. It lands on the joint between those two cabinets, so each piece ends on a cabinet side (3/4" plywood each in the Colonial box, 1 1/2" together), not over an open span (2026-11-15).</td><td>2026-11-02</td></tr>
+<tr><td>Island overhang: <span data-k="seat - wall">15</span>" past the back wall behind spices, cooktop and plates (<span data-k="seat">19 1/2</span>" past the cabinet backs); <span data-k="islandBack - wall">1</span>" past the wall elsewhere; 1" at each end of the run.</td><td>2026-11-02</td></tr>
+<tr><td>Island seating: the 15" overhang is for seating, three stools about 28" apart along the 84" stretch (stools not chosen).</td><td>2026-11-02</td></tr>
+<tr><td>Overhang support: seven Iron Supports 16" flat brackets in a 1/2" channel in the top plate, about 13" apart, stopping 3" short of the counter edge, starting about 3/8" behind the cooktop's back edge.</td><td>2026-11-02</td></tr>
+<tr><td>Wall counter: no overhang at either end. It butts the OVD3393's side and the side wall at Coffee; 84" long with the Garage column and the 21" drawer bases.</td><td>2026-11-04</td></tr>
+<tr><td>Backsplash: stone above the Garage, Toaster, Air Fryer and Coffee, 84" &times; 18 1/4" in four 21" pieces seamed on the cabinet dividers, from the offcuts of both slabs. No third slab.</td><td>2026-11-04</td></tr>
+<tr><td>Edge profile: eased edge on the countertops.</td><td>2026-11-03</td></tr>
+<tr><td>Fabricator: not chosen; four candidates within 20 miles on <a href="trades.html#fabricator">Trades</a>.</td><td>2026-11-23</td></tr>
+<tr><td>Cutouts in the plan: cooktop, undermount sink, 1 1/2" faucet, air button and soap dispenser holes (2026-11-20; the soap dispenser 8 3/8" right of the faucet), two 2 1/4" countertop outlet holes over the island's back wall (22 3/4" and 60 3/4" from its left end, 2026-11-18), dishwasher gap, and a receptacle cutout in each backsplash piece.</td><td>—</td></tr>
+</table>
+
+<h2 id="log">Decision log</h2>
+<p>Decisions that changed this page, newest first, moved from Issues (2026-11-07). Older entries may name parts since replaced; the tables above are current.</p>
+<ul>
+  <li>Island end panels removed (2026-11-27): the BEP2434 end panels are dropped and each BEPD screws straight to its end cabinet's finished side (<a href="cabinets.html#log">Cabinets</a>), so every cabinet, box, bracket and stool moves 3/4" back toward the island's left end and the island counter pieces return to 85 3/4" and 109 3/4": the first slab's offcut column is 19 1/4", the second's end 16 1/4". The positions here are updated.</li>
+  <li>Island end doors (2026-11-27): a BEPD decorative door over each BEP2434 (<a href="cabinets.html#log">Cabinets</a>) puts every cabinet, box, bracket and stool another 3/4" farther from the island's left end, and the island counter pieces grow to 86 1/2" and 110 1/2". Both still fit their slabs: the first slab's offcut column narrows to 18 1/2", the second's end to 15 1/2". The positions here are updated.</li>
+  <li>Island end panels (2026-11-27): a 3/4" BEP2434 end panel at each end of the island (<a href="cabinets.html#log">Cabinets</a>) puts every cabinet, box, bracket and stool 3/4" farther from the island's left end, and the island counter pieces grow to 85 3/4" and 109 3/4". The positions here are updated.</li>
+  <li>Fabricator (2026-11-23): The Stumble Stone is no longer the tentative pick. It is in Arlington, outside the 20 miles the trades are picked within, and was formed in 2022. Four candidates that pass the bars are on <a href="trades.html#fabricator">Trades</a>; none chosen.</li>
+  <li>Holes above the sink (decided 2026-11-20): the faucet, air button and soap dispenser holes are all 1 1/2" (owner). The faucet was 1 3/8" and the button 1 1/4"; the faucet's 1 5/16" shank and 2 9/16" base and the button's 1 3/4" ring (assumed) cover a 1 1/2" hole, the ring by only 1/8" all round.</li>
+  <li>Countertop outlets on the cutting map (2026-11-19): the two 2 1/4" holes are drawn in Piece 1 on the first slab, where the fabrication map puts them, and labeled on both maps.</li>
+  <li>Countertop outlets moved (decided 2026-11-18): both move 10" toward the cooktop, from 12 3/4" and 70 3/4" to 22 3/4" and 60 3/4" from the island's left end, still centered over the back wall (owner).</li>
+  <li>Countertop outlets (2026-11-18): two 2 1/4" holes in the cooktop piece for the Pass &amp; Seymour CP498TR20WT-SS countertop receptacles (stainless steel lid), centered over the back wall, 12 3/4" and 70 3/4" from the island's left end (<a href="../design/options.html#outlets">Selections</a>); the device takes counters 1/2" to 1.6" thick. Drawn on the Fabrication map; not yet on the slab cutting maps.</li>
+  <li>Seam support (noted 2026-11-15): the island seam between plates and trash, 84" from the spices end, sits on the joint between those two cabinets. Their sides stand back to back there (3/4" plywood each in the Colonial box, by cabinets.com's <a href="https://www.cabinets.com/construction">construction page</a>, read 2026-11-15; 1 1/2" together), so each stone piece ends on a cabinet side and the seam is not over an open span. <a href="https://www.greenleedesignersurfaces.com/quartz-countertops-and-seam-placement-what-homeowners-should-discuss-early">Greenlee Designer Surfaces' seam article</a> (read 2026-11-15) puts structural support first and keeps 3 cm seams off a dishwasher, which leaves a void under the seam; it does not name cabinet sides. The final location and the vein match stay with the fabricator.</li>
+  <li>No subtop (settled 2026-11-15): by <a href="https://www.stonify.io/industry-knowledge/plywood-subtops-and-substrates">Stonify's subtop guide</a> (read 2026-11-15), 3 cm granite, quartz, marble and quartzite normally sit directly on sound cabinets with no subtop, and 3 cm spans normal cabinet openings, a dishwasher bay included. So the 3 cm stone goes straight on the cabinets, and neither the fabricator nor the cabinet supplier is asked to approve that. The guide's exceptions for 3 cm, where it suggests support strips, not a full sheet: boxes over 36" wide (the SB42 is 42"), sink and cooktop bases where the cabinet sides are far from the cutout, and soft or fissured stone. Those stay a question for the fabricator (<a href="#questions">below</a>).</li>
+  <li>Overhang brackets (checked 2026-11-15): Iron Supports is the supplier. By its <a href="https://ironsupports.com/products/hidden-granite-countertop-flat-bracket#size-quantity-guide">size and quantity guide</a> (read 2026-11-15), a 15" overhang on 4" framing takes the 16" bracket, which ends 3" short of the counter's edge, and the 85" seating counter takes 7 brackets: one 4" in from each end, then (85" - 8") / 16" = 4.8, rounded up to 5 more (its table gives 7 for 84"). The guide spaces brackets 16" to 24" apart; seven spread evenly are about 13" apart, closer than it asks. That matches the seven 16" brackets planned 2026-11-02. Decided 2026-11-15: the bracket size, count and spacing go by Iron Supports' guide and its <a href="https://ironsupports.com/pages/installation-instructions-hidden-granite-countertop-flat-bracket">installation instructions</a>, with no fabricator's or engineer's approval of the layout. Its 325 lb rating per bracket holds only when each sits in a 1/2" channel in the wall cap with all four #14 × 2 1/2" screws in solid wood (continuous blocking or doubled framing), and it sets the stone on a bead of silicone on each bracket. The open item is closed; the island wall's anchoring stays open on <a href="decisions.html#framing">Walls</a>.</li>
+  <li>Aisle requirement and revision (decided 2026-11-09): the aisle is now set by 56" clear between the opposing finished countertop edges, which supersedes the 48" and 56 1/2" cabinet-face spacings, and the plan has exactly 56". The cabinet boxes sit 1" back from each edge, so they are 58" apart, and the door and drawer fronts are 1/2" thick (owner; was 3/4", assumed), so the fronts are 57" apart. The counter goes from 25 3/4" to 25" deep, 1/2" past the fronts. The island and the wall behind the wall run stay where they were (106" apart, on the line of the old kitchen wall). The island pieces become 85" × 44 1/2" and 109" × 30 1/2", the wall piece 84" × 25", and the sink is 2" from the counter front. Sketches, <code>model.html</code>, this page, Pick, Selections, Sequence, Walls and Price updated; see the <a href="aisle.html">Aisle Revision Note</a>.</li>
+  <li>Aisle (decided 2026-11-08): 56 1/2" between the door and drawer faces, up from 48". The island stays and the wall run moves 8 1/2" away from it, so the wall behind the wall run is 106" from the island's cabinet backs. That leaves 54 1/2" counter to counter, 55 1/2" to the pantry and OVD3393, and about 49 1/2" at the fridge handles. Sketches, <code>model.html</code>, <code>c.html</code> and the clearances on this page, Pick, Selections and Sequence updated.</li>
+  <li>Counter overhang at the aisle (decided 2026-11-05): the countertops go from 25" to 25 3/4" deep, so they run 1" past the 3/4" door and drawer fronts instead of 1/4" (front thickness assumed). The 48" aisle is now measured between those fronts, so the island sits 1 1/2" farther from the room wall: 49 1/2" between the cabinet boxes, still 46" counter to counter and 47" to the pantry and OVD3393, now 43 1/4" to the fridge doors and 41" to their handles. The cabinets, sink, cooktop, hood, faucet and button stay put from the cabinet backs, so the sink is 2 3/4" from the counter front and the cooktop has 1 1/2" of depth slack. Pieces: 85" × 45 1/4", 109" × 31 1/4" and 84" × 25 3/4", still two slabs; the band above the cooktop piece is now too short for a side wall backsplash. Sketches, <code>model.html</code>, Countertop and backsplash, the brief, the addendum, Appliances, Walls, the Trade sequence, <code>countertop.md</code> and the Price page updated.</li>
+  <li>Countertop edge (decided 2026-11-03): eased edge on the countertops (<code>countertop.html#decisions</code>). The fabricator still has to confirm it.</li>
+  <li>Island seating (decided 2026-11-02): the 15" overhang behind spices, cooktop and plates is for seating, with three stools, about 28" each along the 84" stretch; the stools aren't chosen. <code>cabinets.html</code>, the <a href="../pricing/price.html">Price</a> page and <code>countertop.md</code> updated.</li>
+  <li>Countertop stone (decided 2026-11-02): <a href="https://shop.go-granite.com/products/luce-di-luna-quartzite-3cm">Luce di Luna quartzite</a>, 3 cm, polished, from Go-Granite, nominal 126" × 63". Two slabs at $4,708 each are on the <a href="../pricing/price.html">Price</a> page; freight, fabrication and installation are still TBD. Soapstone was compared and not chosen (<code>countertop.md</code>). <code>appliances.html</code> updated.</li>
+  <li>Island counter overhang (decided 2026-11-02): behind spices, cooktop and plates the counter extends 15" past the back wall, 19 1/2" past the cabinet backs (was 6" and 10 1/2"). The rest stays 1" past the wall. The cooktop, sink, faucet, button and aisle stay put. Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>No subtop (decided 2026-11-01): the countertop is 3 cm (1.25") quartzite set directly on the cabinets, so the counter stays at 34.5" + 1.25" = 35.75" and the drawings don't change. The subtop came out of <code>appliances.html</code> and the Price page. The dishwasher's 33 7/8" cutout fits the 34.5" opening. Confirm with the fabricator how they support the dishwasher gap, the sink and cooktop cutouts, the sink base and the 6" island overhang.</li>
+  <li>Countertop length on the Price page: the wall run's counter is 114" (the B33 through Coffee), not 189.25" (corrected 2026-11-01).</li>
+  <li>Wall counter overhang: none where it butts the pantry side, 1" at the right end (confirmed 2026-10-24; the right end's overhang went when the side wall was added, 2026-10-31).</li>
+  <li>Island counter overhang: 1" at each end (assumed, 2026-10-24).</li>
+  <li>Counter height: 35.75" (decided 2026-10-24). <code>appliances.html</code> updated: the hood is 30 7/16" above the counter and the microwave has ~14.5" clear under the 51" shelf.</li>
+  <li>Countertop: 3 cm (1.25") quartzite.</li>
+</ul>
+
+<h2 id="focused">Three focused questions</h2>
+<p class="note">The short version of the <a href="#questions">unanswered questions</a> below, for the stone supplier and fabricator. Status is one of drafted, sent or answered; nothing has been sent. The owner is who sends and chases the question. The homeowner is the general contractor (<a href="sequence.html#log">Sequence</a>), so that is the homeowner.</p>
+<table>
+<tr><th>Question</th><th>Owner</th><th>Evidence requested</th><th>Status</th></tr>
+<tr><td>1. For the actual slab and proposed thickness, what edge, cutout, finish, and care details do you recommend, and what documentation supports them?</td><td>Homeowner; answered by the fabricator and Go-Granite</td><td>Photos of the actual slabs; material documentation and an etch and stain test on the exact stone; written care instructions; edge and sink-reveal details for 3 cm</td><td>Drafted</td></tr>
+<tr><td>2. Can you provide a proposed seam and veining layout based on slab size, cutouts, transport, and installation access?</td><td>Homeowner; answered by the fabricator</td><td>A layout drawing on the measured slabs, showing the three pieces, four backsplash pieces, seams and vein match; confirmed slab count; any limit from transport or access</td><td>Drafted</td></tr>
+<tr><td>3. What cabinet preparation and support are required at spans, cutouts, and overhangs, and who coordinates approval with the cabinet supplier?</td><td>Homeowner; answered by the fabricator, with the cabinet supplier and an engineer</td><td>Written support requirements at the dishwasher gap, sink and cooktop with no subtop; the cabinet supplier's approval; the back wall's anchoring confirmed</td><td>Drafted</td></tr>
+</table>
+
+<p><b>Carried forward:</b> the 15" seating overhang and the seam through the prep area remain subject to professional review. The <a href="#request">coordinated check</a> and the <a href="#remnants">remnant request</a> (addendum, 2026-11-05) do not approve those details or replace the three questions above.</p>
+
+<h2 id="questions">Unanswered questions</h2>
+<p class="note">Nothing below has been sent to a supplier or fabricator, and nothing has been answered.</p>
+<ol>
+  <li>Care and wear: does this stone need sealing, how often and with what? Does it stain or etch? Stones sold as quartzite vary, so has this one been tested?</li>
+  <li>Slab approval: photos and approval of the actual slabs (the listing photo is only representative), and an etch and stain test on a sample of the exact stone.</li>
+  <li>Availability and price: two matching slabs that yield 85 3/4" × <span data-k="counter + seat">44 1/2</span>", 109 3/4" × <span data-k="counter + islandBack">30 1/2</span>" and 84" × <span data-k="counter">25</span>" in 3 cm — delivered price, and fabricated and installed price.</li>
+  <li>Layout: the fabricator's own layout on the 126" × 63" slab, with seam placement and vein matching; is two slabs right?</li>
+  <li>Fabricator: will the fabricator (<a href="trades.html#fabricator">Trades</a>) fabricate and install slabs bought from Go-Granite, and who handles freight and storage? None of the four says so on its site. Go-Granite does its own fabrication and installation in the Dallas area (2026-11-17), which would avoid the question.</li>
+  <li>Fabrication: can they fabricate and install 3 cm with no subtop, with an eased edge, the island seam, the cutouts above, the dishwasher gap, and a 15" seating overhang on the bracket layout above?</li>
+  <li>Support: the bracket layout follows Iron Supports' guide (decided 2026-11-15) and needs no approval. Have an engineer confirm the back wall itself — it is short with nothing tying it to the ceiling, so its anchoring sets the real limit.</li>
+  <li>Backsplash yield: can the fabricator get the four backsplash pieces (21" × 18 1/4") out of the two slabs on their own layout, around veining and flaws, and how do they want the seams and the vein match handled? The offcuts above assume clean rectangular nesting.</li>
+  <li>Leftovers: ask for the remnants in writing, since fabricators often keep them unless the contract says otherwise.</li>
+  <li>Support at the dishwasher gap, the sink and cooktop cutouts and the sink base with no subtop: confirm with the fabricator.</li>
+  <li>Receptacles behind spices and plates, centered at 29", face the seats — check them against knees and plugs.</li>
+  <li><a href="#finish">Finish test</a>: still <b>pending</b>. Haze and Alabaster samples in hand (2026-11-13), the stone samples awaited; stone and cabinet samples not yet compared in daytime, evening, 3000K, 3500K and 4000K.</li>
+</ol>
+
+<h2 id="brief">The brief</h2>
+<p class="note">The exercise the brief sections above answer (2026-11-04).</p>
+<p><b>Define the Details to Verify.</b> Spend about 10 minutes with paper or a document. No purchases, supplier replies, or new measurements are required; use TBD wherever information is missing.</p>
+<p><b>Write the Proposed Specification.</b> Start with leading candidate: Luce di Luna quartzite; alternative: soapstone; proposed thickness: 3 centimeters, carried from your existing pages. Add finish and edge as proposed or TBD. Identify actual-slab inspection, material identification, care guidance, and sample comparison as pending unless you now have evidence.</p>
+<p><b>Map the Fabrication Decisions.</b> Sketch two rectangles representing the galley's counter runs. Label prep, sink, cooktop, and landing areas, then mark any proposed seams, exposed edges, backsplash, overhangs, seating, or bookshelf interfaces. Label unknown dimensions TBD and note that the fabricator must establish the actual seam and support proposal.</p>
+<p><b>Prepare Three Focused Questions.</b></p>
+<ol>
+  <li>For the actual slab and proposed thickness, what edge, cutout, finish, and care details do you recommend, and what documentation supports them?</li>
+  <li>Can you provide a proposed seam and veining layout based on slab size, cutouts, transport, and installation access?</li>
+  <li>What cabinet preparation and support are required at spans, cutouts, and overhangs, and who coordinates approval with the cabinet supplier?</li>
+</ol>
+<p><b>Protect the Working Kitchen.</b> Add a note requiring finished projections and supports to preserve your selected 48-inch working aisle, appliance access, and guest connection. Keep island depth, seating, and bookshelf details provisional wherever they remain unresolved. For each question, record an owner, evidence requested, and actual status: drafted, sent, or answered.</p>

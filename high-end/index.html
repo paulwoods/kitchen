@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="nav.js" defer></script>
+<link rel="stylesheet" href="theme.css">
+<title>Galley Kitchen Remodel · High-end</title>
+<style>
+  body { margin: 24px 32px 48px; font-size: 16px; background: var(--paper); color: var(--ink); line-height: 1.5; }
+  main { max-width: 1320px; margin: 0 auto; } a { color: var(--link); }
+  .title + .sub { margin: -20px 0 28px; }
+  h1 { margin: 8px 0 6px; font-size: clamp(2.25rem, 5vw, 3.5rem); } p { margin: 0; }
+  .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; padding: 16px 0 28px; }
+  .sub { color: var(--muted); }
+  .status { display: flex; }
+  .status a { display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
+  .status a:hover { transform: translateY(-2px); border-color: var(--yellow); color: var(--ink); }
+  .status b { font-size: 2rem; font-weight: 600; line-height: 1; color: var(--yellow); letter-spacing: -0.02em; }
+  h2 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+  hr { margin: 40px 0; border: 0; border-top: 1px solid var(--rule); }
+  .columns { display: grid; gap: 32px; }
+  section > :not(h2) { padding-left: 24px; }
+  section > .sub { margin: 0 0 8px; font-size: 14px; } section > ul + .sub { margin-top: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 9px 0; } li:first-child { padding-top: 0; }
+  li > a:first-child { font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; min-height: 28px; align-items: center; }
+  li > a:first-child:hover { color: var(--accent); text-decoration: underline; }
+  li > span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
+  li[data-p] span { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 8px; background: var(--yellow); color: #111; font-weight: 700; font-size: 12px; }
+  @media (max-width: 600px) { body { margin: 16px 16px 40px; } li > a:first-child { min-height: 44px; } .status a { min-height: 44px; } }
+</style>
+<main>
+<div class="title">
+<h1>Galley Kitchen Remodel · High-end</h1>
+<p class="status"><a href="#open"><b data-open>28 open items</b></a></p>
+</div>
+<p class="sub">Plan as of <span data-date>2026-12-06</span> · Version <span data-version>dev</span> · <a href="../budget/index.html">Budget plan</a></p>
+
+<div class="columns">
+<section class="wide">
+<h2>1. Design</h2>
+<p class="sub">These are the design specs from the customer.</p>
+<ul>
+  <li><a href="sketches/existing.html#existing">Existing</a> <span>floor plan as it stands, the existing kitchen walls solid and measured</span></li>
+  <li><a href="sketches/new.html">New layout</a> <span>floor plan with the kitchen in place, existing kitchen walls dashed pink</span></li>
+  <li><a href="sketches/wall.html#wall-front">Wall front</a> <span>wall run from the aisle: fridge, pantry, oven, uppers, receptacles</span></li>
+  <li><a href="sketches/wall.html#wall-top">Wall top</a> <span>wall run from above: depths, side wall, light controls, work areas, lights</span></li>
+  <li><a href="sketches/island.html#island-front">Island front</a> <span>island from the aisle: cabinets, cooktop, sink, hood, spotlights</span></li>
+  <li><a href="sketches/island.html#island-top">Island top</a> <span>island from above: depths, back wall, stools, work areas, lights</span></li>
+  <li><a href="sketches/framing.html#island-wall">Island wall</a> <span>the island's back wall framing: plates, studs, brackets, boxes</span></li>
+  <li><a href="sketches/flooring.html#flooring">Flooring</a> <span>the open floor to lay, for the floor installer: each piece with its size, the sq ft, the waste and the herringbone direction</span></li>
+  <li><a href="drawings/model.html">3D Model</a> <span>orbit the whole galley (needs internet)</span></li>
+  <li><a href="drawings/island.html">Island Model</a> <span>the island alone: cabinets, back wall, stools, spotlights</span></li>
+  <li><a href="drawings/wall.html">Wall Model</a> <span>the wall run alone: fridge, pantry, oven, uppers, room wall</span></li>
+  <li><a href="docs/countertop.html">Countertop</a> <span>sizes, leftovers, proposed spec, fabrication map, clearances, questions for the fabricator, remnant request</span></li>
+</ul>
+</section>
+<section>
+<h2>2. Choices</h2>
+<ul>
+  <li><a href="docs/cabinets.html">Cabinets</a> <span>every cabinet and panel by run, plus the order summary</span></li>
+  <li><a href="design/options.html">Options</a> <span>every product considered for each component, with MSRP and best price, the chosen one marked</span></li>
+  <li><a href="docs/countertop-2.html">Countertop 2</a> <span>cutting maps on other book-matched slabs, less a 1" trim: Ebano, Maestro, Aurora Borealis, Bianco Azulatto, Explosion Blue and Taj Mahal at Capstone, one-piece backsplash, bathroom vanity top</span></li>
+</ul>
+</section>
+</div>
+
+<hr>
+<div class="columns">
+<section>
+<h2 id="open">3. Now</h2>
+<ul>
+  <li><a href="docs/decisions.html#next">Next actions</a> <span>who is being chased for what, and when to follow up: the city, the structure, the trades, the countertop support</span></li>
+  <li data-p="docs/decisions.html"><a href="docs/decisions.html#open">Open items</a> <span>28</span></li>
+</ul>
+<p class="sub">Open items are grouped by the step that waits on them; that step doesn't start while its group has one. Settled decisions are in each page's Decision log.</p>
+</section>
+<section>
+<h2>4. Before Work Starts</h2>
+<ul>
+  <li><a href="docs/existing.html">Existing Conditions</a> <span>the room as it stands, to measure on site; nothing recorded yet</span></li>
+  <li><a href="docs/permits.html">Permits</a> <span>the City of Plano permits needed and who pulls each, square footage, fees</span></li>
+  <li><a href="docs/trades.html">Trades</a> <span>everyone the job hires: the work, what to send and ask, who is considered, where each bid stands; wall companies and countertop fabricators, ranked</span></li>
+  <li><a href="docs/clarification.html">Clarification record</a> <span>questions for the trades on the trench, the hood and the wall changes, who answers each, and where it stands</span></li>
+</ul>
+</section>
+<section>
+<h2>5. Pricing</h2>
+<ul>
+  <li><a href="pricing/price.html">Price</a> <span>whole kitchen: Colonial cabinets, appliances, and lines still to bid</span></li>
+  <li><a href="docs/cabinets.html#island">Quotes by cabinet</a> <span>every quote side by side in the island and wall tables</span></li>
+  <li><a href="docs/cabinets.html#quote-colonial">Quote: Colonial</a> <span>the planned cabinets, cabinets.com: $16,160.64 sale, $25,078.13 regular</span></li>
+  <li><a href="docs/cabinets.html#quote-city">Quote: City</a> <span>frameless, raw slab fronts: $16,189.52 after 5% off, $27,937.60 retail</span></li>
+</ul>
+</section>
+<section>
+<h2>6. The Work</h2>
+<ul>
+  <li><a href="docs/sequence.html">Sequence</a> <span>draft order of work by trade, demolition to move-in</span></li>
+  <li><a href="docs/demolition.html">Demolition</a> <span>the dumpster: 20-yard roll-off, Plano's permitted haulers, what to ask</span></li>
+</ul>
+</section>
+<section>
+<h2>7. Old Design</h2>
+<ul>
+  <li><a href="docs/design-package.html">Design Package</a> <span>index of the design documents in six groups: where each is, its date and status; not released for construction</span></li>
+  <li><a href="docs/electrical.html">Electrical</a> <span>circuit, voltage and connection per appliance</span></li>
+  <li><a href="docs/lighting.html">Lighting</a> <span>light groups and color settings per scene (provisional, not tested)</span></li>
+  <li><a href="docs/walls.html">Walls</a> <span>the island wall to build, the room wall behind the wall cabinets, the side wall</span></li>
+</ul>
+</section>
+<section>
+<h2>8. Stone</h2>
+<ul>
+  <li><a href="docs/backsplash.html">Backsplash</a> <span>stone or tile comparison, planned sample test, three requests</span></li>
+  <li><a href="docs/pick.html">Pick</a> <span>working schedule: five material rows, sample check, backsplash details, hold points</span></li>
+</ul>
+</section>
+<section>
+<h2>9. For the Trades</h2>
+<ul>
+  <li>General contractor (the owner) <span><a href="docs/sequence.html">Sequence</a>, then the <a href="#open">open items</a> and <a href="docs/trades.html">Trades</a></span></li>
+  <li>Cabinet maker <span><a href="docs/cabinets.html#order-summary">order summary</a>, <a href="docs/cabinets.html#island">island</a> and <a href="docs/cabinets.html#wall">wall</a> tables, both front sketches</span></li>
+  <li>Electrician <span><a href="docs/electrical.html">Electrical</a>, then <a href="design/options.html">Options</a> for junction boxes and light feeds</span></li>
+  <li>Plumber <span><a href="design/options.html#sink">Options</a>: sink, disposal, dishwasher drain, fridge and ice maker water</span></li>
+  <li>Countertop <span><a href="docs/countertop.html">Countertop</a>, then the <a href="sketches/island.html#island-top">Island top</a> and <a href="sketches/wall.html#wall-top">Wall top</a> for depths, <a href="design/options.html">Options</a> for cutouts, <a href="docs/cabinets.html#island">Cabinets</a> for brackets, <a href="pricing/price.html">Price</a></span></li>
+  <li>Floor installer <span><a href="sketches/flooring.html#flooring">Flooring</a> sketch, then <a href="design/options.html#flooring">Options</a> for the floor and <a href="docs/decisions.html#floor">the open item</a> on the transitions</span></li>
+</ul>
+<p class="sub">Every other trade, with its pages and questions, is on <a href="docs/trades.html">Trades</a>.</p>
+</section>
+</div>
+</main>
+<script>
+  // decisions.html lists the open items in the <ol>s after h2#open; the latest date on the page, review dates still to come aside, is "Plan as of".
+  // Opened straight from the folder (file:), fetch fails and the typed text above stays.
+  const rows = [...document.querySelectorAll('[data-p]')];
+  Promise.all(rows.map(li => fetch(li.dataset.p).then(r => r.text()))).then(pages => {
+    let total = 0, dates = [];
+    pages.forEach((html, k) => {
+      const n = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('#open ~ ol > li').length;
+      rows[k].querySelector('span').textContent = n; total += n;
+      dates.push(...(html.match(/\d{4}-\d{2}-\d{2}/g) ?? []));
+    });
+    document.querySelector('[data-open]').textContent = `${total} open item${total === 1 ? '' : 's'}`;
+    document.querySelector('[data-date]').textContent = dates.filter(d => d <= new Date().toLocaleDateString('sv')).sort().pop();
+  }).catch(() => {});
+</script>

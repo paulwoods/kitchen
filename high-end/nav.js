@@ -62,7 +62,7 @@ nav.innerHTML = `<style>
   }
   @media print { nav.links { display: none; } }
 </style>
-<div class="bar"><a class="home" href="${url('index.html')}"${url('index.html') === here ? ' aria-current="page"' : ''}>Galley Kitchen<br>Remodel</a>
+<div class="bar"><a class="home" href="${url('index.html')}"${url('index.html') === here ? ' aria-current="page"' : ''}>Galley Kitchen<br>High-end</a>
 <div class="groups">${groups.map(([name, g]) => `<div class="group"><b>${name}</b>${g.map(item).join('')}</div>`).join('')}</div>
 <button class="menu" aria-expanded="false" aria-label="Open the page menu">Pages</button></div>`;
 const menu = nav.querySelector('.menu');

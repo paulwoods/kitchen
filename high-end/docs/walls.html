@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Walls · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } h2 { margin: 28px 0 4px; font-size: 1.25em; } h3 { margin: 20px 0 0; font-size: 1em; } p { margin: 8px 0; } p.sub { margin: 0; color: var(--muted); } a { color: var(--link); }
+  li { margin: 6px 0; }
+  table { border-collapse: collapse; margin-top: 12px; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); }
+  @media (max-width: 600px) { /* phones: each row stacks */
+    table, tbody, tr, td { display: block; } tr:first-child { display: none; }
+    tr { border: 1px solid var(--rule); border-top: 0; padding: 8px 10px; } tr:nth-child(2) { border-top: 1px solid var(--rule); }
+    td { border: 0; padding: 0; } td:first-child { font-weight: 600; } td + td { margin-top: 4px; }
+  }
+</style>
+<h1>Walls</h1>
+<p><b>Revision N</b> · 2026-12-06</p>
+<p class="sub">The island wall, the room wall behind the wall cabinets and the side wall to their right · <a href="../index.html">index</a></p>
+
+<p>Two of these walls are new and one is already there. They appear on the <a href="../sketches/island.html#island-top">Island top</a> and <a href="../sketches/wall.html#wall-top">Wall top</a>, and the framing order is in the <a href="sequence.html#slab">Sequence</a>, step 16. Nothing here has been checked on site or bid.</p>
+
+<table>
+<tr><th>Wall</th><th>Work</th><th>Length</th><th>Height</th><th>Thickness</th></tr>
+<tr><td><a href="#island">Island wall</a></td><td>New</td><td><span data-k="islandLen">193 1/2</span>"</td><td><span data-k="box">34 1/2</span>", floor to the countertop's underside</td><td>4 1/2"</td></tr>
+<tr><td><a href="#room">Room wall</a>, behind the wall cabinets</td><td>Existing, a non-load bearing stud wall, opened for boxes and backing; the 41" doorway framed in and a new 49" opening cut (<a href="#room">below</a>)</td><td>At least <span data-k="wallLen + wall">198 1/4</span>" (the <span data-k="wallLen">193 3/4</span>" run plus the side wall)</td><td><span data-k="ceiling">96</span>" ceiling</td><td>4 1/2", measured</td></tr>
+<tr><td><a href="#side">Side wall</a>, right of the wall cabinets</td><td>New</td><td>24" out from the room wall</td><td><span data-k="ceiling">96</span>", floor to ceiling</td><td>4 1/2"</td></tr>
+</table>
+
+<h2 id="island">Island wall</h2>
+<p>A short wall along the back of the island cabinets, 2x4 studs with 1/2" drywall on both sides and both ends. The back and ends are painted Colonial Maple Haze (assumed). A load bearing wall stands where the island goes now and comes out first, with a beam in its place (<a href="decisions.html#open">Open</a>).</p>
+
+<h3>Build</h3>
+<ul>
+  <li>Height: a bottom plate and a double top plate take 4 1/2" of the <span data-k="box">34 1/2</span>", leaving <span data-k="box - 4.5">30</span>" studs (worked out from 1 1/2" plates; check against the floor and the plate material).</li>
+  <li>Studs (drawn on the <a href="../sketches/framing.html#island-wall">Island wall</a> sheet, 2026-11-18): one at each end, one centered under each bracket, then 16" on center to the right end, and one beside each box. The cooktop junction box sits beside the bracket stud at 30 1/16", on its spices side. The two countertop outlets (23 1/2" and 61 1/2") sit in pockets in the double top plate, not in the stud bays.</li>
+  <li>Anchoring: to the slab and tied to the cabinets, as the engineer specifies. The wall has nothing tying it to the ceiling, so this sets the limit for the seating overhang. Scan the slab first, since it may be post-tensioned (look for a stamp or tag near the garage or front door; drill nothing until the cables are found), and for radiant tubing, plumbing and conduit.
+    <ul>
+      <li>Bottom plate: pressure-treated 2x4 (required on concrete, IRC R317.1), on foam sill seal with construction adhesive under it.</li>
+      <li>Fasteners (a starting point until the engineer sets them): powder-actuated pins 2 1/2"–3" with washers, or 3/16" × 2 3/4" concrete screws in hammer-drilled holes. One within 6" of each end, then every 12"–16" (closer than the usual 24", since the wall stands free), at least 2" from the slab's edge and control joints, clear of the conduit trench.</li>
+      <li>Cabinets screwed to the studs and to each other; with the countertop on, the island acts as one piece.</li>
+    </ul>
+  </li>
+  <li>Overhang: the counter runs 15" past the wall behind spices, cooktop and plates (the first 84 3/4", from the BEPD end door), and 1" past it along the rest. Three stools sit under the 15" stretch.</li>
+  <li>Brackets: seven Iron Supports 16" flat brackets, 2.5" × 1/2" steel, each in a 1/2" channel cut in the top plate before framing. They start at the studs' cabinet side and stop 3" short of the counter's edge. Spaced evenly, they fall about 4 3/4", 17 3/8", 30 1/16", 42 3/4", 55 3/8", 68 1/16" and 80 3/4" from the left end (3/4" more since the BEPD end door; the BEP2434 end panel under it was dropped the same day, 2026-11-27). The size, count and spacing follow Iron Supports' <a href="https://ironsupports.com/products/hidden-granite-countertop-flat-bracket#size-quantity-guide">size and quantity guide</a> (decided 2026-11-15; no fabricator's or engineer's approval of the layout). Its <a href="https://ironsupports.com/pages/installation-instructions-hidden-granite-countertop-flat-bracket">installation instructions</a>: all four #14 × 2 1/2" screws (included) into solid wood, pre-drilled 9/64", the cap over continuous blocking or doubled framing (here the double top plate), each bracket level and flush, then a bead of silicone on each before the stone goes down.</li>
+  <li>Utilities: the electrical conduit and the new hot and cold supply lines come up from the 60" slab trench inside the wall's line; the drain doesn't use the trench (2026-11-22). The sink's drain and vent also run in the wall, clear of the receptacle box at 123 3/4". The existing drain is 173" from the wall of the house (measured 2026-12-02), 119 1/2" from the island's left end; the supplies were measured at 170" (2026-11-08). The new sink's drain outlet is at 167 9/16", 9 11/16" left of the faucet; whether they stay there is <a href="decisions.html#open">open</a>.</li>
+</ul>
+
+<h3>Boxes in the wall</h3>
+<p>All are set before the drywall. Heights are to the box's center, off the floor. The heights and the cooktop and trash positions are assumed.</p>
+<table>
+<tr><th>From the left end</th><th>Off the floor</th><th>What</th><th>Behind</th><th>Opens toward</th></tr>
+<tr><td>12 3/4"</td><td>29"</td><td>120 V GFCI duplex, vertical</td><td>spices</td><td>Away from the aisle (the stools)</td></tr>
+<tr><td>27 5/16"</td><td>29.5"</td><td>Cooktop junction box, 30 A, 208/240 V</td><td>cooktop</td><td>The cabinet, through a cutout in its back, behind the false front; its cover must stay reachable, by taking out the middle drawer and reaching up</td></tr>
+<tr><td>72 3/4"</td><td>29"</td><td>120 V GFCI duplex, vertical</td><td>plates</td><td>Away from the aisle (the stools)</td></tr>
+<tr><td>94 5/8"</td><td>21"</td><td>120 V duplex, vertical</td><td>trash</td><td>The cabinet, through a cutout in its back</td></tr>
+<tr><td>94 5/8"</td><td>29"</td><td>120 V GFCI duplex, vertical, same stud bay</td><td>trash</td><td>Away from the aisle</td></tr>
+<tr><td>123 3/4"</td><td>29"</td><td>120 V GFCI duplex, vertical</td><td>sink</td><td>Away from the aisle</td></tr>
+<tr><td>156 3/4"</td><td>29"</td><td>120 V GFCI duplex, vertical</td><td>dishwasher</td><td>Away from the aisle</td></tr>
+<tr><td>180 3/4"</td><td>29"</td><td>120 V GFCI duplex, vertical</td><td>cabinet a</td><td>Away from the aisle</td></tr>
+</table>
+
+<h2 id="room">Room wall behind the wall cabinets</h2>
+<p>A non-load bearing stud wall, 4 1/2" thick and plumb (measured 2026-12-02, <a href="existing.html">Existing conditions</a>). What is in it isn't recorded. The plan assumes it stays, apart from the three changes below. Open it where the work below needs it and patch it afterward. It has to be flat where cabinets land.</p>
+<p>Measured from the wall of the house, this line is the 65" wall (0" to 65"), a 41" doorway (65" to 106") and the 136" wall (106" to 242").</p>
+<ul>
+  <li>Close the doorway: frame it in and drywall it to match the wall. Air Fryer and Toaster back onto it, so the Air Fryer receptacle (85" from the wall of the house) and the backing for their upper cabinets go in the new framing. The doorway's edges fall at two receptacles: Coffee's at 64" and Toaster's at 106" are on the jambs at 65" and 106", so the framing there has to leave room for those boxes, or they shift.</li>
+  <li>Open the 65" wall: take it out from the wall of the house to the side wall's outer face, a 49" opening. Its last 16" stays, behind the side wall and the Coffee end of the run. Whether it carries load isn't recorded: the owner has it inspected by a load bearing wall company along with the other walls, and any header follows from that (<a href="sequence.html">Sequence</a>, step 2).</li>
+  <li>Remove the two 38" closet stubs, about 106" and 149" from the wall of the house. They stick out from the 136" wall into the Toaster and Oven cabinets' space.</li>
+</ul>
+
+<h3>Boxes and lines in the wall</h3>
+<p>Measured from the side wall, since the run is laid out from there. Heights are to the center, off the floor, and most are assumed (<a href="electrical.html">Electrical</a>).</p>
+<table>
+<tr><th>From the side wall</th><th>Off the floor</th><th>What</th><th>Where in the run</th></tr>
+<tr><td>10 1/2"</td><td>44"</td><td>20 A, 120 V GFCI duplex, vertical</td><td>Over Coffee, through the backsplash</td></tr>
+<tr><td>31 1/2"</td><td>44"</td><td>20 A, 120 V GFCI duplex, vertical</td><td>Over Air Fryer, through the backsplash</td></tr>
+<tr><td>52 1/2"</td><td>44"</td><td>20 A, 120 V GFCI duplex, vertical</td><td>Over Toaster, through the backsplash</td></tr>
+<tr><td>73 1/2"</td><td>44"</td><td>20 A, 120 V GFCI duplex, vertical</td><td>Over Garage, through the backsplash</td></tr>
+<tr><td>106"</td><td>64"</td><td>Oven junction box, 40 A, 208/240 V, 4-wire</td><td>Behind the OVD3393, above the unit</td></tr>
+<tr><td>162"</td><td>12"</td><td>Ice maker outlet box, recessed, about 5" × 6"; PEX cold water from the attic</td><td>Behind the fridge</td></tr>
+<tr><td>173"</td><td>12"</td><td>15 A, 120 V duplex</td><td>Behind the fridge</td></tr>
+<tr><td>Each of the four 21" columns</td><td>About 54"</td><td>120 V dimmed feed for the under-cabinet light bars</td><td>Bottom of each W2127</td></tr>
+<tr><td>Each of the four 21" columns</td><td>Near 93"</td><td>120 V dimmed feed for the glass cabinet light bars</td><td>Top back of each W2112</td></tr>
+</table>
+
+<h3>Backing and what covers the wall</h3>
+<ul>
+  <li>Backing: add it for the uppers (54" to 93", 84" from the side wall), the RW3721 over the fridge (72 5/16" to 93") and the 93" pantry and OVD3393. Its exact spots aren't drawn.</li>
+  <li>Backsplash: stone, 84" × 18 1/4", from the side wall to the OVD3393, <span data-k="counterH">35 3/4</span>" to 54", with a receptacle cutout in each of its four pieces.</li>
+  <li>Fridge: the manual asks for 1" clear behind it, which is why its water box is recessed.</li>
+</ul>
+
+<h2 id="side">Side wall right of the wall cabinets</h2>
+<p>A stud wall at the Coffee end, 2x4 studs with 1/2" drywall on both sides. It starts at the room wall and comes out 24", the depth of the cabinets. There is no matching wall at the fridge end, which the TEPD2493 decorative door on the left REP finishes (2026-11-27; was the FP2496 skin).</p>
+<ul>
+  <li>Plumb: frame it dead plumb. Coffee, its W2127 and W2112 butt it, and the 84" to the OVD3393 is measured from it. The owner scribes Coffee and its uppers to it (<a href="#log">Decision log</a>, 2026-11-02).</li>
+  <li>Cabinet face: the counter butts it with no overhang. The riser molding across the uppers ends at it, 93" to <span data-k="ceiling">96</span>".</li>
+  <li>Outside face: a 4-gang box with the four Lutron Caséta PD-5NE dimmers, centered on the 24" at 48" (height assumed), left to right ambient, task, accent, under-cabinet. Neutral required. The four Pico remotes are on the TEPD2493 decorative door at the other end, on a backer block.</li>
+</ul>
+
+<h2 id="log">Decision log</h2>
+<p>Decisions that changed this page, newest first, moved from Issues (2026-11-07). Older entries may name parts since replaced; the tables above are current.</p>
+<ul>
+  <li>Drain and faucet kept apart (2026-12-03): the 177 1/4" on the New layout is the proposed faucet's center, not a drain. The new sink's drain outlet is at 167 9/16", so the existing drain at 173" is 5 7/16" right of it (<a href="existing.html#reconcile">Existing conditions, Reconciliation</a>). The supplies stay as measured 2026-11-08, 170".</li>
+  <li>Existing drain moved to 173" (2026-12-02): the drain and supplies are now taken at 173" from the wall of the house, not 170" (<a href="existing.html">Existing conditions</a>, row 11). The SB42 spans 156 1/4" to 198 1/4" and the faucet is at 177 1/4" (<a href="../sketches/new.html">New layout</a>), so the drain is still inside the sink base, 4 1/4" left of the faucet. The plumber decides whether it stays or moves (<a href="decisions.html#open">Decisions</a>).</li>
+  <li>Room wall measured (2026-12-02): a non-load bearing stud wall, 4 1/2" thick and plumb, as drawn (<a href="existing.html">Existing conditions</a>, row 4). Nothing in the plan changes.</li>
+  <li>Island end panels removed (2026-11-27): the BEP2434 end panels are dropped and each BEPD screws straight to its end cabinet's finished side (<a href="cabinets.html#log">Cabinets</a>), so every cabinet, box, bracket and stool moves 3/4" back toward the island's left end and the back wall shrinks 3/4" at each end, still flush with the BEPDs. The positions here are updated.</li>
+  <li>Island end doors (2026-11-27): a BEPD decorative door over each BEP2434 (<a href="cabinets.html#log">Cabinets</a>) puts every cabinet, box, bracket and stool another 3/4" farther from the island's left end, and the back wall grows 3/4" at each end, flush with the BEPDs. The positions here are updated.</li>
+  <li>Island end panels (2026-11-27): a 3/4" BEP2434 end panel at each end of the island (<a href="cabinets.html#log">Cabinets</a>) puts every cabinet, box, bracket and stool 3/4" farther from the island's left end, and the island counter pieces grow to 85 3/4" and 109 3/4". The positions here are updated.</li>
+  <li>Countertop outlets moved (decided 2026-11-18): both move 10" toward the cooktop, from 12 3/4" and 70 3/4" to 22 3/4" and 60 3/4" from the island's left end, still centered over the back wall (owner).</li>
+  <li>Trash cabinet boxes moved (decided 2026-11-18): both 120 V boxes behind the trash cabinet, at 21" and 29", move from 93" to 93 7/8" from the island's left end, against the stud at 96" (<a href="../sketches/framing.html#island-wall">Island wall</a>; owner).</li>
+  <li>Cooktop GFCI removed (decided 2026-11-18): the 120 V GFCI behind the cooktop (39 7/8" from the island's left end) is dropped; six receptacles face away from the aisle (owner).</li>
+  <li>Cooktop boxes beside the bracket studs (decided 2026-11-18): the cooktop junction box moves from 27" to 26 9/16" and the GFCI behind the cooktop from 42" to 39 7/8" from the island's left end, each against the spices side of a bracket stud (<a href="../sketches/framing.html#island-wall">Island wall</a>; owner).</li>
+  <li>Bracket layout (decided 2026-11-15): the seven brackets go by Iron Supports' guide and installation instructions; the fabricator's and the engineer's approval of the layout is no longer needed (<a href="countertop.html#log">Countertop</a>). The wall's anchoring still waits on the engineer.</li>
+  <li>Room wall stays (decided 2026-11-09): with the 25" counters, the aisle is 56" between the counter edges, the minimum the requirement allows, so the wall behind the wall run stays 106" from the island's cabinet backs, on the line of the old 65" and 136" walls (<a href="countertop.html#log">Countertop, Decision log</a>).</li>
+  <li>Who builds the walls (decided 2026-11-08): the owner does the framing, drywall and paint (<a href="sequence.html">Sequence</a>, steps 17, 23, 24 and 42).</li>
+  <li>Spices cabinet position (decided 2026-11-08): the spices cabinet is 53 1/2" from the wall of the house (48" plus 5 1/2"), up from 48", and both runs move with it. The opening in the 65" wall becomes 49" and the part of that wall that stays 16". The Air Fryer and Toaster receptacles are 85" and 106" from the wall of the house, the SB42 spans 155 1/2" to 197 1/2" and the faucet is at 176 1/2". This replaces the 48" positions in the entries below. The old 106" wall and the existing plumbing are opened above. House sketch, Walls and Sequence updated.</li>
+  <li>Closet stubs and inspection (decided 2026-11-08): the two 38" closet stubs off the 136" wall are removed. The owner has the 65" wall inspected by a load bearing wall company along with the other walls.</li>
+  <li>Doorway and opening (decided 2026-11-08): the 41" doorway behind the wall run is closed, and the 65" wall beside it is opened from the wall of the house to the side wall, 43 1/2" wide. The wall run needs a wall from 43 1/2" on, so the last 21 1/2" of the 65" wall stays.</li>
+  <li>Room wall position (2026-11-08): with the 56 1/2" aisle, the wall behind the wall run is 106" from the island's cabinet backs, on the line of the old 65" and 136" walls (<a href="countertop.html#log">Countertop, Decision log</a>). The drawn 4 1/2" thickness is still assumed.</li>
+  <li>Existing plumbing (measured 2026-11-08): the owner measured the drain and the hot and cold supplies at 170" from the wall of the house. With the spices cabinet 48" from that wall, the SB42 spans 150" to 192" and the faucet is at 171", so the plumbing needs no change of location.</li>
+  <li>Fit at the ceiling and side wall (decided 2026-11-02): the owner scribes the REP panels and the upper stacks to the ceiling, and Coffee and its uppers to the stud wall. No fillers are added and the stacks stay at 96", so the drawings don't change. This settles the open item from 2026-11-01.</li>
+  <li>Island back wall (decided 2026-11-02): a 2x4 stud wall with 1/2" drywall on both sides, 4 1/2" thick, replaces the 3/4" plywood behind the island cabinets, 192" long and 34.5" tall, the height of the cabinets. The five back receptacles move from the cabinet backs into the wall, still centered at 29". The counter grows 3 3/4" to keep its overhangs: 10 1/2" past the cabinet backs behind spices, cooktop and plates (6" past the wall), 5 1/2" behind the rest (1" past the wall). The cooktop, sink, faucet, button and aisle stay put. Painted Haze (assumed). Sketches, <code>model.html</code>, <code>cabinets.html</code>, <code>electrical.html</code> and the Price page updated.</li>
+  <li>Side wall by the fridge removed (decided 2026-11-01): only the stud wall at the Coffee end remains. The FP2496 skin is the run's exposed end again. The four Pico remotes move from that wall to the FP2496 skin, same 48" height (location assumed; they run on batteries, so nothing needs rewiring). Top view, Lights, wall front, <code>model.html</code>, Electrical and Lighting scenes updated.</li>
+  <li>Side walls (decided 2026-10-31): a standard stud wall (2x4 studs, 1/2" drywall both sides, 4 1/2" thick) at each end of the wall run, from the room wall out 24", the depth of the cabinets, floor to ceiling. The FP2496 skin and Coffee now butt the walls, so the wall counter has no overhang at the Coffee end. Top view, Lights, wall front and <code>model.html</code> updated.</li>
+  <li>Island back: a 3/4" plywood sheet behind the island cabinets, the full 192" run, from the floor to the countertop underside (34.5") (decided 2026-10-27). The island counter now runs past the cabinet backs: 6 3/4" behind the spices, cooktop and plates cabinets (over the plywood plus a 6" overhang) and 1 3/4" behind the rest (the plywood plus a 1" overhang); the cooktop, sink, faucet and button stay put. Top view, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Island riser and its receptacles removed (decided 2026-10-26): the island counter ends flush with the cabinet backs with nothing behind it, and the five riser GFCIs are gone. The faucet and disposal button stay 3" from the counter's back edge. Sketches, <code>model.html</code>, <code>electrical.html</code>, <code>appliances.html</code> and <code>index.html</code> updated.</li>
+  <li>Island riser: drawn behind the counter, from 35.75" up to 42" (bar height), the 192" length of the cabinets (2026-10-24).</li>
+</ul>

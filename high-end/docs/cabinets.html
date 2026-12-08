@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../nav.js" defer></script>
+<link rel="stylesheet" href="../theme.css">
+<title>Cabinets · Galley Kitchen</title>
+<style>
+  body { margin: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1 { margin: 0 0 4px; } h2 { margin: 28px 0 0; font-size: 1.25em; } a { color: var(--link); }
+  table { border-collapse: collapse; margin-top: 12px; background: var(--sheet); width: 100%; }
+  th, td { border: 1px solid var(--rule); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); white-space: nowrap; } td:nth-child(-n+4) { white-space: nowrap; }
+  h3 { margin: 24px 0 0; } h4 { margin: 16px 0 0; } p.sub { margin: 0; color: var(--muted); } li { margin: 8px 0; }
+  p.total { margin: 12px 0; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--rule); font-size: 1.15em; }
+  div.wrap { overflow-x: auto; } table.run { font-size: 14px; } table.run th { text-align: center; } table.run td.n { text-align: right; white-space: nowrap; }
+  table.run td.match { white-space: nowrap; } table.run td.qn { min-width: 220px; } table.run td:nth-child(5) { min-width: 320px; }
+  table.run tr.total td { font-weight: 600; background: var(--head); }
+  @media (max-width: 600px) { /* phones: each row stacks, short fields on one line, notes below */
+    table, tbody, tr, td { display: block; } tr:first-child, thead { display: none; }
+    tr { border: 1px solid var(--rule); border-top: 0; padding: 8px 10px; } tr:nth-child(2) { border-top: 1px solid var(--rule); }
+    td { border: 0; padding: 0; white-space: normal !important; min-width: 0 !important; } td:empty { display: none; }
+    td:not(:last-child) { display: inline; font-weight: 600; } td:not(:last-child):not(:nth-last-child(2))::after { content: " · "; font-weight: 400; color: var(--muted); }
+  }
+</style>
+<h1>Cabinets</h1>
+<p><b>Revision M</b> · 2026-12-06</p>
+<p><a href="../index.html">index</a></p>
+<p>Every cabinet and panel in the two runs, left to right as drawn in the sketches. Sizes are width × height × depth in inches; elevations are measured from the floor. Base cabinets are <span data-k="box">34 1/2</span>" tall with a toe kick <span data-k="toe">4 1/2</span>" tall and 3" deep, under a 3 cm (<span data-k="top">1 1/4</span>") quartzite counter at <span data-k="counterH">35 3/4</span>", <span data-k="counter">25</span>" deep: <span data-k="counter - depth - front">1/4</span>" past the door and drawer fronts, taken as <span data-k="front">3/4</span>" thick, measured on the owner's door sample (2026-12-06; was assumed 1/2", owner, 2026-11-09). Ceiling is <span data-k="ceiling">96</span>".</p>
+<p>Colors (decided 2026-11-19): every cabinet and panel, base and upper, the pantry, the OVD3393, the dishwasher panel and the REP panels and the TEPD2493 decorative door by the fridge, is <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-alabaster">Colonial Maple Alabaster</a>, a soft off-white (cabinets.com Cordova collection, a 2 1/4" five-piece door). The island's back wall is still painted <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-haze">Colonial Maple Haze</a>. Every pull, on both runs and the dishwasher panel, is a matte black <a href="https://www.cabinetparts.com/p/berenson-decorative-knobs-and-pulls-BE90204055P-p63758">Berenson 9020-4055-P</a>, 192 mm (7 9/16") centers, 8" long (2026-11-02). Drawn in those colors in the front sketches and <code>model.html</code>; the door's recessed panels are not drawn.</p>
+<p>Each run table also shows every <a href="#quotes">quote</a>, in rank order: for each cabinet the vendor's match (✅ the planned size, ⚠️ a different size, ❌ not supplied), its regular and sale price for that one cabinet (glass prep included), and the quote's notes. A total row ends each table.</p>
+<p>Depths not given by the cabinet code are the usual stock depths (24" base, 12" wall) and are not confirmed.</p>
+
+<h2 id="island">Island (<span data-len="island">193 1/2</span>")</h2>
+<div class="wrap"><table class="run" data-run="island"><thead></thead><tbody></tbody></table></div>
+<p>Back: a 2x4 stud wall with 1/2" drywall on both sides, <span data-k="wall">4 1/2</span>" thick, stands behind the island cabinets, <span data-k="islandLen">193 1/2</span>" long, from the floor to the countertop underside (<span data-k="box">34 1/2</span>"), its ends and back painted Colonial Maple Haze (decided 2026-11-02, replaced the 3/4" plywood; thickness and paint assumed). The countertop covers it: <span data-k="seat">19 1/2</span>" past the cabinet backs behind spices, cooktop and plates (a <span data-k="seat - wall">15</span>" overhang past the wall), <span data-k="islandBack">5 1/2</span>" behind the rest (a <span data-k="islandBack - wall">1</span>" overhang). The 15" overhang is for seating, with three stools, centered 14 3/4", 42 3/4" and 70 3/4" from the island's left end (2026-11-02, moved 3/4" with the BEP2434 2026-11-27; drawn 2026-11-04 with an assumed 16" round seat, 25" high, tucked in 3 1/2" from the wall). Seven Iron Supports 16" flat brackets hold it up: each set in a 1/2" channel in the top plate, from the cabinet side of the studs to 3" short of the counter's edge, about 4" in from each end of that stretch and about 13" apart (planned 2026-11-02; the layout follows Iron Supports' guide, decided 2026-11-15). Six 120 V GFCI receptacles go in the wall, one centered behind each of spices, plates, trash, the sink, the dishwasher and cabinet a, vertical, centered at 29"; their boxes sit in the stud bays, clear of the cabinets. The wall also holds the cooktop's junction box and the trash cabinet's receptacle, which open the other way, through cutouts in those cabinet backs.</p>
+
+<h2 id="wall">Wall (<span data-len="wall">193 3/4</span>")</h2>
+<div class="wrap"><table class="run" data-run="wall"><thead></thead><tbody></tbody></table></div>
+<p>Riser molding (decided 2026-11-03): SSM-4.50 in Colonial Maple Alabaster, 96" × 4 1/2" × 3/4", ripped to 3" and scribed to close the gap from the 93" cabinet tops to the <span data-k="ceiling">96</span>" ceiling. It runs 37" across the RW3721, 36" across the pantry, 33" across the OVD3393, about 12 3/4" back along its right side above the 12" deep uppers, and 84" across the uppers to the side wall, about 203" in all (runs assumed). That takes three sticks, with no seam in a run. The REP panels stay 96" and reach the ceiling. A CROWN_MC7 cove crown in Alabaster, 3" high and 3" deep, covers it on the same route, from the cabinet fronts at 93" to the ceiling, nailed to the riser, which it hides, and runs on across the faces of the REP panels at the fridge, returning to the wall along the left REP's side above the 93" TEPD2493 at the run's open end (decided 2026-11-27): about 231" in all, three sticks, mitered 45° at the OVD3393's return and at the open end. Both are the last two rows of the table above, in the order summary and in the Colonial quote.</p>
+
+<h2 id="order-summary">Order summary</h2>
+<table id="order">
+<tr><th>code</th><th>qty</th><th>where</th></tr>
+</table>
+<h2 id="quotes">Quotes</h2>
+<p>Each quote prices the <a href="#order-summary">order summary</a>; its lines are in the run tables above. Data in <code>pricing/quote-*.js</code>, one file per quote. Totals are before tax and shipping.</p>
+
+<section class="quote" id="quote-colonial">
+<h3>Colonial</h3>
+<p class="sub">Colonial Maple Alabaster · <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-alabaster">cabinets.com, Cordova collection</a> · frameless, assembled · web prices read 2026-11-02</p>
+
+<p class="total">Regular <b data-regular></b> · Sale <b data-sale></b></p>
+
+<p>Priced from the website against the <a href="#order-summary">order summary</a>, one line per cabinet. Tax, shipping and the glass itself are not included.
+Where cabinets.com has no exact match, the nearest item is used and the difference is noted.</p>
+
+<h4>Construction</h4>
+<p>What sets it apart: cabinets.com's Cordova box, solid maple dovetail drawers and Blum hardware, with a five-piece door in solid maple, factory painted: Alabaster, a soft off-white, on every cabinet and panel (2026-11-19; the base cabinets and dishwasher panel were Haze, which costs the same). Exposed sides cost extra.</p>
+<ul>
+  <li><b>Type:</b> frameless (full access), shipped assembled. All Cordova cabinets are made and assembled in the USA.</li>
+  <li><b>Box:</b> 3/4" plywood box construction (cabinets.com's <a href="https://www.cabinets.com/construction">construction page</a>, full-access frameless, read 2026-11-15; 5/8" was recorded before), UV finished, natural maple interior with edgebanding to match.</li>
+  <li><b>Back:</b> 1/4" UV finished birch, with 5/8" plywood hanging rails and stretchers (7/8" at the rails).</li>
+  <li><b>Doors and drawer fronts (Colonial):</b> 2 1/4" solid Northern hard rock maple stiles and rails, cope and stick, 3/16" MDF recessed center panel, subtle bevel detail; 3/4" solid maple drawer fronts. A sample door measures 3/4" thick (2026-12-06).</li>
+  <li><b>Shelves:</b> 3/4" plywood, adjustable; half depth in base cabinets, full depth in wall cabinets.</li>
+  <li><b>Drawer boxes:</b> 5/8" solid maple, English dovetail, 1/4" plywood bottom captured on all four sides.</li>
+  <li><b>Drawer sizes inside</b> (cabinets.com <a href="https://www.cabinets.com/media/download/interior-drawer-box-dimensions.pdf">interior drawer box sheet</a>, frameless): 19 3/4" deep; 18 1/8" wide in a 21" base (sheet read 2026-11-13, <code>manuals/interior-drawer-box-dimensions.pdf</code>), 21 1/8" in a 24", 30 1/8" in a 33", 33 1/8" in a 36". In a 3-drawer base the top box is 3 1/4" tall and the two below are 5 1/4" (side heights as read off the sheet). The 4.3" spice jars do not stand upright in the top drawer.</li>
+  <li><b>Glides:</b> Blum full-extension undermount with integrated soft close (Blum Motion).</li>
+  <li><b>Hinges:</b> Blum, integrated soft close, 6-way cam adjustable.</li>
+  <li><b>Exposed sides:</b> unfinished. "Matching Finished Sides" is a paid option on each cabinet, both sides only: 10% of a base cabinet's price, 15% of a wall cabinet's (read 2026-11-01), 10% of the pantry's (read 2026-11-02), 20% of the OVD3393's (read 2026-11-04). It is priced on the three cabinets with an exposed side.</li>
+  <li><b>Toe kick and legs:</b> toe kick covers are sold separately: <a href="https://www.cabinets.com/tk8-frameless-colonial-maple-haze-base-toe-kick-cbc467.html">TK8</a> for frameless cabinets, 1/4" veneered MDF finished on one side, 96" × 4.375", $48.76, sale $31.69 (read 2026-11-02). They are priced on the <a href="../pricing/price.html">Price</a> page, not in this quote. Legs are not stated.</li>
+  <li><b>Riser and crown molding:</b> <a href="https://www.cabinets.com/riser-molding-4-12-colonial-maple-alabaster.html">SSM-4.50</a>, plywood core, veneered and finished to match on the face and one long edge, 96" × 4 1/2" × 3/4", $94.19, sale $56.51; <a href="https://www.cabinets.com/cove-crown-molding-3-colonial-maple-alabaster.html">CROWN_MC7</a> cove crown, solid wood finished to match, 96" × 3" high × 3" deep, $311.51, sale $186.91 (both read 2026-11-27). Three of each, priced in this quote.</li>
+  <li><b>Certifications</b> (site-wide): CARB 2 compliant, KCMA quality tested.</li>
+  <li><b>Warranty:</b> not stated on the product or collection pages.</li>
+</ul>
+<p class="sub">From the <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-haze">Colonial Maple Haze</a> and <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-alabaster">Alabaster</a> pages and the product pages, read 2026-11-01; box, drawer and hardware details from the <a href="https://www.cabinets.com/catalog/category/view/s/cordova-collection/id/302">Cordova collection page</a>, read 2026-10-26.</p>
+
+<h4>Differences from the plan</h4>
+<ul>
+  <li>Painted sides: "Matching Finished Sides" on the spices (left side), Cabinet A (right side), and the OVD3393 (right side).</li>
+  <li>Glass doors are a custom option, "Prepared for Glass/Finished Interior", 50% of the cabinet's price: included in the W2112 lines at the regular and the sale price (read 2026-11-04). The glass is not included.</li>
+  <li>Garage: priced as the plain B21-FH, one door over one shelf (read 2026-11-04), so it is marked as a different size; the ROT/2 roll-out option is not priced yet.</li>
+  <li>Wall cabinets: the DB21-3s, W2127s and W2112s are priced as planned (read 2026-11-04). The listings showed no sale; the sale column takes 35% off, as on the other cabinets.</li>
+  <li>Pantry: the UT362493ROT4 is priced as planned: 36" × 93" × 24", four doors, four roll-out trays below (5/8" solid maple dovetail, Blum undermount slides) and 3 shelves above (read 2026-11-03).</li>
+  <li>Oven column: the OVD3393 is priced as planned, 33" × 93" × 24", two butt doors over one large opening, one drawer below (read 2026-11-04). The listing showed no sale; the sale column takes 35% off, as on the other cabinets. The opening is made to be modified on site for the appliances, and trim may be extra (<a href="decisions.html#open">Open</a>).</li>
+  <li>Over the fridge: the RW3721 is 37" × 20 11/16" × 24", panel to panel (read 2026-11-03).</li>
+  <li>Cabinet A: B24-SINGLE (one door, one drawer), the B24 has two doors. It has no roll-out trays, so it is marked as a different size until the B24-ROT/2-SINGLE is priced.</li>
+</ul>
+</section>
+
+<section class="quote" id="quote-city">
+<h3>City</h3>
+<p class="sub">City Cabinets · <a href="https://www.citycabinets.com/">citycabinets.com</a> · frameless, ready to assemble, built to size · web prices read 2026-11-01</p>
+
+<p class="total">Retail <b data-regular></b> · Sale <b data-sale></b> · After the order discount <b data-off></b></p>
+
+<p>Priced from the website against the <a href="#order-summary">order summary</a>, one line per cabinet, each built to the planned size, by adding each option's listed price to the product page's base price.
+"Regular" is City's listed retail price; "sale" is the web price. Orders over $10,000 get 5% off the whole order (7.5% over $20,000, 10% over $30,000) and <a href="https://www.citycabinets.com/Shipping-Rates-s/58.htm">free shipping in the contiguous US</a>, so the last figure above is what you pay before tax. The prices in the run tables leave the discount out. The glass and on-site finishing are not included.</p>
+
+<p>Options on every cabinet that offers them (as on the <a href="https://www.citycabinets.com/product-p/b3dr.htm">B3DR</a>):
+34.50" high, 24" deep (12" on wall cabinets), slab plywood fronts, paint grade, standard drawer front heights, slab/flat top drawer and false fronts,
+raw/unfinished, 5/8" rubberwood drawer boxes (the only choice), standard toe kick.</p>
+
+<h4>Construction</h4>
+<p>What sets it apart: City looks like a sister line to Barker (its site links to Barker's sites and shares its page layouts; not stated outright), with a similar built-to-size approach (widths and heights in 1/4" steps, depths in 1" steps) and the same frameless, flat-packed design. Compared with Barker it has a birch box instead of maple and rubberwood drawers instead of hard maple. The fronts arrive raw, ready to paint on site, and exposed sides need separate end panels.</p>
+<ul>
+  <li><b>Type:</b> frameless, full overlay (European style), ready to assemble with confirmat screws. Construction holes show on the sides, top and bottom once assembled.</li>
+  <li><b>Box:</b> 3/4" plywood (11, 9 or 7 ply, depending on availability), real birch veneer with a baked-on UV clear finish, CARB2 compliant or better. Cut in Oregon from globally sourced material. Glass door cabinets have a raw interior in the door's wood instead, to finish on site.</li>
+  <li><b>Back:</b> not stated separately. A 36" wide tall cabinet's back comes in two pieces; the W2D's listing doesn't say.</li>
+  <li><b>Doors and drawer fronts (as quoted):</b> slab plywood, paint grade: real wood veneer over plywood with banded edges, vertical grain, not grain matched, sanded and raw. <a href="https://www.citycabinets.com/terms.php">City's terms</a> warn that grain and small defects will show through paint, and that seams at the banded edges are not covered by the warranty; they recommend a full painted or stained door instead. Standard drawer fronts: 5 7/8" top drawer, the lower drawers equal.</li>
+  <li><b>Glass doors:</b> priced with the Shaker Inset Panel frame, as a glass door needs a frame (the W1DGLASS page also lists slab plywood at +$30, which doesn't make sense with glass; ask). The glass is not included.</li>
+  <li><b>Shelves:</b> not stated. Roll-outs are rubberwood.</li>
+  <li><b>Drawer boxes:</b> 5/8" solid rubberwood, dovetailed, 1/4" bottom, clearcoated in a matte sheen, shipped assembled; the dovetail joints are left raw.</li>
+  <li><b>Drawer sizes inside:</b> not published. The cooktop base lets you pick the drawer box depth (12" to 21"); 21" is priced, to clear the cooktop body.</li>
+  <li><b>Glides:</b> Blum undermount, soft close, full extension. The product pages say Tandem at 100 lb; the home page says Movento at 125 lb. Ask which ships.</li>
+  <li><b>Hinges:</b> Blum Clip Top Blumotion, soft close, self closing.</li>
+  <li><b>Exposed sides:</b> not finished (construction holes show); City says to order finished end panels for them separately.</li>
+  <li><b>Toe kick:</b> 4" tall with a 3" recess, built into the case; toe skins are sold separately.</li>
+  <li><b>Factory finish (not quoted):</b> from primer only (+$75 on the B3DR) to paint (+$229 to +$273.80 on the B3DR); glass cabinets cost more (+$275 to +$721.80 on the W2DGLASS; the W1DGLASS not read).</li>
+  <li><b>Warranty</b> (<a href="https://www.citycabinets.com/terms.php">terms</a>): five-year limited, against defects in material and workmanship, to the original buyer, not transferable. A worn slide or hinge is replaced under a separate lifetime limited warranty. Not covered: warping or bowing of doors and panels over 24" wide or 80" tall (the 96" tall end panels), warp up to 1/4", drawer fronts over 42" wide, hidden faces, open joint lines. City may substitute hardware or plywood of similar or better quality without notice (for example Salice hinges for Blum).</li>
+</ul>
+<p class="sub">From the home page, each product page and the terms, read 2026-11-01.</p>
+
+<h4>Differences from the plan</h4>
+<ul>
+  <li>Toe kick: City's standard is 4" tall, not 4.5". The 34.50" height is assumed to include it; ask.</li>
+  <li>Cooktop base: the B2DR1FFCOOKTOP is a false front over two drawers, the DB36-3's layout as planned.</li>
+  <li>Pantry: City has no four-door tall cabinet (the T2D has one door pair), so it is built as two (read 2026-11-02): a 36" × 54" × 24" T2D (two doors over four roll-outs, +$300 of the price), which City says is made to stack, with a 36" × 39" × 24" W2D (two doors over shelves) set on top, 93" in all, split at 54" like the planned pantry. The T2D's doors get a mid rail; how that works on a slab front isn't stated, so ask. Its roll-outs are rubberwood.</li>
+  <li>Oven column: City has no match for the OVD3393. The closest is the <a href="https://www.citycabinets.com/product-p/tappliancecase.htm">TAPPLIANCECASE</a> (read 2026-11-04), priced at 33" × 84" × 24", the tallest offered: 9" short of the plan, with no back, doors or drawer, and an opening 31 1/2" wide and 78 1/2" tall. So the line is marked as a different size, and City's total is not like for like. A panel, doors and a way to close the top 9" would have to be sourced; ask City.</li>
+  <li>Garage: priced as a B1D, one door, without the planned two roll-out trays, so it is marked as a different size; the listing doesn't say whether its door runs the full height with no drawer rail, so ask. The wall cabinets over the Garage and the Toaster, Air Fryer and Coffee are one-door W1Ds and W1DGLASSes (read 2026-11-04).</li>
+  <li>Cabinet A: one drawer over one door, hinged on the left (assumed; same price either way), without the planned two roll-out trays, so it is marked as a different size.</li>
+  <li>Trash: the B0DPULLOUTTRASH is a full-height pull-out for two cans, 18" wide.</li>
+  <li>End panels (BFE, TFE): 3/4" slab, paint grade, raw; depths are 24 5/8" for the box plus the door. The panel on the oven column is 3/4" thick and takes that much from the Garage column beside it, so the B21-FH-ROT/2 and uppers there would have to narrow to 20 1/4".</li>
+  <li>Over the fridge: the RW3721 is a W2D built 37" wide and 20 3/4" tall, the nearest 1/4" step to the plan's 20 11/16", with no fillers (read 2026-11-03).</li>
+  <li>Side walls: Coffee and the cabinets over it butt a stud wall, so they get no end panels (removed 2026-11-01).</li>
+  <li>Glass cabinets: a plain W1D with "Prep door for glass" (no charge listed) is $257 less per cabinet at sale, $1,028 over the four, and has the finished birch interior instead of a raw one. Not priced here.</li>
+  <li>Not priced: the two BEPD island end doors, the TEPD2493 decorative door, toe skins, and the riser and crown molding (marked not supplied).</li>
+</ul>
+</section>
+
+<h2 id="log">Decision log</h2>
+<p>Decisions that changed this page, newest first, moved from Issues (2026-11-07). Older entries may name parts since replaced; the tables above are current.</p>
+<ul>
+  <li>Front thickness (decided 2026-12-06, measured): the owner's door sample measures 3/4" thick, so <code>DIMS.front</code> changes from the 1/2" assumed 2026-11-09. Nothing moves: the aisle stays 56" between the counter edges and the boxes 58" apart; the door and drawer faces are 56 1/2" apart and the counter runs 1/4" past them (<a href="countertop.html#log">Countertop</a>: the door and pull projection into the aisle is now 3/4" more of an open question). Aisle Revision Note, Countertop, Options, Pick, Sequence and the New layout sheet updated; the fronts question to cabinets.com is settled.</li>
+  <li>Island end panels removed (decided 2026-11-27): the two BEP2434 base end panels are dropped; each BEPD screws straight to the finished side of its end cabinet (spices on the left, cabinet a on the right), the cabinet's side showing below it in the toe kick. The island, its back wall and both counter pieces shrink 3/4" at each end (counter still 1" past the BEPDs), and the stools, brackets and the cooktop junction box move 3/4" back toward the island's left end. The BEP2434 line is off the Colonial quote ($60.65 sale each).</li>
+  <li>Island end doors (decided 2026-11-27): a <a href="https://www.cabinets.com/bepd-colonial-maple-alabaster-decorative-door-1-door.html">BEPD</a> decorative door in Alabaster, one shaker panel, screwed over the outside face of each BEP2434, which stays: 3/4" thick (assumed) × 24" wide, flush with the cabinet backs and the box front, 30" tall from the top of the toe kick to the counter's underside, the BEP2434 showing below it. Its size isn't listed (<a href="decisions.html#order">open</a>). The island, its back wall and both counter pieces grow another 3/4" at each end (counter 1" past the BEPDs); the stools, brackets and the cooktop junction box keep their places against the cabinets, so they move 3/4" more from the island's left end. Colonial prices it at $252.34, sale $151.40 each (read 2026-11-27; the dishwasher front's BEPD moves to the same sale price, from $164.02). Drawn in the island sketches and <code>model.html</code>.</li>
+  <li>Fridge end door (decided 2026-11-27): the FP2496 skin on the left REP2496-1.5 is replaced by a <a href="https://www.cabinets.com/tepd2493-colonial-maple-alabaster-decorative-door-4-door.html">TEPD2493</a> decorative door in Alabaster, four panels, floor to 93", 3/4" thick (assumed). The crown's return covers the REP above it, 93"–96". The wall run grows 1/2" at its open end; Coffee stays against the side wall and the fridge opening stays 37". Colonial prices it at $828.48, sale $497.09 (read 2026-11-27; the skin was $167.58, sale $108.93); City is not priced for it. It is sold for a tall cabinet with finished sides, so its fit on the REP, its thickness and its panel split (54", assumed) are <a href="decisions.html#order">open</a>. The four Pico remotes stay on it at 48", on a 3/4" backer block (size assumed). Drawn in the wall sketches and <code>model.html</code>, with four shaker panels in the model.</li>
+  <li>Island end panels (decided 2026-11-27): a <a href="https://www.cabinets.com/bep2434-colonial-maple-alabaster-base-end-panel.html">BEP2434</a> base end panel in Alabaster, 3/4" × 34 1/2" × 24", at each end of the island, left of spices and right of cabinet a. The island grows 1 1/2"; the stools, brackets and the cooktop junction box keep their places against the cabinets, so they move 3/4" from the island's left end. Colonial prices it at $101.09, sale $60.65 each (read 2026-11-27); City is not priced for it. Drawn in the island sketches and <code>model.html</code>.</li>
+  <li>Crown molding (decided 2026-11-27): a <a href="https://www.cabinets.com/cove-crown-molding-3-colonial-maple-alabaster.html">CROWN_MC7</a> cove crown in Alabaster, 3" × 3", covers the SSM-4.50 riser on its whole route, 93" to the ceiling, the riser hidden behind it as the nailer, and runs on across the REP panels at the fridge, returning to the wall at the open end, mitered 45° at both outside corners and at the return's inside corner. Three sticks of each. Both are now rows at the foot of the wall table (<code>TRIM</code> in <code>kitchen.js</code>), in the order summary and in the Colonial quote at the prices read 2026-11-27 (the riser's sale went from $61.22 to $56.51); the riser line came off the <a href="../pricing/price.html">Price</a> page, which reads them through the Colonial total. Drawn in the wall front sketch and <code>model.html</code>.</li>
+  <li>Monaco quote removed (2026-11-19): its section, its columns in the run tables and its data file are gone; Colonial and City remain.</li>
+  <li>Cabinet color (decided 2026-11-19): every cabinet is Colonial Maple Alabaster; the base cabinets and dishwasher panel were Colonial Maple Haze. Drawn so in the sketches and <code>model.html</code>. The island's back wall stays Haze.</li>
+  <li>Cabinet A roll-outs (decided 2026-11-16): the B24-2 (one drawer over one door) becomes the <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-haze?q=B24-2&amp;p=1">B24-ROT/2-SINGLE</a>, the same drawer over one door with two roll-out trays behind the door. The quotes priced it without them, so the comparison marks Cabinet A resized until the option is priced. Sketches, <code>model.html</code>, this page and Countertop updated.</li>
+  <li>Garage roll-outs (decided 2026-11-16): the B21-FH (one door over one shelf) becomes the <a href="https://www.cabinets.com/ccmh0647g-b21fhrot2-full-height-rollout-base-cabinet.html">B21-FH-ROT/2</a>, the same cabinet with two roll-out trays behind the door. The quotes priced the cabinet without them, so the comparison marks the Garage resized until the option is priced. Sketches, <code>model.html</code>, this page and Countertop updated.</li>
+  <li>Box thickness (corrected 2026-11-15): the Colonial and Monaco quotes are cabinets.com's full-access frameless line, whose <a href="https://www.cabinets.com/construction">construction page</a> (read 2026-11-15) gives "3/4" plywood box construction". The Construction lists said 5/8" plywood sides, top and bottom. The island's stone seam rests on two of those sides, back to back (<a href="countertop.html#log">Countertop</a>).</li>
+  <li>Trash cabinet drawn with a 6" drawer over the pull-out, its two bins front to back on a tray (from a drawing of the B18-Trash, 2026-11-13), settling whether it has a drawer above.</li>
+  <li>Trash cabinet changed from the TRB18FH (B18-FH Trash) to the <a href="https://www.cabinets.com/b18-trash-bda304-frameless-colonial-maple-haze-base-trash-cabinet-2-container-frameless-assembled-kitchen-cabinet.html">B18-Trash</a> (B18-BDA304, decided 2026-11-13): two bins, 35 quarts in all, on the door. Colonial's line goes from $1,466.85 regular and $953.45 sale to $1,633.50 and $1,061.78 (read 2026-11-13). The Monaco and City quotes still price their full-height trash cabinets. Whether it has a drawer above the door is open (<a href="decisions.html#order">Decisions</a>).</li>
+  <li>OVD3393 opening and trim (decided 2026-11-08): the owner cuts the opening and makes the trim and the 9 5/8" panel from the unit up to the doors (<a href="sequence.html">Sequence</a>, steps 27 and 41).</li>
+  <li>Monaco quote (2026-11-05): it has no FP2496, so the line is listed as missing and not priced; its total is short by it.</li>
+  <li>RW3721 fit (decided 2026-11-04): the 37" cabinet fits the 37" between the panels because the left panel is the free end of the run, so it goes in last. Set the right panel against the pantry, attach the RW3721 to it, then fasten the left panel against the RW3721. Keep the panels plumb so the fridge opening stays 37" down to the floor.</li>
+  <li>Island stools drawn (decided 2026-11-04): the three stools planned 2026-11-02 now show behind spices, cooktop and plates, centered 14", 42" and 70" from the island's left end. The stools still aren't chosen, so the 16" round seat, its 25" height and its spot, tucked in 3 1/2" from the back wall, are assumed. They need counter height, since a 30" bar stool is too tall for the 35.75" counter. Top view, <code>model.html</code>, <code>cabinets.html</code> and the <a href="../pricing/price.html">Price</a> page updated.</li>
+  <li>Toaster and Coffee upper pulls (decided 2026-11-04): the W2127 and W2112 over the Toaster and over the Coffee are hinged on the right with their pulls on the left, so the Garage and Toaster doors and the Air Fryer and Coffee doors open away from each other in pairs. The hinge side follows from the pull (assumed). Front sketch, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Wall run base and upper columns (decided 2026-11-04): a new column, the Garage, goes between the oven and the Toaster: a <a href="https://www.cabinets.com/b21-fh-frameless-colonial-maple-haze-base-full-height-cabinet-1-door-frameless-assembled-kitchen-cabinet.html">B21-FH</a> in Haze with its pull at the top right of the door, a W2127 and a W2112 with glass. The three DB27-3s, W2727s and W2712s become DB21-3s, W2127s and W2112s, all one door above the counter. The wall run grows 3" to 193.25" and the counter and backsplash to 84". Coffee stays against the side wall, so the fridge end moves 3" and now stands 1.25" past the island cabinets' right end. The new column follows the others (assumed): its own receptacle, since a counter point at the oven would otherwise be more than 24" from one, and light bars. The 24" Nicor bars are too wide for 21" cabinets, so eight 18" UCB118SNWHs replace the six 24"s. Pulls go from 45 to 42. The backsplash becomes four 21" pieces, one from the second slab. The 21.5" toaster oven is 1/2" wider than its cabinet. Sketches, <code>model.html</code>, the order summary, the three quotes and the docs updated.</li>
+  <li>Oven column (decided 2026-11-04): an OVD3393 double oven cabinet in Alabaster, 33" × 93" × 24", replaces the B33, W3327, W3312, the two light bars, the riser's 12" depth there and the wall receptacle over the oven. The microwave drawer moves into it over the oven, and the Toaster's MWB27 becomes a DB27-3, so its inside receptacle comes out too. The oven's junction box and the pantry's 120 V receptacle move to the oven column above the microwave, and that receptacle now feeds the microwave. Matching Finished Sides move from the pantry to the OVD3393. The wall counter and backsplash shorten from 114" to 81", the backsplash to three pieces; that leaves three glass cabinets, six UCB124SNWH, no UCB133SNWH and 45 pulls. This settles the oven base question opened 2026-11-01. Colonial and Monaco are read for the OVD3393, its sale price assumed at 35% off; City has no match, so its 84" open case is marked as a different size. Sketches, <code>model.html</code>, the quotes and the docs updated.</li>
+  <li>Wall run uppers and pantry (decided 2026-11-03): the W3330 becomes a W3327 and the W2730s W2727s, hung 54"–81" with the glass cabinets lowered to 81"–93", so the clearance over the counter stays 18.25" and the backsplash stays 18 1/4". The pantry becomes the 93" UT362493ROT4, with a 39" upper door pair and its top in line with them, and the W361224 and its 33" light bar come out. The W362424 and its two UF130 or WSLIMFILLER fillers become one RW3721, 37" × 20 11/16" × 24", panel to panel at 72 5/16"–93". SSM-4.50 riser molding in Alabaster, ripped to 3", closes the gap from those 93" tops to the 96" ceiling: three sticks, on the <a href="../pricing/price.html">Price</a> page. That leaves four glass cabinets, one UCB133SNWH and 44 pulls. Colonial and Monaco are read for these codes; City is figured from its option prices. Sketches, <code>model.html</code>, the quotes and the docs updated.</li>
+  <li>Cabinet pulls (decided 2026-11-02): every pull is black, the <a href="https://www.cabinetparts.com/p/berenson-decorative-knobs-and-pulls-BE90204055P-p63758">Berenson 9020-4055-P</a>, matte black, 192 mm (7 9/16") centers, 8" long, replacing gold on the island and dark on the wall run. 46 for the cabinets, including the false fronts on the cooktop and sink bases, and one for the dishwasher panel, on the <a href="../pricing/price.html">Price</a> page at $10.44 each. Sketches, <code>model.html</code>, <code>cabinets.html</code> and <code>appliances.html</code> updated.</li>
+  <li>Toe kick covers (decided 2026-11-02; all five Alabaster since 2026-11-19): cabinets.com TK8 for frameless cabinets, 96" × 4.375" × 1/4": four in Haze for the base cabinets and the island ends, one in Alabaster for the pantry, on the <a href="../pricing/price.html">Price</a> page. The covers are 1/8" shorter than the 4.5" kick; check the actual kick height with cabinets.com before ordering.</li>
+  <li>Colonial prices (re-read 2026-11-02): all 23 lines match the <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-haze">Haze</a> and <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-alabaster">Alabaster</a> pages, read in the color each cabinet is planned in, along with the glass, depth and finished-side options on the W3612, W3312, W2712, DB24-3, B24-SINGLE and pantry. The totals stay $22,471.08 regular and $14,606.20 sale. The site lists the pantry as UT362484-ROT/4, so the quote now uses that code. <code>quote-cabinets-colonial.js</code> holds no product links; the links on the quote page open.</li>
+  <li>Fridge fillers (decided 2026-11-02): a 1/2" × 24" filler strip on each side of the 36" W362424 closes the slots to the panels, 72"–96". Colonial and Monaco price two UF130s and City two WSLIMFILLERs, all cut down on site since none is sold at 1/2". Sketches, <code>model.html</code>, the quotes and <code>cabinets.html</code> updated; the Top view doesn't draw them.</li>
+  <li>Fridge side space (decided 2026-11-02): 1/2" clear between the fridge and the panel on each side, more than the 3/8" the Frigidaire manual asks for. The wall run grows from 189.25" to 190.25"; Coffee stays put against the side wall, so the fridge end moves 1" and stops 1.75" short of the island's right end. Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Pantry changed to the UT362484ROT4 (decided 2026-11-02): 36" × 84" × 24", four doors, four roll-out trays below and shelves above, in place of the PC36, with the W361224 glass cabinet and its light still over it. This settles the open pantry item: the UT362484 had no roll-outs. Colonial and Monaco price the same code; City has no four-door tall cabinet, so it stacks a T2D with four roll-outs and a W2D. A 96" UT362496ROT4 was tried first and dropped the same day. Sketches, <code>model.html</code>, the quotes and the docs updated.</li>
+  <li>Coffee finished sides removed from the quotes (decided 2026-11-01): Coffee, its W2730 and its W2712 butt the stud wall, so their sides don't show. Saves $274.70 regular, $178.55 sale. The same sides came out of Monaco, and City's three end panels ($269.85 retail, $149.85 sale). The quote pages and the index updated.</li>
+  <li>Base color changed from Colonial Maple Moss to <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-haze">Colonial Maple Haze</a> (decided 2026-11-01): the base cabinets, the dishwasher panel and the island plywood ends and back; Alabaster stays on the rest. Drawn #bec6bd, sampled from the cabinets.com door photo. Sketches, <code>model.html</code>, <code>cabinets.html</code>, Lighting and the Colonial quote pages updated.</li>
+  <li>Upper cabinets and pantry changed to <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-alabaster">Colonial Maple Alabaster</a> (decided 2026-11-01), including the glass cabinets, the W362424 over the fridge, and the REP panels and FP2496 skin by the fridge. The base cabinets, the dishwasher panel and the island plywood stay Moss. Same codes and prices as Moss. The FP2496 ($108.93 sale), in the order summary but missing from the quote, is added to the Colonial quote.</li>
+  <li>Cabinets changed to <a href="https://www.cabinets.com/kitchen-cabinets/cordova-collection/colonial-maple-moss">Colonial Maple Moss</a> (decided 2026-11-01): every cabinet, panel and filler, in place of Monaco Maple Naval and Bright White, including the wall run and the island plywood back. Same codes and box as Monaco; the door becomes a five-piece frame with a recessed panel, not drawn in the sketches. Gold pulls stay on the island base cabinets, dark on the rest. <a href="#quote-colonial">Quote: Colonial</a> added and ranked first, ahead of the earlier order; the Price page now reads it.</li>
+  <li>Finished sides on the pantry and the W361224 over it (right side) (decided 2026-10-28): both are 24" deep, and the W3330 and W3312 beside them are 12" deep, so the pantry's side shows from the counter up and the W361224's whole side shows. Priced as "Matching Finished Sides" on Monaco and Cosmopolitan (the pantry at 15%, assumed), free on Edgeline, Madison and Colorado; not yet priced for Barker; added to the questions for Access. <code>cabinets.html</code> and the quote pages updated.</li>
+  <li>Fridge end panels: the REP2496-3s (3" wide) become REP2496-1.5s (1.5" × 96" × 24"), still with the FP2496 skin on the left one (decided 2026-10-28). The wall run is now 189.25", 2.75" shorter than the island; Coffee still lines up with the island's left end, so the fridge end of the wall run stops 2.75" short of the island's right end. Colorado's REP1.596 now matches the planned size. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages and the comparison updated.</li>
+  <li>Fillers beside the oven removed: the 1.5" floor-to-ceiling filler between the pantry and the oven, and the 1.5" base filler and 42" strip between the oven column and the Toaster column (decided 2026-10-28). The pantry, the B33 and the MWB27 now butt, and the W3330 and W3312 sit tight to the cabinets on each side. The wall run is 192.25" (with the REP2496-3s and the skin). The filler lines came out of every itemized quote, so their totals dropped. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages, the comparison and the index updated.</li>
+  <li>Fridge end panels: the two 1.5" TEPs become REP2496-3 refrigerator end panels (3" × 96" × 24"), and the left one, the run's exposed end, gets an FP2496 skin panel on its left side (1/4" thick, assumed) (decided 2026-10-28). The wall run grows 3.25", from 192" to 195.25", at its left end; Coffee still lines up with the island's left end. No quote has the REP2496-3 or the FP2496, so the comparison marks every panel resized and the skin not supplied. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages and the comparison updated.</li>
+  <li>Wall cabinets: the W3327 over the oven becomes a W3330 and the W3315 above it a W3312; the three W2727s become W2730s and the W2715s W2712s (decided 2026-10-28). The wall cabinets now run 54"–84" with the glass cabinets at 84"–96", in line with the pantry top and the W361224. The under-cabinet lights and the 18.25" clear over the counter are unchanged. Edgeline, Madison and Colorado already priced these sizes; Monaco, Cosmopolitan and Barker priced the old ones, so the comparison marks them resized. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages and the comparison updated.</li>
+  <li>Pantry height: the PC36 goes from 81" to 84" tall, its upper door pair from 46.5" to 49.5", and the glass cabinet over it from a W361524 to a W361224 (84"–96") (decided 2026-10-28). Monaco and Cosmopolitan's UT362484 now matches the planned size; Barker's pantry and glass cabinet were priced at the old sizes, so the comparison marks them resized. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages and the comparison updated.</li>
+  <li>Exposed cabinet sides get the vendor's painted (finished) side option: the spices (left side), Cabinet A (right side), Coffee and the W2727 and W2715 over Coffee (right side) (decided 2026-10-28). cabinets.com prices it per cabinet, Barker as separate end panels; Edgeline, Madison and Colorado include it; Access is asked. Quote pages updated.</li>
+  <li>Wall run base cabinets (oven B33, MWB27, the two DB27-3s and the base filler) change from Monaco Maple Naval to Monaco Maple Bright White, like the wall cabinets above them, with dark pulls (decided 2026-10-27). The island stays Naval with gold pulls. Wall front, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Over the pantry: the W3615 became a W361524, 24" deep like the pantry, so its front lines up with the pantry front (decided 2026-10-27). The quotes priced the 12" deep W3615, so the comparison marks those lines as resized. Sketches, <code>model.html</code>, <code>cabinets.html</code>, the quote pages and the comparison updated.</li>
+  <li>Base cabinet color changed from Monaco Maple Haze to Monaco Maple Naval (#253140, sampled from the cabinets.com swatch) (decided 2026-10-27); the wall cabinets, pantry, TEPs and tall fillers stay Bright White, and the island plywood ends are Naval. The base cabinet pulls are gold (2026-10-27). Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Over the pantry: a W3615 glass wall cabinet fills the 15" from the pantry top (81") to the ceiling, in line with the W3315 and W2715s (decided 2026-10-25). Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Pantry height: the PC36 is 81" tall instead of floor to ceiling, its top in line with the W2727s, leaving 15" open above it; its upper door pair is now 46.5" (decided 2026-10-25). Its receptacle moved from 90" to 75" (assumed). The TEP and the filler on either side still run to the ceiling. Sketches, <code>model.html</code>, <code>cabinets.html</code> and <code>electrical.html</code> updated.</li>
+  <li>Cooktop base top drawer: a false front (fixed, no drawer box), since the cooktop body and its 1" air gap take that space (decided 2026-10-25). The SB42's top row (already a false front) is labeled the same way. Island front sketch and <code>cabinets.html</code> updated.</li>
+  <li>Cabinet colors: Monaco Maple Haze on the base-height cabinets, Monaco Maple Bright White on the wall cabinets, pantry, TEPs and tall fillers (decided 2026-10-26). Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Microwave base: one 13 1/4" drawer under the microwave instead of two 6 5/8" drawers, like the cabinets.com MBC27 (decided 2026-10-26). Sketches, <code>model.html</code>, <code>cabinets.html</code>, <code>appliances.html</code> and the quote notes updated.</li>
+  <li>Filler right of the oven: the strip above the counter now starts at the W3327's bottom (54") and runs to the ceiling, so it is open from the counter to 54" (decided 2026-10-25). Sketches, <code>model.html</code> and <code>cabinets.html</code> updated.</li>
+  <li>Over the oven: the open shelves at 51" and 66" are replaced by a W3327 wall cabinet at 54"–81", under the W3315 and in line with the W2727s (decided 2026-10-25). The microwave now has 18.25" clear under it. The hutch shelf items below are superseded. Sketches, <code>model.html</code>, <code>cabinets.html</code> and <code>appliances.html</code> updated.</li>
+  <li>Pantry (PC36): a tall upper door pair over shelves and a lower door pair over three roll-out trays (confirmed 2026-10-24). The lower pair is drawn 30" tall, from the 4.5" toe kick to 34.5", in line with the base cabinets (estimated from the picture).</li>
+  <li>Cabinet A (B24-2): one drawer over one door (confirmed 2026-10-24).</li>
+  <li>Coffee maker height: the wall cabinets over the DB27-3s changed from W2730 to W2727 (54"–81", decided 2026-10-24), leaving 18.25" over the counter for the 16.3" Breville BDC650BSS.</li>
+  <li>Cooktop base: DB36-3 (<code>appliances.html</code> said ASB36 until 2026-11-01). Note that the DB36-3 top drawer sits where the cooktop body drops 4 1/8" below the counter, plus its 1" air gap.</li>
+  <li>Cabinet A: there is one, at the right end of the island.</li>
+  <li>Over-fridge cabinet: W362424 (36" W × 24" H × 24" D), hung at 72", top at the 96" ceiling.</li>
+  <li>TEP panels: 1.5" wide, 96" tall. PC36 pantry: 36" wide, 96" tall, to the ceiling.</li>
+  <li>Hutch shelves: they span 33" from the 1.5" floor-to-ceiling filler left of the oven to the 1.5" filler strip right of it (35.75"–96"), which support both ends (2026-10-24).</li>
+  <li>Hutch over the oven: shelves at 51" and 66" (shelf tops), W3315 glass-door cabinet at 81"–96". Clear heights: 14.5" counter to first shelf, 14.25" between shelves, 15" under the cabinet. Matches <code>appliances.html</code>, so the microwave and the GFCI outlets stay where it says.</li>
+  <li>Oven base: 33" wide (B33), matching the OW-B33-FH in <code>appliances.html</code>; a 30" base was too narrow for the oven.</li>
+</ul>
+
+<script src="../kitchen.js"></script>
+<script src="../pricing/quote-cabinets-colonial.js"></script>
+<script src="../pricing/quote-citycabinets.js"></script>
+<script>
+// The run tables and the order summary are built from ../kitchen.js (sizes from the item's fields, notes from its `note`);
+// the quote columns from ../pricing/quote-*.js, in rank order.
+const size = (x, c) => x.kind === 'space' ? inch(x.w) : [x.w ?? c.w, (x.h || 34.5) - (x.at || 0), x.d || (c ? 12 : 24)].map(inch).join(' × '); // base 34 1/2" tall, 24" deep; uppers 12" deep; a base item's `at` (the BEPD) raises its bottom
+const tr = cells => `<tr><td>${cells.join('</td><td>')}</td></tr>`;
+// Each code links to its Colonial Maple Alabaster product page on cabinets.com (read 2026-11-19), keyed by the code's first word; the gaps and spaces have none.
+const SHOP = {
+  'REP2496-1.5': 'rep2496-1-5-colonial-maple-alabaster-refrigerator-return-panel-bf1dcd',
+  'RW3721': 'rw3721-colonial-maple-alabaster-wall-refrigerator-cabinet-2-butt-door-cordova-frameless-kitchen-cabinet',
+  'UT362493ROT4': 'ut362493-rot-4-colonial-maple-alabaster-pantry-utility-cabinet-with-roll-out-trays-4-butt-door-cordova-frameless-kitchen-cabinet',
+  'OVD3393': 'ovd3393-colonial-maple-alabaster-double-oven-cabinet-2-butt-door-1-drawer-cordova-frameless-kitchen-cabinet',
+  'B21-FH-ROT/2': 'ccmal0647g-b21fhrot2-full-height-rollout-base-cabinet',
+  'W2127': 'w2127-colonial-maple-alabaster-wall-cabinet-1-door-cordova-frameless-kitchen-cabinet',
+  'W2112': 'w2112-colonial-maple-alabaster-wall-cabinet-1-door-cordova-frameless-kitchen-cabinet',
+  'DB21-3': 'db21-3-colonial-maple-alabaster-drawer-base-cabinet-3-drawer-frameless-assembled-kitchen-cabinet',
+  'DB24-3': 'db24-3-colonial-maple-alabaster-drawer-base-cabinet-3-drawer-frameless-assembled-kitchen-cabinet',
+  'DB36-3': 'db36-3-colonial-maple-alabaster-drawer-base-cabinet-3-drawer-frameless-assembled-kitchen-cabinet',
+  'B18-Trash': 'b18-trash-bda304-colonial-maple-alabaster-base-trash-cabinet-2-container-cordova-frameless-kitchen-cabinet',
+  'SB42': 'sb42-colonial-maple-alabaster-sink-base-cabinet-2-door-2-false-drawer-cordova-frameless-kitchen-cabinet',
+  'B24-ROT/2-SINGLE': 'b24-rot-2-single-colonial-maple-alabaster-base-cabinet-with-2-roll-out-trays-1-door-1-drawer-cordova-frameless-kitchen-cabinet',
+};
+const code = x => { const u = x.url || SHOP[x.code.split(' ')[0]] && `https://www.cabinets.com/${SHOP[x.code.split(' ')[0]]}.html`; return u ? `<a href="${u}" target="_blank">${x.code}</a>` : x.code; };
+const $ = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+quotes.sort((a, b) => a.rank - b.rank);
+// A quote line belongs to the order-summary code it starts with (the longest); an add-on line (finished sides, end panel, a pantry half)
+// goes only to the item its notes name.
+const key = planned => orderSummary.map(([c]) => c).filter(c => planned.startsWith(c)).sort((a, b) => b.length - a.length)[0];
+const quoteCells = (q, c, name, sums, n = 1) => { // n: how many of it the row stands for (a TRIM row's sticks)
+  const ls = q.lines.filter(([planned, , qty, , , , notes]) => qty && key(planned) === c && (planned === c || notes.includes(name)));
+  if (!ls.length) {
+    const missing = q.lines.find(([planned]) => planned === c);
+    return [`<td class="match">❌ not supplied</td><td class="n"></td><td class="n"></td><td class="qn">${missing ? missing[6].replace(/^(island|wall): /, '') : ''}</td>`];
+  }
+  const each = ls.map(([, , , r, s, g]) => [r + g, s + g]);
+  for (const [r, s] of each) { sums.reg += r * n; sums.sale += s * n; }
+  return [`<td class="match">${ls.map(([planned, v]) => `${q.resized.includes(planned + ' / ' + v) ? '⚠️' : '✅'} ${v}`).join('<br>')}</td>` +
+    `<td class="n">${each.map(([r]) => $(r)).join('<br>')}</td><td class="n">${each.map(([, s]) => $(s)).join('<br>')}</td>` +
+    `<td class="qn">${ls.map(l => l[6].replace(/^(island|wall): /, '')).join('<br>')}</td>`];
+};
+for (const run of ['island', 'wall']) {
+  const table = document.querySelector(`table[data-run="${run}"]`), sums = quotes.map(() => ({ reg: 0, sale: 0 }));
+  table.tHead.innerHTML = `<tr><th colspan="5"></th>${quotes.map(q => `<th colspan="4"><a href="#quote-${q.id}">${q.label}</a></th>`).join('')}</tr>` +
+    `<tr><th>#</th><th>name</th><th>code</th><th>size W × H × D</th><th>notes</th>${quotes.map(() => '<th>match</th><th>regular</th><th>sale</th><th>notes</th>').join('')}</tr>`;
+  const row = (cells, x, name, n) => {
+    const c = x.kind === 'gap' ? x.orders : x.code;
+    return `<tr><td>${cells.join('</td><td>')}</td>${c && x.kind !== 'space' ? quotes.map((q, i) => quoteCells(q, c, name, sums[i], n)).join('') : '<td colspan="4"></td>'.repeat(quotes.length)}</tr>`;
+  };
+  let html = '', i = 0;
+  for (const c of RUNS[run]) {
+    html += row([++i, c.name || '', c.kind === 'space' ? 'space' : code(c), size(c), c.note || ''], c, c.name || c.role);
+    let k = 0;
+    for (const u of c.upper || []) if (u.code) html += row([i + 'abcdefgh'[k++], '', code(u), size(u, c), u.note || ''], u, c.name);
+  }
+  for (const t of TRIM[run] || []) html += row([++i, t.role, code(t), `${t.qty} × ${size(t)}`, t.note], t, t.role, t.qty); // molding sticks: each stick's price, the total counts all `qty`
+  html += `<tr class="total"><td></td><td>total</td><td></td><td></td><td>before tax and shipping</td>${sums.map(t => `<td></td><td class="n">${$(t.reg)}</td><td class="n">${$(t.sale)}</td><td></td>`).join('')}</tr>`;
+  table.tBodies[0].innerHTML = html;
+  document.querySelector(`[data-len="${run}"]`).textContent = inch(RUNS[run].reduce((s, c) => s + c.w, 0));
+}
+document.querySelector('#order tbody').insertAdjacentHTML('beforeend', orderSummary.map(tr).join(''));
+// Each quote's totals, over all its lines.
+for (const q of quotes) {
+  const sec = document.getElementById('quote-' + q.id);
+  const reg = q.lines.reduce((n, [, , qty, r, , g]) => n + (r + g) * qty, 0), sale = q.lines.reduce((n, [, , qty, , s, g]) => n + (s + g) * qty, 0);
+  sec.querySelector('[data-regular]').textContent = $(reg);
+  sec.querySelector('[data-sale]').textContent = $(sale);
+  const off = sec.querySelector('[data-off]'); // City: 5% off over $10,000, 7.5% over $20,000, 10% over $30,000
+  if (off) off.textContent = $(sale * (sale > 30000 ? .9 : sale > 20000 ? .925 : sale > 10000 ? .95 : 1));
+}
+</script>

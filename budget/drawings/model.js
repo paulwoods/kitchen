@@ -8,7 +8,7 @@ const { OrbitControls } = await import('three/addons/controls/OrbitControls.js')
 const { island, wall } = RUNS; // the runs, from ../kitchen.js
 
 const { toe: TOE, box: BOX, top: TOP, ceiling: CEILING, outlet: OUTLET, depth: DEPTH, front: FRONT, counter: COUNTER, aisle: AISLE, cooktopV: CV } = DIMS; // from ../kitchen.js
-const UPPER = 12, APPLIANCE = 14, HOOD = 27; // wall cabinet depth; appliance depth assumed; hood depth per the Bosch HIB82651UC sheet
+const UPPER = 12, APPLIANCE = 14, HOOD = 23.625; // wall cabinet depth; appliance depth assumed; hood depth per the Proline PLFI 544-42 sheet (its curved glass top not drawn)
 const len = run => run.reduce((s, c) => s + c.w, 0);
 const total = Math.max(len(island), len(wall));
 const ZWALL = 2 * COUNTER + AISLE; // the island's back is at z = 0, the room wall at ZWALL

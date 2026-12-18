@@ -1,4 +1,4 @@
-// Revision T · 2026-12-07 (HH-W361824 over the fridge, 72"–90"; fridge side spaces removed, wall run 1" shorter; budget plan: Haven Harbor RTA cabinets, Harbor blue, 90" talls, a 36" sink base and a 30" pantry, both runs 6" shorter, W2136 uppers) (raise both when a size or a run changes)
+// Revision U · 2026-12-17 (Proline PLFI 544-42 hood, budget plan; HH-W361824 over the fridge, 72"–90"; fridge side spaces removed, wall run 1" shorter; budget plan: Haven Harbor RTA cabinets, Harbor blue, 90" talls, a 36" sink base and a 30" pantry, both runs 6" shorter, W2136 uppers) (raise both when a size or a run changes)
 // The kitchen, one source for the drawings and the docs. Inches. A plain script (not a module) so the pages still work when opened from the folder.
 // Text pages show these values with <span data-k="name or expression">fallback</span> (nav.js fills them in, e.g. data-k="counter + seat").
 const DIMS = {
@@ -36,8 +36,8 @@ const RUNS = {
     { note: `Three-drawer base under the Bosch NIT8061UC induction cooktop (decided 2026-10-24). The cooktop body drops 4 1/8" below the counter and needs a 1" air gap, which takes the top drawer's space: the top drawer is a false front (fixed, no drawer box; decided 2026-10-25). The cooktop's junction box (240 V 30 A, hardwired) goes in the back wall behind the cabinet, centered 2 9/16" from its left side (beside the bracket stud, 2026-11-18), centered 29.5" off the floor behind the false front, below the cooktop's 4" (to 31.75") and above the middle drawer box (moved up from 25.75" 2026-11-11), through a cutout in the cabinet back (2026-11-02); its cover is reached by taking out the middle drawer and reaching up, or by lifting out the cooktop.`,
       name: 'cooktop',   code: 'HH-3DB36', url: 'https://rtawoodcabinets.com/products/hh-3db36', w: 36, kind: 'drawers', n: 3, cooktop: true, falseTop: true, back: DIMS.seat,
       inside: [{ label: 'j box', w: 4, h: 4, at: 29.5, dx: DIMS.brackets[2] - 0.75 - 2 - 24.75 }, // in the island's back wall, through a cutout in the cabinet back; beside the stud under the third bracket, on its spices side (2026-11-18, was 3")
-                { label: '', w: 28.875, h: 4.125, at: 32.4375, dx: 18 }], // NIT8061UC body: cutout width, 4 1/8" below the counter
-      upper: [ { hood: true, w: 42.0625, h: 2.375, at: 66.1875, chimney: 12.125, chimneyD: 13.1875 } ] }, // Bosch HIB82651UC (2026-11-24); chimney 12 1/8" across the run, 13 3/16" deep (assumed from the manual's perspective drawing)
+                { label: '', w: 28.875, h: 3.625, at: 32.6875, dx: 18 }], // GCCI3070BM body (budget plan, 2026-12-17): cutout width, 3 5/8" below the counter
+      upper: [ { hood: true, w: 41.5, h: 2, at: 66.1875, chimney: 13.375, chimneyD: 10.625 } ] }, // Proline PLFI 544-42 (budget plan, 2026-12-17): canopy 41 1/2" x 23 5/8" x 2", chimney 13 3/8" across the run, 10 5/8" deep
     { note: `Three-drawer base, same as spices.`,
       name: 'plates',    code: 'HH-3DB24', url: 'https://rtawoodcabinets.com/products/hh-3db24', w: 24, kind: 'drawers', n: 3, back: DIMS.seat, backReceptacle: true,
       topOutlet: { dx: 0.75, back: -DIMS.wall / 2 }, // the second countertop receptacle, centered over the back wall, 3 1/4" from the cooktop's right edge (58 1/4") (moved 10" toward the cooktop 2026-11-18)
@@ -53,7 +53,7 @@ const RUNS = {
       soap: { dx: 26.375, back: 2 }, // Kohler K-1895-BL soap dispenser, 8 3/8" right of the faucet, mirroring the air button; 1 1/2" hole under its 2" base, 3 3/16" tall, spout 3 7/16" toward the front (spec sheet, manuals/soap dispenser - kohler - k-1895-bl/, 2026-11-20)
       inside: [{ label: '120v', w: 2.75, h: 4.5, at: 9, dx: 3 },
                 { label: 'air sw', w: 4.375, h: 4.375, at: 9, dx: 5, within: true }, // STS-OO power module, plugged into the 120v, the disposal plugs into it
-                { label: 'disposal', w: 8.25, h: 12.25, at: 18.5, dx: 8.3125, within: true }, // InSinkErator 81138K: 12 1/4" tall, 8 1/4" across, under the drain (spec sheet in manuals/disposal - insinkerator - 81138k/)
+                { label: 'disposal', w: 8.25, h: 12.25, at: 18.5, dx: 8.3125, within: true }, // InSinkErator 81225K (budget plan, 2026-12-17): 12 1/4" tall, 8 1/4" across, under the drain (spec sheet in manuals/disposal - insinkerator - 81225k/)
                 { label: '120v', w: 2.75, h: 4.5, at: 29, dx: 18 }], // GFCI on the island's back wall, behind the cabinet (height assumed)
       // Ruvati RVH6222ST bowl opening: w wide, left/right deep below the counter at each end (sloped bottom), d front to back, v from the cabinet backs
       // (spec sheet, manuals/sink - ruvati - rvh6222st/RVH6222ST.pdf: 10" at the drain end, 9 1/5" at the other; centered in its 33.5" x 19" outline, 2" from the counter front), ledge: workstation ledges, drain: from the item's left end, 6 1/4" in from the bowl's left wall

@@ -21,7 +21,7 @@
   }
 </style>
 <h1>Price</h1>
-<p><b>Revision AB</b> · 2026-12-17</p>
+<p><b>Revision AC</b> · 2026-12-17</p>
 <p class="sub">The whole kitchen, budget plan · prices read 2026-10-31 · <a href="../index.html">index</a></p>
 
 <p class="total">Priced so far <b data-known></b> · <span data-tbd></span></p>
@@ -50,7 +50,7 @@ const rows = [
   ['Frigidaire GCWM3067AF 30" combination oven', 1, 2699, '<a href="https://www.frigidaire.com/en/p/kitchen/wall-ovens/microwave-combination-ovens/GCWM3067AF">Frigidaire</a> Black Friday price, read 2026-11-20 (MSRP $3,799): microwave over the oven. Its 40 5/8"–41 1/2" cutout is taller than the HH-O339024\'s bay (<a href="../docs/decisions.html#order">open</a>). Budget plan, chosen 2026-12-17 (<a href="../design/options.html#oven">Options</a>).'],
   ['Proline PLFI 544-42 42" island hood', 1, 1399.99, '<a href="https://prolinerangehoods.com/products/42-inch-plfi544-island-600cfm">Proline</a>, read 2026-11-20 (MSRP $3,329.99); 600 CFM on a 6" duct. Budget plan, chosen 2026-12-17 (<a href="../design/options.html#ventilation">Options</a>).'],
   ['Bosch SHV78CM3N panel-ready dishwasher', 1, 1349, 'Several US retailers, $1,349–$1,399; panel above'],
-  ['Frigidaire PRFC2383AF 36" counter-depth refrigerator', 1, 2449, '<a href="https://www.frigidaire.com/en/p/kitchen/refrigerators/french-door-refrigerators/PRFC2383AF">Frigidaire</a> Black Friday price, from $3,499, read 2026-11-20; ends 2026-11-23'],
+  ['Frigidaire PRFC2383AF 36" counter-depth refrigerator', 1, 0, 'Already owned (owner, 2026-12-17), so nothing to buy; it was priced at $2,449, <a href="https://www.frigidaire.com/en/p/kitchen/refrigerators/french-door-refrigerators/PRFC2383AF">Frigidaire</a>\'s Black Friday price.'],
   ['InSinkErator 81225K Evolution 1 HP disposal', 1, 329, 'Home Depot sale price, read 2026-11-20 (list $633.29); works with the STS-OO air switch. Budget plan, chosen 2026-12-17 (<a href="../design/options.html#disposal">Options</a>).'],
   ['InSinkErator STS-OO air switch', 1, 109, '<a href="https://www.homedepot.com/p/InSinkErator-Dual-Outlet-SinkTop-Switch-Kit-for-InSinkErator-Garbage-Disposals-and-Hot-Water-Dispensers-STS-OO/100062918">Home Depot</a>'],
   ['InSinkErator STSButton, matte black', 1, null, '<a href="https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-stsbutton">InSinkErator</a>, replaces the STS-OO\'s chrome/white button; MSRP $21.99–$34.99 by finish, the black one\'s price not shown (2026-11-20)', 35],
@@ -115,7 +115,7 @@ document.querySelector('[data-tbd]').innerHTML = `${open} lines TBD · <span cla
 </script>
 
 <h2 id="budget">Budget plan</h2>
-<p class="sub">Decided 2026-12-07 · target under $40K, accepted under $60K · against the <a href="../../high-end/pricing/price.html">high-end price</a> (about $89K with estimates)</p>
+<p class="sub">Decided 2026-12-07 · target under $40K, accepted under $60K · against the <a href="../../high-end/pricing/price.html">high-end price</a> (about $86K with estimates)</p>
 <ol>
   <li><b>The load bearing wall still comes out</b> and the island layout stays: the beam, slab scan, trench, island back wall and island hood stay in. Under $40K would have needed the wall kept.</li>
   <li><b>Quartz, not quartzite, about −$9K.</b> Mid-range quartz from one fabricator who supplies, fabricates and installs, and a tile backsplash in place of the stone one. The slab textures in the 3D model and the cutting maps on Countertop 2 are left over from the high-end plan.</li>
@@ -124,4 +124,4 @@ document.querySelector('[data-tbd]').innerHTML = `${open} lines TBD · <span cla
   <li><b>Owner labor, about −$7K.</b> The owner installs the cabinets, does the demolition (after a clean asbestos test), builds the island back wall and patches and paints: those lines drop to materials.</li>
   <li><b>Extras out, about −$2.1K.</b> The owner lays the floor; the stools are bought later as furniture; no pop-up counter outlets (standard GFCI receptacles in the back wall); the toe-kick LED is wired now and the tape added later.</li>
 </ol>
-<p>With estimates the budget plan comes to about $55,100 (2026-12-17). Still guesses: the quartz is not quoted, and the beam ($8,000) is not bid; the <a href="../docs/decisions.html#open">open items</a> list what to get priced.</p>
+<p>With estimates the budget plan comes to about $52,600 (2026-12-17; the fridge is already owned). Still guesses: the quartz is not quoted, and the beam ($8,000) is not bid; the <a href="../docs/decisions.html#open">open items</a> list what to get priced.</p>
